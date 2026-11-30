@@ -30,6 +30,8 @@ const ACT = [
   { n: ['n-vm', 'c-db', 'n-veeam', 'h2', 'n-rack'], l: ['lk4'] },
   { n: ['n-veeam', 'n-rep'], l: ['lk5'] }];
 const dsteps = $$('.dstep'), scene = $('#dcScene'), stage = $('#dcStage');
+// en móvil cada paso muestra su propio log (la escena no se lee a ese tamaño)
+dsteps.forEach((s, i) => { const pre = document.createElement('pre'); pre.className = 'dmini mono'; pre.textContent = TERM[i].join('\n'); s.appendChild(pre); });
 let curStep = -1, typingId = 0, activeLinks = [];
 async function typeTerm(i) {
   const pre = $('#dcTerm'), id = ++typingId; pre.textContent = '';
