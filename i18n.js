@@ -1,5 +1,17 @@
 // Textos en inglés. El español vive en el HTML (data-i18n) y se guarda al cargar.
 window.I18N_EN = {
+  'nav.dev': 'Development', 'nav.juegos': 'Games', 'nav.sobre': 'About', 'nav.inicio': 'Home',
+  'f.h': "Let's talk?", 'f.sub': 'Available now · Santiago / remote',
+  'd.h': 'End-to-end applications', 'd.sub': 'From the data model and the server to an interface that works on your phone. Real recordings; company projects use sample data.',
+  'c.ver': 'View case study →',
+  'ar.k': '// areas', 'ar.h': 'Three crafts, one standard', 'ar.sub': 'Pick where to start. Each area has its own projects, decisions and results.',
+  'ar.dev': 'Full web applications with React, Next.js, Node.js and PostgreSQL.', 'ar.ia': 'Multi-agent orchestration, context engineering, MCP and model evaluation.',
+  'ar.ver': 'See how I work →', 'ar.inf': 'VMware VCAP certification and deployments on VMware, Proxmox and Veeam.', 'ar.cert': 'View certification →',
+  'ar.jue': 'My own games and tools, signed as irreboy.', 'ar.pronto': 'Coming soon →',
+  'ds.k': '// featured', 'ds.h': 'Case studies', 'ds.sub': 'The problem, the decisions and the result, in detail.',
+  'cc.clan': 'AI characters with memory, their own routine and initiative.', 'cc.ci': 'Two systems and spreadsheets merged into a single app.', 'cc.casa': 'A real-time digital home for a long-distance couple.',
+  's.h': "Hi, I'm Juan", 's.cv': 'Download résumé',
+  'j.h': 'Games & tools', 'j.sub': 'What I make on my own, signed as irreboy. This section is being put together: the projects are coming soon.', 'j.dev': 'See development projects',
   skip: 'Skip to content',
   'nav.proyectos': 'Projects', 'nav.ia': 'AI engineering', 'nav.infra': 'Infrastructure', 'nav.tray': 'Experience', 'nav.contacto': 'Contact', 'nav.hire': "Let's talk",
   'hero.role': 'Junior Full-stack · Applied AI engineering',

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre mí · Juan Prada</title>
+<meta name="description" content="Quién es Juan Prada: trayectoria, formación y forma de trabajar.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="sobre">
+<main id="main">
+<section class="about intro">
+  <div class="about-photo" data-tilt>
+    <img src="media/foto.jpg" alt="Juan Prada" width="460" height="560" onerror="this.onerror=null;this.src='media/irreboy.jpg'">
+    <span class="psig"><img src="media/irreboy.jpg" alt="" width="34" height="34"><span class="mono">irreboy</span></span>
+  </div>
+  <div>
+    <span class="kick mono">// sobre mí</span>
+    <h1 data-i18n="s.h">Hola, soy Juan</h1>
+    <p class="lead es">Soy Técnico en Programación y Análisis de Sistemas (AIEP) y vivo en Santiago de Chile. Entré al desarrollo profesional con una práctica en HubLab, el laboratorio de Virtualizar, y desde entonces construyo software que usan equipos reales: plataformas de capacitación, informes para clientes, una intranet corporativa.</p>
+    <p class="lead en">I'm a Programming & Systems Analysis Technician (AIEP) based in Santiago, Chile. I started professionally with an internship at HubLab, Virtualizar's lab, and since then I've built software used by real teams: training platforms, client reports, a corporate intranet.</p>
+    <p class="mut es">Me interesa todo el recorrido: entender el proceso, modelar los datos, escribir la interfaz y desplegarla en la infraestructura donde corre. Trabajo con agentes de IA a diario y me tomo en serio la parte aburrida: pruebas, permisos, migraciones y documentación. Firmo mis proyectos personales como <b class="acc">irreboy</b>.</p>
+    <p class="mut en">I care about the whole path: understanding the process, modeling the data, writing the interface and deploying it on the infrastructure it runs on. I work with AI agents every day and take the boring part seriously: tests, permissions, migrations and docs. I sign my personal projects as <b class="acc">irreboy</b>.</p>
+    <div class="cta"><a class="btn primary" href="cv/CV_Juan_Prada_Desarrollo.pdf" download data-i18n="s.cv">Descargar CV</a><a class="btn" href="index.html#contacto" data-i18n="hero.contacto">Contactar</a></div>
+  </div>
+</section>
+<section class="sec" id="trayectoria">
+  <div class="sec-h" data-rev="kids"><span class="mono kick">// timeline</span><h2 data-i18n="tr.h">Trayectoria</h2></div>
+  <div class="tl" id="tl">
+    <div class="tl-line"><i class="tl-fill"></i></div>
+    <article class="tl-item now"><span class="when mono" data-i18n="tr.1d">jul 2026 – hoy</span><h3>Vzion</h3><p class="rol" data-i18n="tr.1t">Desarrollador de Software e Infraestructura</p><p data-i18n="tr.1">Centro de Informes, intranet corporativa, mesa de ayuda (FreeScout, PHP), automatizaciones con n8n y operación de VMs sobre VMware. Certificación VCAP en este periodo.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.2d">mar – jun 2026</span><h3>Virtualizar</h3><p class="rol" data-i18n="tr.2t">Desarrollador de Software y Automatización</p><p data-i18n="tr.2">Plataforma de evaluaciones VR con certificados QR, LMS con certificación verificable (QR + HMAC), SaaS de email marketing conectado a CRM y automatizaciones con Apps Script.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.3d">dic 2025 – feb 2026</span><h3>HubLab · Virtualizar</h3><p class="rol" data-i18n="tr.3t">Práctica profesional</p><p data-i18n="tr.3">Tres meses de práctica en el laboratorio de Virtualizar; al terminarla me contrataron de inmediato.</p></article>
+    <article class="tl-item"><span class="when mono">2025</span><h3>Kiko Milano</h3><p class="rol" data-i18n="tr.4t">Bodega y herramientas internas</p><p data-i18n="tr.4">Desarrollé una app Android (Java, SQLite) para digitalizar registros de bodega mientras trabajaba en operaciones.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.5d">título</span><h3>Instituto AIEP</h3><p class="rol" data-i18n="tr.5t">Técnico en Programación y Análisis de Sistemas</p></article>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+<script src="sobre.js" defer></script>
+</body>
+</html>

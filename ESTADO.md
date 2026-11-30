@@ -1,10 +1,12 @@
 # Portafolio — estado
 
 Sitio estático sin build (HTML/CSS/JS + GSAP por CDN), paleta magenta/violeta. Español en el HTML (`data-i18n`), inglés en `i18n.js`.
-Secciones: hero · muro de logos (media/logos, Simple Icons) · proyectos (6 videos) · Ingeniería de IA (órbita de orquestación en canvas + sesión simulada + 6 capacidades) · certificación VCAP (solo visualización, sin descarga) + pila 3D desarmable · trayectoria (práctica HubLab dic 2025–feb 2026 → Virtualizar mar–jun 2026 → Vzion jul 2026) · contacto.
+Estructura multipágina (como el portafolio de bandioh): `index.html` (hero con retrato, áreas, casos destacados, contacto) · `desarrollo.html` · `ia.html` · `infraestructura.html` · `juegos.html` (placeholder) · `sobre.html` (bio + trayectoria) · `caso-*.html` (Clandestina, Centro de Informes, Casa a Distancia). JS: `comun.js` inyecta cabecera/pie e idioma; `ia.js`, `infra.js`, `sobre.js` por página. Textos largos bilingües con clases `.es`/`.en`; el resto con `data-i18n` + `i18n.js`.
 Datos de Juan: Santiago de Chile, +56 9 3505 4823 (el 7601 ya no se usa), jdpber@gmail.com, GitHub irreboy.
 Medios anonimizados (marca ficticia NEXO, Cliente A–F); Casa a Distancia con fotos difuminadas. Scripts de grabación en la skill `cv-y-portafolio-empleo`.
 CV: PDFs en `cv/`, fuente HTML en `cv/fuente/` (regenerar con Chrome headless `--print-to-pdf`).
 
-Pendiente: agregar juegos y herramientas que están en el PC de casa; URL de LinkedIn; decidir publicación (GitHub Pages requiere repo público o plan de pago).
+Foto: `media/foto.jpg` (si no existe, cae al avatar `media/irreboy.jpg`). Repos Clandestina/duo/EasyLinuxDesktop son privados: sin enlaces a GitHub hasta que se publiquen.
+
+Pendiente: foto real de Juan (`media/foto.jpg`); agregar juegos y herramientas que están en el PC de casa; URL de LinkedIn; decidir publicación (GitHub Pages requiere repo público o plan de pago).
 Vista previa: `python3 -m http.server 4310` desde esta carpeta.

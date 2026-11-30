@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Infraestructura · Juan Prada</title>
+<meta name="description" content="Certificación VMware VCAP y despliegue de aplicaciones sobre VMware, Proxmox y Veeam.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="infra">
+<main id="main">
+<section class="page-hero intro">
+  <span class="kick mono">// infra</span>
+  <h1 data-i18n="cert.h">Certificación e infraestructura</h1>
+  <p class="sub" data-i18n="cert.sub">Nivel avanzado de VMware by Broadcom, poco común en un perfil de desarrollo.</p>
+</section>
+<section class="sec pt0 infra-sec">
+  <div class="cert-wrap">
+    <button class="cert-card" id="certCard" aria-label="Ver certificado completo">
+      <img src="media/certificado-vcap.jpg" alt="Certificado VMware Certified Advanced Professional – VMware Cloud Foundation Administrator a nombre de Juan Prada" width="1600" height="1236" draggable="false">
+      <span class="shine"></span>
+    </button>
+    <div class="cert-info">
+      <span class="kick mono">VMware by Broadcom</span>
+      <h3>VMware Certified Advanced Professional</h3>
+      <p class="cert-track">VMware Cloud Foundation Administrator</p>
+      <dl class="mono">
+        <div><dt data-i18n="cert.fecha">Fecha</dt><dd data-i18n="cert.fechav">16 de octubre de 2026</dd></div>
+        <div><dt>Candidate ID</dt><dd>BDCM01422098</dd></div>
+      </dl>
+      <p class="mut" data-i18n="cert.txt">Valida la administración de VMware Cloud Foundation, la plataforma de nube privada sobre vSphere. Me permite entender y operar la infraestructura donde corren las aplicaciones que escribo.</p>
+    </div>
+  </div>
+
+  <div class="explode" id="explode">
+    <div class="ex-copy">
+      <h3 data-i18n="ex.h">Del componente a la máquina virtual</h3>
+      <p class="mut" data-i18n="ex.sub">Así se despliegan mis aplicaciones de empresa. Baja para desarmar la pila capa por capa.</p>
+      <ol class="ex-legend mono">
+        <li data-l="0"><b>06</b> <span data-i18n="ex.l0">Interfaz · React / Next.js</span></li>
+        <li data-l="1"><b>05</b> <span data-i18n="ex.l1">API · Node.js / Fastify</span></li>
+        <li data-l="2"><b>04</b> <span data-i18n="ex.l2">Datos · PostgreSQL</span></li>
+        <li data-l="3"><b>03</b> <span data-i18n="ex.l3">Contenedores · Docker + Nginx TLS</span></li>
+        <li data-l="4"><b>02</b> <span data-i18n="ex.l4">Virtualización · VMware / Proxmox</span></li>
+        <li data-l="5"><b>01</b> <span data-i18n="ex.l5">Respaldo · Veeam</span></li>
+      </ol>
+    </div>
+    <div class="ex-stage" aria-hidden="true">
+      <div class="ex-scene">
+        <div class="layer" style="--i:0"><div class="lface"><img src="media/logos/react.svg" alt=""><img src="media/logos/nextdotjs.svg" alt=""><span>UI</span></div></div>
+        <div class="layer" style="--i:1"><div class="lface"><img src="media/logos/nodedotjs.svg" alt=""><img src="media/logos/fastify.svg" alt=""><span>API</span></div></div>
+        <div class="layer" style="--i:2"><div class="lface"><img src="media/logos/postgresql.svg" alt=""><span>DATA</span></div></div>
+        <div class="layer" style="--i:3"><div class="lface"><img src="media/logos/docker.svg" alt=""><img src="media/logos/nginx.svg" alt=""><span>RUN</span></div></div>
+        <div class="layer" style="--i:4"><div class="lface"><img src="media/logos/vmware.svg" alt=""><img src="media/logos/proxmox.svg" alt=""><span>VM</span></div></div>
+        <div class="layer" style="--i:5"><div class="lface"><img src="media/logos/veeam.svg" alt=""><span>BACKUP</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+<script src="infra.js" defer></script>
+</body>
+</html>

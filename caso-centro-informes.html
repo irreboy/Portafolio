@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centro de Informes · Caso de estudio · Juan Prada</title>
+<meta name="description" content="Caso de estudio: Centro de Informes.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="desarrollo">
+<main id="main">
+<article class="case">
+  <header class="case-hero intro">
+    <a class="back mono" href="desarrollo.html">← <span class="es">Desarrollo</span><span class="en">Development</span></a>
+    <div class="tags"><span class="tag ok">en producción · in production</span><span class="tag">empresa · company</span></div>
+    <h1>Centro de Informes</h1>
+    <p class="lead es">Aplicación interna para preparar, revisar, versionar y exportar a PDF los informes mensuales de los servicios de clientes.</p><p class="lead en">Internal app to prepare, review, version and export to PDF the monthly reports for client services.</p>
+    <div class="cta"></div>
+  </header>
+  <nav class="ir-a mono" aria-label="Ir a"><span><span class="es">ir a</span><span class="en">jump to</span></span><a href="#problema"><span class="es">El problema</span><span class="en">The problem</span></a><a href="#decisiones"><span class="es">Decisiones</span><span class="en">Decisions</span></a><a href="#despliegue"><span class="es">Despliegue</span><span class="en">Deployment</span></a><a href="#aprendizajes"><span class="es">Aprendizajes</span><span class="en">Lessons</span></a></nav>
+  <dl class="ficha" data-rev><div><dt><span class="es">Qué hice</span><span class="en">What I did</span></dt><dd><span class="es">Consolidé dos sistemas anteriores en uno: modelo de datos, servidor, estudio visual de páginas, pruebas y despliegue.</span><span class="en">Merged two previous systems into one: data model, server, visual page studio, tests and deployment.</span></dd></div><div><dt><span class="es">Qué demuestra</span><span class="en">What it shows</span></dt><dd><span class="es">Full stack con datos reales de negocio, migraciones versionadas, pruebas y operación en una VM propia.</span><span class="en">Full stack with real business data, versioned migrations, tests and running on our own VM.</span></dd></div><div><dt><span class="es">Resultado</span><span class="en">Result</span></dt><dd><span class="es">En producción en HTTPS dentro de la red interna. 133 commits y más de 400 pruebas automatizadas.</span><span class="en">In production over HTTPS on the internal network. 133 commits and 400+ automated tests.</span></dd></div></dl>
+  <div class="show solo"><div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">centro-de-informes</span></div><video muted loop playsinline preload="none" poster="media/centro-informes.jpg" data-src="media/centro-informes.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div></div>
+  <section class="case-sec" id="problema" data-rev><h2><span class="es">El problema</span><span class="en">The problem</span></h2><div class="es"><p>Cada mes había que armar informes para varios servicios de clientes. La información vivía en dos aplicaciones distintas y en planillas, y cada informe se rehacía casi a mano.</p></div><div class="en"><p>Every month, reports had to be built for several client services. The data lived in two separate apps and in spreadsheets, and each report was rebuilt almost by hand.</p></div></section><section class="case-sec" id="decisiones" data-rev><h2><span class="es">Decisiones</span><span class="en">Decisions</span></h2><div class="es"><ul><li><b>Una app y una base PostgreSQL propias.</b> Un esquema <code>core</code> compartido y un esquema estable por servicio; nunca un esquema por mes o por versión.</li><li><b>Migraciones versionadas y verificables</b> en el repositorio, con una prueba que crea una base temporal y las aplica de cero.</li><li><b>Estudio visual</b> con índice de páginas, vista previa central e inspector contextual, para que el equipo edite sin tocar código.</li><li><b>Seguridad primero:</b> HTTPS, cookies seguras y el inicio de sesión corporativo con Microsoft Entra ID preparado con plan de rollback.</li></ul></div><div class="en"><ul><li><b>One app, one PostgreSQL database.</b> A shared <code>core</code> schema and one stable schema per service; never a schema per month or version.</li><li><b>Versioned, verifiable migrations</b> in the repo, with a test that creates a temporary database and applies them from scratch.</li><li><b>Visual studio</b> with page index, central preview and contextual inspector, so the team edits without touching code.</li><li><b>Security first:</b> HTTPS, secure cookies and corporate sign-in with Microsoft Entra ID prepared with a rollback plan.</li></ul></div></section><section class="case-sec" id="despliegue" data-rev><h2><span class="es">Despliegue</span><span class="en">Deployment</span></h2><div class="es"><p>Corre con Docker en una VM interna detrás del Nginx del sistema, con TLS. El repositorio no contiene secretos, respaldos ni datos de clientes.</p></div><div class="en"><p>It runs on Docker in an internal VM behind the system Nginx, with TLS. The repository contains no secrets, backups or client data.</p></div></section><section class="case-sec" id="aprendizajes" data-rev><h2><span class="es">Aprendizajes</span><span class="en">Lessons</span></h2><div class="es"><p>Consolidar es más difícil que construir de cero: hay que conservar lo que ya funcionaba, migrar datos reales y no cortar la operación mientras tanto.</p></div><div class="en"><p>Consolidating is harder than starting from scratch: you have to keep what already worked, migrate real data and not stop operations in the meantime.</p></div></section>
+  <section class="case-sec" data-rev><h2>Stack</h2><div class="stack-chips mono"><span>Node.js</span><span>PostgreSQL</span><span>React</span><span>Vite</span><span>Vitest</span><span>Docker</span><span>Nginx · TLS</span><span>Microsoft Entra ID</span></div></section>
+  <a class="next-case" href="caso-casa-a-distancia.html" data-tilt><span class="mono"><span class="es">Siguiente caso</span><span class="en">Next case</span></span><b>Casa a Distancia →</b></a>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+</body>
+</html>

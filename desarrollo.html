@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desarrollo · Juan Prada</title>
+<meta name="description" content="Aplicaciones web de Juan Prada: React, Next.js, Node.js, PostgreSQL.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="desarrollo">
+<main id="main">
+<section class="page-hero intro">
+  <span class="kick mono">// desarrollo</span>
+  <h1 data-i18n="d.h">Aplicaciones de punta a punta</h1>
+  <p class="sub" data-i18n="d.sub">Del modelo de datos y el servidor a una interfaz que funciona en el celular. Grabaciones reales; en los proyectos de empresa, los datos son de ejemplo.</p>
+</section>
+<section class="sec pt0">
+  <div class="showcase">
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">clandestina</span></div><video muted loop playsinline preload="none" poster="media/clandestina.jpg" data-src="media/clandestina.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag live" data-i18n="t.dev">en desarrollo</span><span class="tag ia" data-i18n="t.llm">LLM en producto</span></div><h3>Clandestina</h3>
+        <p data-i18n="p.clan">Ficción interactiva por chat con personajes de IA que recuerdan, tienen rutina propia y toman la iniciativa. Un director de escena por reglas decide el ritmo y lo inyecta al prompt; cada personaje tiene idiolecto propio. Imágenes generadas con FLUX en Cloudflare Workers AI.</p>
+        <p class="stack mono">Node.js · PostgreSQL · OpenRouter · Prompt engineering · GSAP</p><div class="lnks"><a class="lnk mono strong" href="caso-clandestina.html" data-i18n="c.ver">Ver caso de estudio →</a></div></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame phone"><video muted loop playsinline preload="none" poster="media/casa.jpg" data-src="media/casa.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.uso">en uso diario</span><span class="tag">PWA · Android</span></div><h3>Casa a Distancia</h3>
+        <p data-i18n="p.casa">Una casa digital para una pareja a distancia: estado de ánimo, gestos en tiempo real, recuerdos, finanzas compartidas, calendario, cine sincronizado y un juego de cartas para dos. Autenticación por PIN, Realtime, notificaciones push y contenido asistido con LLM.</p>
+        <p class="stack mono">Next.js 16 · React 19 · TypeScript · Supabase · Groq · Web Push</p><div class="lnks"><a class="lnk mono strong" href="caso-casa-a-distancia.html" data-i18n="c.ver">Ver caso de estudio →</a></div></div>
+    </article>
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">centro-de-informes</span></div><video muted loop playsinline preload="none" poster="media/centro-informes.jpg" data-src="media/centro-informes.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.prod">en producción</span><span class="tag" data-i18n="t.empresa">empresa</span></div><h3 data-i18n="p.cit">Centro de Informes</h3>
+        <p data-i18n="p.ci">Los informes mensuales de cada servicio vivían en dos sistemas y en planillas. Los consolidé en una aplicación para preparar, versionar y exportar a PDF, con estudio visual de páginas, migraciones SQL versionadas, HTTPS e inicio de sesión corporativo.</p>
+        <p class="stack mono">Node.js · PostgreSQL · Docker · Nginx</p><div class="lnks"><a class="lnk mono strong" href="caso-centro-informes.html" data-i18n="c.ver">Ver caso de estudio →</a></div></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">intranet</span></div><video muted loop playsinline preload="none" poster="media/intranet.jpg" data-src="media/intranet.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag live" data-i18n="t.pil">piloto</span><span class="tag" data-i18n="t.empresa">empresa</span></div><h3 data-i18n="p.int">Intranet corporativa</h3>
+        <p data-i18n="p.in">Portal de autoservicio, comunidad, documentos, vacaciones, calendario y turnos. El reto central fue la autorización: equipos y servicios con permisos distintos, resuelto con unidades, capacidades y alcances, y migración gradual desde roles fijos.</p>
+        <p class="stack mono">Next.js 16 · PostgreSQL · Docker</p></div>
+    </article>
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">cajas-de-escritorio</span></div><video muted loop playsinline preload="none" poster="media/cajas.jpg" data-src="media/cajas.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.inst">instalable</span><span class="tag">Linux · GNOME</span></div><h3 data-i18n="p.cjt">Cajas de Escritorio</h3>
+        <p data-i18n="p.cajas">Organizador de escritorio estilo Fences: de un escritorio desordenado a cajas que se llenan solas por reglas, cambian de color, se pliegan y conviven con widgets de reloj, clima y una pizarra de notas. Extensión de GNOME Shell sobre Wayland.</p>
+        <p class="stack mono">JavaScript · GJS · Cairo · GNOME Shell</p></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame phone"><video muted loop playsinline preload="none" poster="media/duo.jpg" data-src="media/duo.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.mvp">MVP funcional</span><span class="tag">PWA</span></div><h3>Duo</h3>
+        <p data-i18n="p.duo">App de gastos compartidos en pareja. Offline-first: cada cambio va a una cola de sincronización idempotente y la lógica de dominio es la misma en cliente y servidor, cubierta con pruebas automatizadas.</p>
+        <p class="stack mono">JavaScript · Fastify · Service Worker</p></div>
+    </article>
+  </div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+</body>
+</html>

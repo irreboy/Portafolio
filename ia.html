@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ingeniería de IA · Juan Prada</title>
+<meta name="description" content="Orquestación multi-agente, context engineering, MCP y evaluación de LLMs.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="ia">
+<main id="main">
+<section class="page-hero intro">
+  <span class="kick mono">// ai engineering</span>
+  <h1 data-i18n="a.h">Ingeniería de IA aplicada</h1>
+  <p class="sub" data-i18n="a.sub">Diseño y opero flujos agénticos: orquestación multi-modelo, context engineering, herramientas vía MCP y verificación en cada paso. La IA es parte del sistema, no un atajo.</p>
+</section>
+<section class="sec pt0 ia-sec">
+  <div class="orbit-wrap">
+    <div class="orbit" id="orbit" aria-label="Diagrama de orquestación de agentes">
+      <canvas id="beams" aria-hidden="true"></canvas>
+      <div class="ring ring1"></div><div class="ring ring2"></div>
+      <div class="core"><span class="mono">orchestrator</span><b>Hermes</b><small class="mono" data-i18n="o.core">agente principal</small></div>
+      <div class="onode m" data-r="1" data-a="0"><img src="media/logos/claude.svg" alt=""><span>Claude</span><em class="mono" data-i18n="o.razon">razonamiento</em></div>
+      <div class="onode m" data-r="1" data-a="72"><b class="mono">GPT</b><span>Codex</span><em class="mono" data-i18n="o.code">código</em></div>
+      <div class="onode m" data-r="1" data-a="144"><img src="media/logos/ollama.svg" alt=""><span data-i18n="o.local">LLM local</span><em class="mono" data-i18n="o.eval">evaluación</em></div>
+      <div class="onode m" data-r="1" data-a="216"><img src="media/logos/cloudflare.svg" alt=""><span>FLUX</span><em class="mono" data-i18n="o.img">imágenes</em></div>
+      <div class="onode m" data-r="1" data-a="288"><b class="mono">⚡</b><span>Llama 3.3</span><em class="mono">OpenRouter · Groq</em></div>
+      <div class="onode t" data-r="2" data-a="36"><img src="media/logos/modelcontextprotocol.svg" alt=""><span>MCP</span><em class="mono">tools</em></div>
+      <div class="onode t" data-r="2" data-a="96"><b class="mono">60</b><span>Skills</span><em class="mono" data-i18n="o.proc">memoria procedural</em></div>
+      <div class="onode t" data-r="2" data-a="156"><b class="mono">⇉</b><span data-i18n="o.sub">Subagentes</span><em class="mono" data-i18n="o.par">paralelo</em></div>
+      <div class="onode t" data-r="2" data-a="216"><b class="mono">▤</b><span>ESTADO.md</span><em class="mono" data-i18n="o.mem">memoria de proyecto</em></div>
+      <div class="onode t" data-r="2" data-a="276"><b class="mono">&gt;_</b><span data-i18n="o.tools">Terminal · Navegador</span><em class="mono">CDP · shell</em></div>
+      <div class="onode t" data-r="2" data-a="336"><img src="media/logos/github.svg" alt=""><span>GitHub</span><em class="mono">gh · PRs</em></div>
+    </div>
+    <div class="agent-term">
+      <div class="panel-bar"><span class="led"></span><span class="mono">hermes · session</span><span class="mono mut" id="agStep">00:00</span></div>
+      <pre class="mono" id="agTerm" aria-label="Simulación de una sesión de trabajo con agentes"></pre>
+    </div>
+  </div>
+
+  <div class="caps">
+    <div class="cap"><span class="mono">01</span><h3>Context engineering</h3><p data-i18n="a.c1">Qué entra a la ventana de contexto y cuándo: skills que se cargan solo si aplican, ESTADO.md por repositorio y salidas filtradas antes de llegar al modelo.</p></div>
+    <div class="cap"><span class="mono">02</span><h3>Prompt engineering</h3><p data-i18n="a.c2">Prompts de producción versionados: instrucciones de sistema, personas con idiolecto, inyección dinámica de estado y restricciones explícitas de salida.</p></div>
+    <div class="cap"><span class="mono">03</span><h3 data-i18n="a.c3t">Orquestación multi-agente</h3><p data-i18n="a.c3">Un agente principal reparte trabajo independiente a subagentes, elige modelo según la tarea y consolida resultados que luego verifico.</p></div>
+    <div class="cap"><span class="mono">04</span><h3>Tool calling · MCP</h3><p data-i18n="a.c4">Agentes con herramientas reales: terminal, navegador por CDP, GitHub, Google Workspace y servidores MCP, con aprobación humana para lo irreversible.</p></div>
+    <div class="cap"><span class="mono">05</span><h3 data-i18n="a.c5t">Evaluación de LLMs</h3><p data-i18n="a.c5">Harness propio con escenas fijas, chequeos automáticos y rúbrica manual para comparar modelos abiertos locales antes de decidir si hace falta un LoRA.</p></div>
+    <div class="cap"><span class="mono">06</span><h3 data-i18n="a.c6t">IA generativa en producto</h3><p data-i18n="a.c6">LLMs integrados en aplicaciones reales (conversación con memoria, contenido asistido) y generación de imágenes con FLUX, con control de cuotas y costos.</p></div>
+  </div>
+  <p class="quote" data-i18n="a.q">"La IA multiplica la velocidad. El criterio, la revisión y la responsabilidad sobre lo que llega a producción siguen siendo míos."</p>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+<script src="ia.js" defer></script>
+</body>
+</html>

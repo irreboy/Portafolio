@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa a Distancia · Caso de estudio · Juan Prada</title>
+<meta name="description" content="Caso de estudio: Casa a Distancia.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body data-page="desarrollo">
+<main id="main">
+<article class="case">
+  <header class="case-hero intro">
+    <a class="back mono" href="desarrollo.html">← <span class="es">Desarrollo</span><span class="en">Development</span></a>
+    <div class="tags"><span class="tag ok">en uso diario · used daily</span><span class="tag">PWA · Android</span></div>
+    <h1>Casa a Distancia</h1>
+    <p class="lead es">Una casa digital privada para una pareja a distancia: un lugar compartido que se actualiza en tiempo real.</p><p class="lead en">A private digital home for a long-distance couple: a shared place that updates in real time.</p>
+    <div class="cta"></div>
+  </header>
+  <nav class="ir-a mono" aria-label="Ir a"><span><span class="es">ir a</span><span class="en">jump to</span></span><a href="#idea"><span class="es">La idea</span><span class="en">The idea</span></a><a href="#decisiones"><span class="es">Decisiones</span><span class="en">Decisions</span></a><a href="#aprendizajes"><span class="es">Aprendizajes</span><span class="en">Lessons</span></a></nav>
+  <dl class="ficha" data-rev><div><dt><span class="es">Qué hice</span><span class="en">What I did</span></dt><dd><span class="es">Todo en solitario: diseño, base de datos con políticas RLS, tiempo real, notificaciones push y app Android.</span><span class="en">Everything solo: design, database with RLS policies, real time, push notifications and Android app.</span></dd></div><div><dt><span class="es">Qué demuestra</span><span class="en">What it shows</span></dt><dd><span class="es">Next.js 16 con App Router, Supabase de punta a punta y una interfaz con identidad propia.</span><span class="en">Next.js 16 with App Router, end-to-end Supabase and an interface with its own identity.</span></dd></div><div><dt><span class="es">Resultado</span><span class="en">Result</span></dt><dd><span class="es">En uso diario. 11 "cuartos", 43 migraciones de base de datos y pruebas automatizadas.</span><span class="en">Used daily. 11 "rooms", 43 database migrations and automated tests.</span></dd></div></dl>
+  <div class="show solo"><div class="shot"><div class="frame phone"><video muted loop playsinline preload="none" poster="media/casa.jpg" data-src="media/casa.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div></div>
+  <section class="case-sec" id="idea" data-rev><h2><span class="es">La idea</span><span class="en">The idea</span></h2><div class="es"><p>Reemplazar una app hecha en Apps Script por algo pensado para dos personas lejos: el ánimo del día, gestos que llegan al instante, recuerdos, finanzas compartidas, calendario, noches de cine sincronizadas y un juego de cartas para dos.</p></div><div class="en"><p>Replace an Apps Script app with something designed for two people far apart: daily mood, gestures that arrive instantly, memories, shared finances, calendar, synced movie nights and a two-player card game.</p></div></section><section class="case-sec" id="decisiones" data-rev><h2><span class="es">Decisiones</span><span class="en">Decisions</span></h2><div class="es"><ul><li><b>Login por PIN propio.</b> El acceso por código al correo resultó un enredo; cada perfil elige un PIN de 6 dígitos la primera vez.</li><li><b>Cada cuarto carga sus datos</b> del lado del cliente y se sincroniza con Supabase Realtime; cambiar de cuarto es instantáneo, con View Transitions.</li><li><b>Secretos en el servidor.</b> La autenticación vive en Server Actions y las integraciones con claves (LLM para frases y planes de lectura) en Route Handlers.</li><li><b>Políticas RLS</b> en todas las tablas: lo privado de cada uno queda separado de lo que construyen juntos.</li></ul></div><div class="en"><ul><li><b>Custom PIN login.</b> Email-code login turned out to be a hassle; each profile picks a 6-digit PIN the first time.</li><li><b>Each room loads its own data</b> client-side and syncs with Supabase Realtime; switching rooms is instant, with View Transitions.</li><li><b>Secrets stay on the server.</b> Auth lives in Server Actions and keyed integrations (an LLM for phrases and reading plans) in Route Handlers.</li><li><b>RLS policies</b> on every table: each person's private space is kept apart from what they build together.</li></ul></div></section><section class="case-sec" id="aprendizajes" data-rev><h2><span class="es">Aprendizajes</span><span class="en">Lessons</span></h2><div class="es"><p>Cuando los usuarios son dos personas que conoces, cada fricción se nota al día siguiente. Eso obliga a simplificar: menos pasos, más inmediatez.</p></div><div class="en"><p>When your users are two people you know, every bit of friction shows up the next day. That forces you to simplify: fewer steps, more immediacy.</p></div></section>
+  <section class="case-sec" data-rev><h2>Stack</h2><div class="stack-chips mono"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Supabase (Auth · Postgres · Storage · Realtime)</span><span>Web Push</span><span>Groq</span><span>Capacitor</span></div></section>
+  <a class="next-case" href="caso-clandestina.html" data-tilt><span class="mono"><span class="es">Siguiente caso</span><span class="en">Next case</span></span><b>Clandestina →</b></a>
+</article>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="comun.js" defer></script>
+</body>
+</html>
