@@ -21,7 +21,7 @@ window.I18N_EN = {
   't.dev': 'in development', 't.llm': 'LLM in product', 't.mvp': 'working MVP', 't.prod': 'in production', 't.empresa': 'company',
   't.pil': 'pilot', 't.inst': 'installable', 't.uso': 'used daily',
   'p.clan': 'Interactive chat fiction with AI characters that remember, have their own routine and take initiative. A rule-based scene director sets the pacing and injects it into the prompt; each character has its own idiolect. Images generated with FLUX on Cloudflare Workers AI.',
-  'p.casa': 'A digital home for a long-distance couple: daily mood, real-time gestures, memories, shared finances, calendar, synced movie nights and a two-player card game. PIN auth, Realtime, push notifications and LLM-assisted content.',
+  'p.casa': 'An 11-room digital home for a long-distance couple: real-time mood and gestures, GPS distance, calendar, Bible reader, synced movie room, finances, memories, a mailbox with push, a two-player card game and 7 presets that reskin the whole app.',
   'p.cit': 'Reports Center',
   'p.ci': 'Monthly reports for each service lived in two systems and spreadsheets. I consolidated them into one app to prepare, version and export to PDF, with a visual page studio, versioned SQL migrations, HTTPS and corporate sign-in.',
   'p.int': 'Corporate intranet',

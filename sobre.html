@@ -29,17 +29,90 @@
     <div class="cta"><a class="btn primary" href="cv/CV_Juan_Prada_Desarrollo.pdf" download data-i18n="s.cv">Descargar CV</a><a class="btn" href="index.html#contacto" data-i18n="hero.contacto">Contactar</a></div>
   </div>
 </section>
-<section class="sec" id="trayectoria">
-  <div class="sec-h" data-rev="kids"><span class="mono kick">// timeline</span><h2 data-i18n="tr.h">Trayectoria</h2></div>
-  <div class="tl" id="tl">
-    <div class="tl-line"><i class="tl-fill"></i></div>
-    <article class="tl-item now"><span class="when mono" data-i18n="tr.1d">jul 2026 – hoy</span><h3>Vzion</h3><p class="rol" data-i18n="tr.1t">Desarrollador de Software e Infraestructura</p><p data-i18n="tr.1">Centro de Informes, intranet corporativa, mesa de ayuda (FreeScout, PHP), automatizaciones con n8n y operación de VMs sobre VMware. Certificación VCAP en este periodo.</p></article>
-    <article class="tl-item"><span class="when mono" data-i18n="tr.2d">mar – jun 2026</span><h3>Virtualizar</h3><p class="rol" data-i18n="tr.2t">Desarrollador de Software y Automatización</p><p data-i18n="tr.2">Plataforma de evaluaciones VR con certificados QR, LMS con certificación verificable (QR + HMAC), SaaS de email marketing conectado a CRM y automatizaciones con Apps Script.</p></article>
-    <article class="tl-item"><span class="when mono" data-i18n="tr.3d">dic 2025 – feb 2026</span><h3>HubLab · Virtualizar</h3><p class="rol" data-i18n="tr.3t">Práctica profesional</p><p data-i18n="tr.3">Tres meses de práctica en el laboratorio de Virtualizar; al terminarla me contrataron de inmediato.</p></article>
-    <article class="tl-item"><span class="when mono">2025</span><h3>Kiko Milano</h3><p class="rol" data-i18n="tr.4t">Bodega y herramientas internas</p><p data-i18n="tr.4">Desarrollé una app Android (Java, SQLite) para digitalizar registros de bodega mientras trabajaba en operaciones.</p></article>
-    <article class="tl-item"><span class="when mono" data-i18n="tr.5d">título</span><h3>Instituto AIEP</h3><p class="rol" data-i18n="tr.5t">Técnico en Programación y Análisis de Sistemas</p></article>
+<section class="route" id="trayectoria">
+  <div class="route-pin">
+    <div class="route-head">
+      <span class="mono kick">// timeline</span>
+      <h2 data-i18n="tr.h">Trayectoria</h2>
+      <p class="sub"><span class="es">De la formación a hoy. Sigue la ruta.</span><span class="en">From school to today. Follow the road.</span></p>
+      <div class="route-meter mono"><b id="rYear">AIEP</b><i><em id="rBar"></em></i></div>
+    </div>
+    <div class="route-track" id="rTrack">
+      <svg class="route-svg" id="rSvg" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff6ad5"/><stop offset=".5" stop-color="#e040fb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+        <filter id="rglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+        <path class="r-base" id="rBase"/><path class="r-draw" id="rDraw"/><circle class="r-orb" id="rOrb" r="9"/></svg>
+    <article class="stop up" data-i="0">
+      <span class="stop-big mono" aria-hidden="true">AIEP</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">título</span><span class="en">degree</span></span>
+        <h3>Instituto AIEP</h3>
+        <p class="rol"><span class="es">Técnico en Programación y Análisis de Sistemas</span><span class="en">Programming & Systems Analysis Technician</span></p>
+        <p class="txt"><span class="es">La base: lógica de programación, bases de datos y análisis de sistemas.</span><span class="en">The foundation: programming logic, databases and systems analysis.</span></p>
+        <div class="unlock mono"><span>+ Java</span><span>+ SQL</span><span>+ PHP</span></div>
+      </div>
+    </article>
+    <article class="stop down" data-i="1">
+      <span class="stop-big mono" aria-hidden="true">2025</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">2025</span><span class="en">2025</span></span>
+        <h3>Kiko Milano</h3>
+        <p class="rol"><span class="es">Bodega y herramientas internas</span><span class="en">Warehouse & internal tools</span></p>
+        <p class="txt"><span class="es">Trabajando en operaciones, programé una app Android para digitalizar los registros de bodega.</span><span class="en">While working in operations, I built an Android app to digitize warehouse records.</span></p>
+        <div class="unlock mono"><span>+ Android</span><span>+ Java</span><span>+ SQLite</span></div>
+      </div>
+    </article>
+    <article class="stop up" data-i="2">
+      <span class="stop-big mono" aria-hidden="true">2025</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">dic 2025 – feb 2026</span><span class="en">Dec 2025 – Feb 2026</span></span>
+        <h3>HubLab · Virtualizar</h3>
+        <p class="rol"><span class="es">Práctica profesional</span><span class="en">Professional internship</span></p>
+        <p class="txt"><span class="es">Tres meses en el laboratorio de Virtualizar. Al terminar me contrataron de inmediato.</span><span class="en">Three months at Virtualizar's lab. I was hired right after it ended.</span></p>
+        <div class="unlock mono"><span>+ Apps Script</span><span>+ Google Workspace</span><span>+ APIs</span></div>
+      </div>
+    </article>
+    <article class="stop down" data-i="3">
+      <span class="stop-big mono" aria-hidden="true">2026</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">mar – jun 2026</span><span class="en">Mar – Jun 2026</span></span>
+        <h3>Virtualizar</h3>
+        <p class="rol"><span class="es">Desarrollador de Software y Automatización</span><span class="en">Software & Automation Developer</span></p>
+        <p class="txt"><span class="es">Evaluaciones VR con certificados QR, un LMS con certificación verificable y un SaaS de email marketing.</span><span class="en">VR assessments with QR certificates, an LMS with verifiable certification and an email-marketing SaaS.</span></p>
+        <div class="unlock mono"><span>+ Next.js</span><span>+ TypeScript</span><span>+ Supabase</span></div>
+      </div>
+    </article>
+    <article class="stop up" data-i="4">
+      <span class="stop-big mono" aria-hidden="true">2026</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">jul 2026 – hoy</span><span class="en">Jul 2026 – now</span></span>
+        <h3>Vzion</h3>
+        <p class="rol"><span class="es">Desarrollador de Software e Infraestructura</span><span class="en">Software & Infrastructure Developer</span></p>
+        <p class="txt"><span class="es">Centro de Informes, intranet corporativa, mesa de ayuda, n8n y operación de VMs sobre VMware.</span><span class="en">Reports Center, corporate intranet, help desk, n8n and VM operations on VMware.</span></p>
+        <div class="unlock mono"><span>+ Node.js</span><span>+ PostgreSQL</span><span>+ Docker</span><span>+ Agentes IA</span></div>
+      </div>
+    </article>
+    <article class="stop down" data-i="5">
+      <span class="stop-big mono" aria-hidden="true">VCAP</span>
+      <div class="stop-card">
+        <span class="when mono"><span class="es">oct 2026</span><span class="en">Oct 2026</span></span>
+        <h3>VMware VCAP</h3>
+        <p class="rol"><span class="es">Certificación avanzada</span><span class="en">Advanced certification</span></p>
+        <p class="txt"><span class="es">VMware Certified Advanced Professional – VMware Cloud Foundation Administrator.</span><span class="en">VMware Certified Advanced Professional – VMware Cloud Foundation Administrator.</span></p>
+        <div class="unlock mono"><span>+ VCF</span><span>+ vSphere</span></div>
+      </div>
+    </article>
+    <article class="stop next" data-i="6">
+      <div class="stop-card">
+        <span class="when mono"><span class="es">próximo</span><span class="en">next</span></span>
+        <h3><span class="es">Tu equipo</span><span class="en">Your team</span></h3>
+        <p class="txt"><span class="es">El siguiente paso de la ruta. ¿Lo damos juntos?</span><span class="en">The next step on the road. Shall we take it together?</span></p>
+        <a class="btn sm primary" href="index.html#contacto"><span class="es">Hablemos</span><span class="en">Let's talk</span></a>
+      </div>
+    </article>
+    </div>
   </div>
 </section>
+
 </main>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>

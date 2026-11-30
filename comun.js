@@ -117,6 +117,12 @@ const chips = $$('.ir-a a');
 if (chips.length) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chips.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
   chips.forEach(c => { const s = $(c.getAttribute('href')); s && io.observe(s); }); }
 
+/* ---------- galerías arrastrables ---------- */
+$$('.gallery').forEach(g => { let down = false, sx = 0, sl = 0;
+  g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = e.clientX; sl = g.scrollLeft; g.classList.add('drag'); });
+  addEventListener('pointerup', () => { down = false; g.classList.remove('drag'); });
+  g.addEventListener('pointermove', e => { if (down) g.scrollLeft = sl - (e.clientX - sx); }); });
+
 /* ---------- red de partículas y luz del cursor ---------- */
 const cv = $('#net');
 if (cv && !reduce) {
