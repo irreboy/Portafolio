@@ -45,7 +45,9 @@ const route = $('.route');
 let dist = 0, cur = 0, target = 0, running = false;
 function measure() {
   layout();
-  if (horiz) { dist = Math.max(0, track.scrollWidth - innerWidth + 120); route.style.height = (innerHeight + dist) + 'px'; }
+  if (horiz) { const last = stops[stops.length - 1], pad = Math.min(160, innerWidth * .08);
+    const left0 = track.parentElement.getBoundingClientRect().left;
+    dist = Math.max(0, left0 + last.offsetLeft + last.offsetWidth + pad - innerWidth); route.style.height = (innerHeight + dist + innerHeight * .25) + 'px'; }
   else { dist = 0; route.style.height = ''; track.style.transform = ''; }
   onScroll();
 }
