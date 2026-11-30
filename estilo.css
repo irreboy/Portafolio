@@ -134,8 +134,8 @@ h2{font-size:clamp(34px,4.6vw,58px);margin:6px 0 10px;letter-spacing:-.035em;lin
 .avail .dot{background:var(--ok);box-shadow:0 0 10px var(--ok)}
 h2.big{font-size:clamp(42px,7.5vw,104px);line-height:1.04;padding-bottom:.14em;margin:22px auto 2px;max-width:12ch;background:var(--grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:fluye 8s ease-in-out infinite}
 .contact-hero .sub{margin:0 auto}
-.contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-@media(max-width:1200px){.contact-grid{grid-template-columns:repeat(2,1fr)}}
+.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
 .ccard{position:relative;display:flex;align-items:center;gap:14px;padding:20px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-decoration:none;overflow:hidden;transition:border-color .3s,transform .3s}
 .ccard::before{content:"";position:absolute;inset:0;background:var(--grad);opacity:0;transition:opacity .35s}
 .ccard:hover{border-color:transparent;transform:translateY(-4px)}.ccard:hover::before{opacity:.14}
