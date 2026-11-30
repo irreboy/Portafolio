@@ -541,3 +541,7 @@ kbd{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid var(--li
   .dmini{display:block;margin:14px 0 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#0c0812;font-size:11.5px;line-height:1.65;color:var(--acc3);white-space:pre-wrap;overflow-x:auto}
 }
 @media(max-width:760px){.ir-a>span,.proj-index>span{white-space:nowrap;flex:none}}
+
+/* casos: la barra "ir a" no queda fija (tapaba títulos y contenido) */
+.ir-a{position:static}
+.case h2{scroll-margin-top:100px}
