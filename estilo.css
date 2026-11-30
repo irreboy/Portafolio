@@ -285,7 +285,7 @@ h2.big{font-size:clamp(42px,7.5vw,104px);line-height:.98;margin:22px auto 16px;m
 .portrait{position:relative;justify-self:center;width:min(420px,100%);aspect-ratio:5/6;border-radius:28px;transform-style:preserve-3d}
 .portrait-ring{position:absolute;inset:-3px;border-radius:30px;background:var(--grad);filter:blur(0);opacity:.9}
 .portrait-ring::after{content:"";position:absolute;inset:-40px;background:var(--grad);filter:blur(70px);opacity:.35;z-index:-1;border-radius:50%}
-.portrait-img{position:relative;display:block;width:100%;height:100%;object-fit:cover;border-radius:26px;border:3px solid var(--bg)}
+.portrait-img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:38% 30%;border-radius:26px;border:3px solid var(--bg)}
 .ptag{position:absolute;padding:8px 14px;border-radius:99px;font-size:12px;background:#160f22ee;border:1px solid #e040fb66;box-shadow:0 10px 30px #000a,0 0 20px #e040fb33;backdrop-filter:blur(8px);white-space:nowrap;animation:flota2 5s ease-in-out infinite}
 .ptag.t1{top:9%;left:-14%}.ptag.t2{top:46%;right:-16%;animation-delay:-1.6s}.ptag.t3{bottom:12%;left:-10%;animation-delay:-3.2s}
 .psig{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:#0c0812d9;border:1px solid #ffffff22;font-size:12px}
@@ -314,7 +314,7 @@ h2.big{font-size:clamp(42px,7.5vw,104px);line-height:.98;margin:22px auto 16px;m
 /* sobre */
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:center;padding:150px 0 40px}
 .about-photo{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 3px var(--bg),0 0 0 5px #e040fb88,0 30px 90px #000c,0 0 80px #e040fb33}
-.about-photo>img{width:100%;height:100%;object-fit:cover;display:block}
+.about-photo>img{width:100%;height:100%;object-fit:cover;object-position:38% 30%;display:block}
 .about h1{font-size:clamp(40px,5.5vw,70px);letter-spacing:-.04em;margin:10px 0 16px;line-height:1}
 .about .lead{color:var(--fg);font-size:19px;margin:0 0 14px}
 /* juegos */
@@ -357,7 +357,7 @@ h2.big{font-size:clamp(42px,7.5vw,104px);line-height:.98;margin:22px auto 16px;m
 .foot-links{margin-left:auto;display:flex;gap:10px;flex-wrap:wrap}
 .foot-bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:26px 0;font-size:12px}
 @media(max-width:900px){
-  .portrait{width:min(320px,86%);margin-top:20px}.ptag.t1{left:-6%}.ptag.t2{right:-6%}.ptag.t3{left:-4%}
+  .portrait{width:min(320px,86%);margin-top:20px}.ptag.t1{top:-16px;left:4%}.ptag.t2{top:64%;right:-4%}.ptag.t3{bottom:-16px;left:4%}
   .areas,.cases,.about{grid-template-columns:1fr}.about{padding-top:120px}.about-photo{max-width:380px}
   .ficha div{grid-template-columns:1fr;gap:4px}.ir-a{top:76px}.foot-links{margin-left:0}
 }
