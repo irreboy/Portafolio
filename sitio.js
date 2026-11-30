@@ -257,10 +257,13 @@ addEventListener('load', () => {
   // trayectoria: la línea se llena con el scroll
   gsap.to('.tl', { '--p': 1, ease: 'none', scrollTrigger: { trigger: '.tl', start: 'top 70%', end: 'bottom 60%', scrub: .5, onUpdate: s => $('.tl-fill').style.transform = `scaleY(${s.progress})` } });
   $$('.tl-item').forEach((it, i) => gsap.from(it, { x: (i % 2 ? -1 : 1) * 60, opacity: 0, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: it, start: 'top 85%', once: true } }));
-  gsap.from('.ccard', { y: 40, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.contact-grid', start: 'top 88%', once: true } });
-  gsap.from('.cform, .cvbox', { y: 40, opacity: 0, stagger: .12, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.contact-split', start: 'top 88%', once: true } });
+  gsap.from('.ccard', { opacity: 0, stagger: .08, duration: .7, ease: 'power2.out', scrollTrigger: { trigger: '.contact-grid', start: 'top 95%', once: true } });
+  gsap.from('.cform, .cvbox', { opacity: 0, stagger: .12, duration: .8, ease: 'power2.out', scrollTrigger: { trigger: '.contact-split', start: 'top 95%', once: true } });
   // botones magnéticos
-  if (hover) $$('.btn, .ccard').forEach(b => {
+  // los videos cambian de alto al cargar: recalcular posiciones de los disparadores
+  $$('video').forEach(v => v.addEventListener('loadedmetadata', () => ScrollTrigger.refresh(), { once: true }));
+  setTimeout(() => ScrollTrigger.refresh(), 1500);
+  if (hover) $$('.btn').forEach(b => {
     b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .12, y: (e.clientY - r.top - r.height / 2) * .2, duration: .3 }); });
     b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,.4)' }));
   });
