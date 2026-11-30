@@ -1,7 +1,7 @@
 // Textos en inglés. El español vive en el HTML (data-i18n) y se guarda al cargar.
 window.I18N_EN = {
   'nav.dev': 'Development', 'nav.juegos': 'Games', 'nav.sobre': 'About', 'nav.inicio': 'Home',
-  'f.h': "Let's talk?", 'f.sub': 'Available now · Santiago / remote',
+  'f.h': 'Hiring, or have a project in mind?', 'f.sub': 'Available now · Santiago / remote',
   'd.h': 'End-to-end applications', 'd.sub': 'From the data model and the server to an interface that works on your phone.',
   'c.ver': 'View case study →',
   'ar.k': '// areas', 'ar.h': 'Three crafts, one standard', 'ar.sub': 'Pick where to start. Each area has its own projects, decisions and results.',

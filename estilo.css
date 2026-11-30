@@ -489,3 +489,13 @@ kbd{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid var(--li
 @media(max-width:899px){.route-track{padding-left:56px}.stop-card::before{left:-37px}.stop-big{font-size:64px}}
 
 .proj-index>span{color:var(--mut);margin-right:6px;text-transform:uppercase;letter-spacing:.12em;font-size:11px}.proj-index a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;text-decoration:none;color:var(--mut);transition:.25s}.proj-index a:hover{color:var(--fg);border-color:var(--acc);background:#e040fb1c}
+
+/* navbar: animación solo al pasar el mouse */
+.links a span{display:inline-block;transition:transform .3s cubic-bezier(.3,1.6,.5,1),letter-spacing .3s}
+.links a i{transition:color .25s,transform .3s}
+.links a:hover span{transform:translateY(-1px) scale(1.09)}
+.links a:hover i{transform:translateY(-3px)}
+.links a::after{content:"";position:absolute;left:50%;right:50%;bottom:3px;height:2px;border-radius:2px;background:var(--grad);transition:left .3s,right .3s;box-shadow:0 0 8px var(--acc)}
+.links a:hover::after{left:14px;right:14px}
+.links a.act::after{display:none}
+@media (prefers-reduced-motion:reduce){.links a:hover span,.links a:hover i{transform:none}}

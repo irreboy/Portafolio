@@ -38,7 +38,7 @@ document.body.insertAdjacentHTML('beforeend', `
 <footer class="foot">
   <div class="foot-cta">
     <img class="foot-avatar" src="media/irreboy.jpg" alt="Avatar irreboy" width="64" height="64">
-    <div><b data-i18n="f.h">¿Hablamos?</b><span class="mut" data-i18n="f.sub">Disponible ahora · Santiago / remoto</span></div>
+    <div><b data-i18n="f.h">¿Tienes una vacante o un proyecto?</b><span class="mut" data-i18n="f.sub">Disponible ahora · Santiago / remoto</span></div>
     <div class="foot-links">
       <a class="btn sm" href="mailto:jdpber@gmail.com">jdpber@gmail.com</a>
       <a class="btn sm" href="https://wa.me/56935054823" target="_blank" rel="noopener">WhatsApp</a>
