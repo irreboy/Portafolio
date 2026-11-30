@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juan Prada · Desarrollador Full-stack · IA aplicada · VMware VCAP</title>
+<meta name="description" content="Juan David Prada Bernate, Santiago de Chile. Desarrollador full-stack (React, Next.js, Node.js, PostgreSQL), ingeniería de IA aplicada (agentes, orquestación, MCP, context engineering) y certificación VMware Certified Advanced Professional.">
+<meta property="og:title" content="Juan Prada · Desarrollador Full-stack · IA aplicada">
+<meta property="og:description" content="Aplicaciones web de extremo a extremo, flujos agénticos con IA y la infraestructura donde corren.">
+<meta name="theme-color" content="#0c0812">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="skip" href="#proyectos" data-i18n="skip">Saltar al contenido</a>
+<div id="prog"></div><div id="glow"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#inicio" aria-label="Juan Prada, inicio"><span class="logo">JP</span><span class="bname">Juan Prada</span></a>
+  <nav class="links" aria-label="Secciones">
+    <span class="pill" aria-hidden="true"></span>
+    <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+    <a href="#ia" data-i18n="nav.ia">Ingeniería IA</a>
+    <a href="#infra" data-i18n="nav.infra">Infraestructura</a>
+    <a href="#trayectoria" data-i18n="nav.tray">Trayectoria</a>
+    <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+  </nav>
+  <div class="nav-r">
+    <button id="lang" class="lang mono" aria-label="Cambiar idioma / Switch language"><span data-l="es">ES</span>/<span data-l="en">EN</span></button>
+    <a class="btn sm primary hire" href="#contacto" data-i18n="nav.hire">Hablemos</a>
+    <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="#proyectos" data-i18n="nav.proyectos">Proyectos</a>
+  <a href="#ia" data-i18n="nav.ia">Ingeniería IA</a>
+  <a href="#infra" data-i18n="nav.infra">Infraestructura</a>
+  <a href="#trayectoria" data-i18n="nav.tray">Trayectoria</a>
+  <a href="#contacto" data-i18n="nav.contacto">Contacto</a>
+</div>
+
+<main>
+<section id="inicio" class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="hero-txt">
+    <a class="vcap-chip mono" href="#infra"><span class="dot"></span>VMware Certified Advanced Professional</a>
+    <h1 id="h1"><span class="ln">Juan David</span><span class="ln grad">Prada Bernate</span></h1>
+    <p class="role mono" data-i18n="hero.role">Full-stack Junior · Ingeniería de IA aplicada</p>
+    <p class="lead" data-i18n="hero.lead">Construyo aplicaciones web de extremo a extremo, diseño flujos de trabajo con agentes de IA y despliego todo en la infraestructura que administro. Santiago de Chile.</p>
+    <div class="cta">
+      <a class="btn primary" href="#proyectos" data-i18n="hero.ver">Ver proyectos</a>
+      <a class="btn" href="#contacto" data-i18n="hero.contacto">Contactar</a>
+    </div>
+  </div>
+  <div class="panel" aria-label="Estado de sistemas">
+    <div class="panel-bar"><span class="led"></span><span class="mono" data-i18n="panel.title">estado de sistemas</span><span class="mono mut" id="reloj">--:--:--</span></div>
+    <pre class="term mono" id="term"></pre>
+    <ul class="status mono" id="status"></ul>
+  </div>
+  <a class="scroll-hint mono" href="#proyectos" aria-label="Bajar">scroll ↓</a>
+</section>
+
+<section class="stackwall" aria-label="Tecnologías">
+  <div class="row r1"><div class="track">
+    <span><img src="media/logos/react.svg" alt="">React</span><span><img src="media/logos/nextdotjs.svg" alt="">Next.js</span><span><img src="media/logos/typescript.svg" alt="">TypeScript</span><span><img src="media/logos/nodedotjs.svg" alt="">Node.js</span><span><img src="media/logos/fastify.svg" alt="">Fastify</span><span><img src="media/logos/postgresql.svg" alt="">PostgreSQL</span><span><img src="media/logos/supabase.svg" alt="">Supabase</span><span><img src="media/logos/javascript.svg" alt="">JavaScript</span><span><img src="media/logos/php.svg" alt="">PHP</span><span><img src="media/logos/python.svg" alt="">Python</span><span><img src="media/logos/git.svg" alt="">Git</span><span><img src="media/logos/github.svg" alt="">GitHub</span>
+  </div></div>
+  <div class="row r2"><div class="track">
+    <span><img src="media/logos/claude.svg" alt="">Claude</span><span><img src="media/logos/anthropic.svg" alt="">Anthropic API</span><span><img src="media/logos/modelcontextprotocol.svg" alt="">MCP</span><span><img src="media/logos/ollama.svg" alt="">LLM locales</span><span><img src="media/logos/n8n.svg" alt="">n8n</span><span><img src="media/logos/cloudflare.svg" alt="">Workers AI</span><span><img src="media/logos/vmware.svg" alt="">VMware VCF</span><span><img src="media/logos/proxmox.svg" alt="">Proxmox</span><span><img src="media/logos/veeam.svg" alt="">Veeam</span><span><img src="media/logos/docker.svg" alt="">Docker</span><span><img src="media/logos/nginx.svg" alt="">Nginx</span><span><img src="media/logos/linux.svg" alt="">Linux</span><span><img src="media/logos/vercel.svg" alt="">Vercel</span>
+  </div></div>
+</section>
+
+<section id="proyectos" class="sec">
+  <div class="sec-h"><span class="mono kick" data-i18n="p.k">// proyectos</span><h2 data-i18n="p.h">Lo que he construido</h2><p class="sub" data-i18n="p.sub">Grabaciones reales de cada aplicación corriendo. En los de empresa, los datos son de ejemplo.</p></div>
+  <div class="showcase">
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">clandestina</span></div><video muted loop playsinline preload="none" poster="media/clandestina.jpg" data-src="media/clandestina.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag live" data-i18n="t.dev">en desarrollo</span><span class="tag ia" data-i18n="t.llm">LLM en producto</span></div><h3>Clandestina</h3>
+        <p data-i18n="p.clan">Ficción interactiva por chat con personajes de IA que recuerdan, tienen rutina propia y toman la iniciativa. Un director de escena por reglas decide el ritmo y lo inyecta al prompt; cada personaje tiene idiolecto propio. Imágenes generadas con FLUX en Cloudflare Workers AI.</p>
+        <p class="stack mono">Node.js · PostgreSQL · OpenRouter · Prompt engineering · GSAP</p><div class="lnks"><a class="lnk mono" href="https://github.com/irreboy/Clandestina" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame phone"><video muted loop playsinline preload="none" poster="media/casa.jpg" data-src="media/casa.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.uso">en uso diario</span><span class="tag">PWA · Android</span></div><h3>Casa a Distancia</h3>
+        <p data-i18n="p.casa">Una casa digital para una pareja a distancia: estado de ánimo, gestos en tiempo real, recuerdos, finanzas compartidas, calendario, cine sincronizado y un juego de cartas para dos. Autenticación por PIN, Realtime, notificaciones push y contenido asistido con LLM.</p>
+        <p class="stack mono">Next.js 16 · React 19 · TypeScript · Supabase · Groq · Web Push</p></div>
+    </article>
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">centro-de-informes</span></div><video muted loop playsinline preload="none" poster="media/centro-informes.jpg" data-src="media/centro-informes.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.prod">en producción</span><span class="tag" data-i18n="t.empresa">empresa</span></div><h3 data-i18n="p.cit">Centro de Informes</h3>
+        <p data-i18n="p.ci">Los informes mensuales de cada servicio vivían en dos sistemas y en planillas. Los consolidé en una aplicación para preparar, versionar y exportar a PDF, con estudio visual de páginas, migraciones SQL versionadas, HTTPS e inicio de sesión corporativo.</p>
+        <p class="stack mono">Node.js · PostgreSQL · Docker · Nginx</p></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">intranet</span></div><video muted loop playsinline preload="none" poster="media/intranet.jpg" data-src="media/intranet.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag live" data-i18n="t.pil">piloto</span><span class="tag" data-i18n="t.empresa">empresa</span></div><h3 data-i18n="p.int">Intranet corporativa</h3>
+        <p data-i18n="p.in">Portal de autoservicio, comunidad, documentos, vacaciones, calendario y turnos. El reto central fue la autorización: equipos y servicios con permisos distintos, resuelto con unidades, capacidades y alcances, y migración gradual desde roles fijos.</p>
+        <p class="stack mono">Next.js 16 · PostgreSQL · Docker</p></div>
+    </article>
+
+    <article class="show">
+      <div class="shot"><div class="frame browser"><div class="bar"><i></i><i></i><i></i><span class="mono">cajas-de-escritorio</span></div><video muted loop playsinline preload="none" poster="media/cajas.jpg" data-src="media/cajas.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.inst">instalable</span><span class="tag">Linux · GNOME</span></div><h3 data-i18n="p.cjt">Cajas de Escritorio</h3>
+        <p data-i18n="p.cajas">Organizador de escritorio estilo Fences: de un escritorio desordenado a cajas que se llenan solas por reglas, cambian de color, se pliegan y conviven con widgets de reloj, clima y una pizarra de notas. Extensión de GNOME Shell sobre Wayland.</p>
+        <p class="stack mono">JavaScript · GJS · Cairo · GNOME Shell</p><div class="lnks"><a class="lnk mono" href="https://github.com/irreboy/EasyLinuxDesktop" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </article>
+
+    <article class="show rev2">
+      <div class="shot"><div class="frame phone"><video muted loop playsinline preload="none" poster="media/duo.jpg" data-src="media/duo.mp4"></video><button class="zoom" aria-label="Ampliar">⤢</button></div></div>
+      <div class="info"><div class="tags"><span class="tag ok" data-i18n="t.mvp">MVP funcional</span><span class="tag">PWA</span></div><h3>Duo</h3>
+        <p data-i18n="p.duo">App de gastos compartidos en pareja. Offline-first: cada cambio va a una cola de sincronización idempotente y la lógica de dominio es la misma en cliente y servidor, cubierta con pruebas automatizadas.</p>
+        <p class="stack mono">JavaScript · Fastify · Service Worker</p><div class="lnks"><a class="lnk mono" href="https://github.com/irreboy/duo" target="_blank" rel="noopener">GitHub ↗</a></div></div>
+    </article>
+  </div>
+</section>
+
+<section id="ia" class="sec ia-sec">
+  <div class="sec-h"><span class="mono kick">// ai engineering</span><h2 data-i18n="a.h">Ingeniería de IA aplicada</h2><p class="sub" data-i18n="a.sub">Diseño y opero flujos agénticos: orquestación multi-modelo, context engineering, herramientas vía MCP y verificación en cada paso. La IA es parte del sistema, no un atajo.</p></div>
+
+  <div class="orbit-wrap">
+    <div class="orbit" id="orbit" aria-label="Diagrama de orquestación de agentes">
+      <canvas id="beams" aria-hidden="true"></canvas>
+      <div class="ring ring1"></div><div class="ring ring2"></div>
+      <div class="core"><span class="mono">orchestrator</span><b>Hermes</b><small class="mono" data-i18n="o.core">agente principal</small></div>
+      <div class="onode m" data-r="1" data-a="0"><img src="media/logos/claude.svg" alt=""><span>Claude</span><em class="mono" data-i18n="o.razon">razonamiento</em></div>
+      <div class="onode m" data-r="1" data-a="72"><b class="mono">GPT</b><span>Codex</span><em class="mono" data-i18n="o.code">código</em></div>
+      <div class="onode m" data-r="1" data-a="144"><img src="media/logos/ollama.svg" alt=""><span data-i18n="o.local">LLM local</span><em class="mono" data-i18n="o.eval">evaluación</em></div>
+      <div class="onode m" data-r="1" data-a="216"><img src="media/logos/cloudflare.svg" alt=""><span>FLUX</span><em class="mono" data-i18n="o.img">imágenes</em></div>
+      <div class="onode m" data-r="1" data-a="288"><b class="mono">⚡</b><span>Llama 3.3</span><em class="mono">OpenRouter · Groq</em></div>
+      <div class="onode t" data-r="2" data-a="36"><img src="media/logos/modelcontextprotocol.svg" alt=""><span>MCP</span><em class="mono">tools</em></div>
+      <div class="onode t" data-r="2" data-a="96"><b class="mono">60</b><span>Skills</span><em class="mono" data-i18n="o.proc">memoria procedural</em></div>
+      <div class="onode t" data-r="2" data-a="156"><b class="mono">⇉</b><span data-i18n="o.sub">Subagentes</span><em class="mono" data-i18n="o.par">paralelo</em></div>
+      <div class="onode t" data-r="2" data-a="216"><b class="mono">▤</b><span>ESTADO.md</span><em class="mono" data-i18n="o.mem">memoria de proyecto</em></div>
+      <div class="onode t" data-r="2" data-a="276"><b class="mono">&gt;_</b><span data-i18n="o.tools">Terminal · Navegador</span><em class="mono">CDP · shell</em></div>
+      <div class="onode t" data-r="2" data-a="336"><img src="media/logos/github.svg" alt=""><span>GitHub</span><em class="mono">gh · PRs</em></div>
+    </div>
+    <div class="agent-term">
+      <div class="panel-bar"><span class="led"></span><span class="mono">hermes · session</span><span class="mono mut" id="agStep">00:00</span></div>
+      <pre class="mono" id="agTerm" aria-label="Simulación de una sesión de trabajo con agentes"></pre>
+    </div>
+  </div>
+
+  <div class="caps">
+    <div class="cap"><span class="mono">01</span><h3>Context engineering</h3><p data-i18n="a.c1">Qué entra a la ventana de contexto y cuándo: skills que se cargan solo si aplican, ESTADO.md por repositorio y salidas filtradas antes de llegar al modelo.</p></div>
+    <div class="cap"><span class="mono">02</span><h3>Prompt engineering</h3><p data-i18n="a.c2">Prompts de producción versionados: instrucciones de sistema, personas con idiolecto, inyección dinámica de estado y restricciones explícitas de salida.</p></div>
+    <div class="cap"><span class="mono">03</span><h3 data-i18n="a.c3t">Orquestación multi-agente</h3><p data-i18n="a.c3">Un agente principal reparte trabajo independiente a subagentes, elige modelo según la tarea y consolida resultados que luego verifico.</p></div>
+    <div class="cap"><span class="mono">04</span><h3>Tool calling · MCP</h3><p data-i18n="a.c4">Agentes con herramientas reales: terminal, navegador por CDP, GitHub, Google Workspace y servidores MCP, con aprobación humana para lo irreversible.</p></div>
+    <div class="cap"><span class="mono">05</span><h3 data-i18n="a.c5t">Evaluación de LLMs</h3><p data-i18n="a.c5">Harness propio con escenas fijas, chequeos automáticos y rúbrica manual para comparar modelos abiertos locales antes de decidir si hace falta un LoRA.</p></div>
+    <div class="cap"><span class="mono">06</span><h3 data-i18n="a.c6t">IA generativa en producto</h3><p data-i18n="a.c6">LLMs integrados en aplicaciones reales (conversación con memoria, contenido asistido) y generación de imágenes con FLUX, con control de cuotas y costos.</p></div>
+  </div>
+  <p class="quote" data-i18n="a.q">"La IA multiplica la velocidad. El criterio, la revisión y la responsabilidad sobre lo que llega a producción siguen siendo míos."</p>
+</section>
+
+<section id="infra" class="sec infra-sec">
+  <div class="sec-h"><span class="mono kick">// infra</span><h2 data-i18n="cert.h">Certificación e infraestructura</h2><p class="sub" data-i18n="cert.sub">Nivel avanzado de VMware by Broadcom, poco común en un perfil de desarrollo.</p></div>
+  <div class="cert-wrap">
+    <button class="cert-card" id="certCard" aria-label="Ver certificado completo">
+      <img src="media/certificado-vcap.jpg" alt="Certificado VMware Certified Advanced Professional – VMware Cloud Foundation Administrator a nombre de Juan Prada" width="1600" height="1236" draggable="false">
+      <span class="shine"></span>
+    </button>
+    <div class="cert-info">
+      <span class="kick mono">VMware by Broadcom</span>
+      <h3>VMware Certified Advanced Professional</h3>
+      <p class="cert-track">VMware Cloud Foundation Administrator</p>
+      <dl class="mono">
+        <div><dt data-i18n="cert.fecha">Fecha</dt><dd data-i18n="cert.fechav">16 de octubre de 2026</dd></div>
+        <div><dt>Candidate ID</dt><dd>BDCM01422098</dd></div>
+      </dl>
+      <p class="mut" data-i18n="cert.txt">Valida la administración de VMware Cloud Foundation, la plataforma de nube privada sobre vSphere. Me permite entender y operar la infraestructura donde corren las aplicaciones que escribo.</p>
+    </div>
+  </div>
+
+  <div class="explode" id="explode">
+    <div class="ex-copy">
+      <h3 data-i18n="ex.h">Del componente a la máquina virtual</h3>
+      <p class="mut" data-i18n="ex.sub">Así se despliegan mis aplicaciones de empresa. Baja para desarmar la pila capa por capa.</p>
+      <ol class="ex-legend mono">
+        <li data-l="0"><b>06</b> <span data-i18n="ex.l0">Interfaz · React / Next.js</span></li>
+        <li data-l="1"><b>05</b> <span data-i18n="ex.l1">API · Node.js / Fastify</span></li>
+        <li data-l="2"><b>04</b> <span data-i18n="ex.l2">Datos · PostgreSQL</span></li>
+        <li data-l="3"><b>03</b> <span data-i18n="ex.l3">Contenedores · Docker + Nginx TLS</span></li>
+        <li data-l="4"><b>02</b> <span data-i18n="ex.l4">Virtualización · VMware / Proxmox</span></li>
+        <li data-l="5"><b>01</b> <span data-i18n="ex.l5">Respaldo · Veeam</span></li>
+      </ol>
+    </div>
+    <div class="ex-stage" aria-hidden="true">
+      <div class="ex-scene">
+        <div class="layer" style="--i:0"><div class="lface"><img src="media/logos/react.svg" alt=""><img src="media/logos/nextdotjs.svg" alt=""><span>UI</span></div></div>
+        <div class="layer" style="--i:1"><div class="lface"><img src="media/logos/nodedotjs.svg" alt=""><img src="media/logos/fastify.svg" alt=""><span>API</span></div></div>
+        <div class="layer" style="--i:2"><div class="lface"><img src="media/logos/postgresql.svg" alt=""><span>DATA</span></div></div>
+        <div class="layer" style="--i:3"><div class="lface"><img src="media/logos/docker.svg" alt=""><img src="media/logos/nginx.svg" alt=""><span>RUN</span></div></div>
+        <div class="layer" style="--i:4"><div class="lface"><img src="media/logos/vmware.svg" alt=""><img src="media/logos/proxmox.svg" alt=""><span>VM</span></div></div>
+        <div class="layer" style="--i:5"><div class="lface"><img src="media/logos/veeam.svg" alt=""><span>BACKUP</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trayectoria" class="sec">
+  <div class="sec-h"><span class="mono kick">// timeline</span><h2 data-i18n="tr.h">Trayectoria</h2></div>
+  <div class="tl" id="tl">
+    <div class="tl-line"><i class="tl-fill"></i></div>
+    <article class="tl-item now"><span class="when mono" data-i18n="tr.1d">jul 2026 – hoy</span><h3>Vzion</h3><p class="rol" data-i18n="tr.1t">Desarrollador de Software e Infraestructura</p><p data-i18n="tr.1">Centro de Informes, intranet corporativa, mesa de ayuda (FreeScout, PHP), automatizaciones con n8n y operación de VMs sobre VMware. Certificación VCAP en este periodo.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.2d">feb – jun 2026</span><h3>Virtualizar</h3><p class="rol" data-i18n="tr.2t">Desarrollador de Software y Automatización</p><p data-i18n="tr.2">Plataforma de evaluaciones VR con certificados QR, LMS con certificación verificable (QR + HMAC), SaaS de email marketing conectado a CRM y automatizaciones con Apps Script.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.3d">dic 2025</span><h3>HubLab · Virtualizar</h3><p class="rol" data-i18n="tr.3t">Práctica profesional</p><p data-i18n="tr.3">Mi entrada al desarrollo profesional, en el laboratorio de Virtualizar. Al terminar la práctica me quedé en la empresa.</p></article>
+    <article class="tl-item"><span class="when mono">2025</span><h3>Kiko Milano</h3><p class="rol" data-i18n="tr.4t">Bodega y herramientas internas</p><p data-i18n="tr.4">Desarrollé una app Android (Java, SQLite) para digitalizar registros de bodega mientras trabajaba en operaciones.</p></article>
+    <article class="tl-item"><span class="when mono" data-i18n="tr.5d">título</span><h3>Instituto AIEP</h3><p class="rol" data-i18n="tr.5t">Técnico en Programación y Análisis de Sistemas</p></article>
+  </div>
+</section>
+
+<section id="contacto" class="sec contact">
+  <div class="contact-hero">
+    <span class="avail mono"><span class="dot"></span><span data-i18n="ct.avail">Disponible ahora · Santiago / remoto</span></span>
+    <h2 class="big" data-i18n="ct.h">¿Construimos algo juntos?</h2>
+    <p class="sub" data-i18n="ct.sub">Busco un equipo donde crecer como desarrollador full-stack. Respondo el mismo día.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="ccard">
+      <span class="ci mono">@</span>
+      <div><span class="lbl mono" data-i18n="ct.mail">correo</span><a class="val" href="mailto:jdpber@gmail.com">jdpber@gmail.com</a></div>
+      <button class="copy mono" data-copy="jdpber@gmail.com" data-i18n="ct.copy">copiar</button>
+    </div>
+    <a class="ccard wa" href="https://wa.me/56935054823" target="_blank" rel="noopener"><span class="ci">✆</span><div><span class="lbl mono">WhatsApp</span><span class="val">+56 9 3505 4823</span></div><span class="go">→</span></a>
+    <a class="ccard" href="https://github.com/irreboy" target="_blank" rel="noopener"><span class="ci"><img src="media/logos/github.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">GitHub</span><span class="val">github.com/irreboy</span></div><span class="go">↗</span></a>
+  </div>
+  <div class="contact-split">
+    <form class="cform" id="cform">
+      <h3 data-i18n="ct.fh">Escríbeme directo</h3>
+      <div class="frow">
+        <label><span class="mono" data-i18n="ct.fn">nombre</span><input name="n" required autocomplete="name"></label>
+        <label><span class="mono" data-i18n="ct.fe">empresa o rol</span><input name="e"></label>
+      </div>
+      <label><span class="mono" data-i18n="ct.fm">mensaje</span><textarea name="m" rows="4" required></textarea></label>
+      <button class="btn primary" type="submit" data-i18n="ct.fs">Enviar por correo</button>
+    </form>
+    <div class="cvbox">
+      <h3 data-i18n="ct.cvh">Descarga mi CV</h3>
+      <a class="dl" href="cv/CV_Juan_Prada_Desarrollo.pdf" download><b data-i18n="cv.dev">Desarrollo web full-stack</b><span class="mono">PDF ↓</span></a>
+      <a class="dl" href="cv/CV_Juan_Prada_Infraestructura.pdf" download><b data-i18n="cv.inf">Infraestructura y virtualización</b><span class="mono">PDF ↓</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><span class="mono">© 2026 Juan David Prada Bernate</span><span class="mono mut" data-i18n="foot">HTML, CSS y JavaScript a mano, sin build · hecho junto a mis agentes</span></footer>
+
+<div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+<div id="lightbox" class="lightbox" hidden><button class="lb-x" aria-label="Cerrar">×</button><div class="lb-body"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script src="i18n.js" defer></script>
+<script src="sitio.js" defer></script>
+</body>
+</html>
