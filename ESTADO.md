@@ -14,3 +14,5 @@ Vista previa: `python3 -m http.server 4310` desde esta carpeta.
 Navbar: avatar irreboy con estado, rol rotativo, enlaces numerados con scramble y paleta de comandos Ctrl/⌘+K (en `comun.js`). Favicon = avatar irreboy (`favicon-64.png`).
 Posicionamiento sticky (no pin de GSAP) en trayectoria y datacenter: el pin provocaba saltos de scroll.
 Clandestina: maquetas inventadas de la app (`media/clandestina/app-*.jpg`, fuente en ~/.hermes/cache/scratch/clan-mock/app.html; marcadas como maqueta en el sitio).
+
+Publicado en GitHub Pages: https://irreboy.github.io/Portafolio/ (repo público, rama main, raíz). Cada push a main redepliega en ~1 min.
