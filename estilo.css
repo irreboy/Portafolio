@@ -402,7 +402,7 @@ h2.big{font-size:clamp(42px,7.5vw,104px);line-height:1.04;padding-bottom:.14em;m
 .gphone{flex:none;width:230px;margin:0;scroll-snap-align:start;text-align:center}
 .gphone .frame.phone{max-width:none;border-width:7px;border-radius:32px}
 .gphone .frame.phone::before{width:64px;height:16px;top:6px}
-.gphone img,.gphone video{display:block;width:100%;aspect-ratio:390/760;object-fit:cover;object-position:top;border-radius:25px;pointer-events:none}
+.gphone img,.gphone video{display:block;width:100%;height:auto;aspect-ratio:390/760;object-fit:contain;object-position:top;border-radius:25px;pointer-events:none}
 .gphone figcaption{margin-top:12px;font-size:12px;color:var(--mut)}
 .gphone:hover .frame{box-shadow:0 0 0 1px var(--acc),0 20px 60px #000a,0 0 50px #e040fb44}
 .rooms{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:20px}
