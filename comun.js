@@ -42,6 +42,7 @@ document.body.insertAdjacentHTML('beforeend', `
     <div class="foot-links">
       <a class="btn sm" href="mailto:jdpber@gmail.com">jdpber@gmail.com</a>
       <a class="btn sm" href="https://wa.me/56935054823" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn sm" href="https://www.linkedin.com/in/juanpradab" target="_blank" rel="noopener">LinkedIn ↗</a>
       <a class="btn sm" href="https://github.com/irreboy" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
@@ -100,6 +101,7 @@ const CMDS = () => { const en = lang === 'en'; return [
   ...[['desarrollo.html#clandestina', 'Clandestina'], ['desarrollo.html#casa', 'Casa a Distancia'], ['desarrollo.html#informes', en ? 'Reports Center' : 'Centro de Informes'], ['desarrollo.html#intranet', 'Intranet'], ['desarrollo.html#cajas', en ? 'Desktop Boxes' : 'Cajas de Escritorio'], ['desarrollo.html#duo', 'Duo'], ['infraestructura.html#deploy', en ? 'From commit to datacenter' : 'Del commit al datacenter']]
     .map(([h, t]) => ({ t, k: en ? 'project' : 'proyecto', go: () => location.href = h })),
   { t: en ? 'Copy email' : 'Copiar correo', k: en ? 'action' : 'acción', go: () => { navigator.clipboard && navigator.clipboard.writeText('jdpber@gmail.com'); PJ.toast(en ? 'Email copied ✓' : 'Correo copiado ✓'); } },
+  { t: 'LinkedIn', k: en ? 'action' : 'acción', go: () => open('https://www.linkedin.com/in/juanpradab', '_blank') },
   { t: 'WhatsApp', k: en ? 'action' : 'acción', go: () => open('https://wa.me/56935054823', '_blank') },
   { t: en ? 'Download résumé' : 'Descargar CV', k: en ? 'action' : 'acción', go: () => location.href = 'cv/CV_Juan_Prada_Desarrollo.pdf' },
   { t: en ? 'Cambiar a español' : 'Switch to English', k: en ? 'action' : 'acción', go: () => $('#lang').click() }]; };
