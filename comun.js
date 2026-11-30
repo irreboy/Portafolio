@@ -12,20 +12,28 @@ window.PJ = { $, $$, reduce, hover, wait: ms => new Promise(r => setTimeout(r, m
 const NAV = [['desarrollo', 'desarrollo.html', 'nav.dev', 'Desarrollo'], ['ia', 'ia.html', 'nav.ia', 'Ingeniería IA'],
   ['infra', 'infraestructura.html', 'nav.infra', 'Infraestructura'], ['juegos', 'juegos.html', 'nav.juegos', 'Juegos'],
   ['sobre', 'sobre.html', 'nav.sobre', 'Sobre mí']];
-const links = NAV.map(([id, href, k, t]) => `<a href="${href}" data-i18n="${k}"${id === page ? ' class="act" aria-current="page"' : ''}>${t}</a>`).join('');
+const links = NAV.map(([id, href, k, t], i) => `<a href="${href}"${id === page ? ' class="act" aria-current="page"' : ''}><i class="mono">0${i + 1}</i><span data-i18n="${k}" data-scr>${t}</span></a>`).join('');
+const mlinks = NAV.map(([id, href, k, t], i) => `<a href="${href}"><i class="mono">0${i + 1}</i><span data-i18n="${k}">${t}</span></a>`).join('');
 document.body.insertAdjacentHTML('afterbegin', `
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 <div id="prog"></div><div id="glow"></div>
 <header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="Juan Prada, inicio"><span class="logo">JP</span><span class="bname">Juan Prada</span></a>
+  <a class="brand" href="index.html" aria-label="Juan Prada, inicio">
+    <span class="bav"><img src="media/avatar-96.png" alt="" width="36" height="36"><i class="st"></i></span>
+    <span class="btxt"><b>Juan Prada</b><span class="mono brole" id="brole">full-stack · ai · infra</span></span>
+  </a>
   <nav class="links" aria-label="Secciones"><span class="pill" aria-hidden="true"></span>${links}</nav>
   <div class="nav-r">
+    <button class="cmdk mono" id="cmdk" aria-label="Buscar o ir a… (Ctrl+K)"><span>⌘K</span></button>
     <button id="lang" class="lang mono" aria-label="Cambiar idioma / Switch language"><span data-l="es">ES</span>/<span data-l="en">EN</span></button>
-    <a class="btn sm primary hire" href="index.html#contacto" data-i18n="nav.hire">Hablemos</a>
+    <a class="btn sm primary hire" href="index.html#contacto"><span class="dotw"></span><span data-i18n="nav.hire">Hablemos</span></a>
     <button class="burger" id="burger" aria-label="Menú" aria-expanded="false"><i></i><i></i></button>
   </div>
 </header>
-<div class="menu" id="menu" hidden><a href="index.html" data-i18n="nav.inicio">Inicio</a>${links}<a href="index.html#contacto" data-i18n="nav.contacto">Contacto</a></div>`);
+<div class="menu" id="menu" hidden><a href="index.html"><i class="mono">00</i><span data-i18n="nav.inicio">Inicio</span></a>${mlinks}<a href="index.html#contacto"><i class="mono">→</i><span data-i18n="nav.contacto">Contacto</span></a></div>
+<div class="palette" id="palette" hidden><div class="pal-box" role="dialog" aria-label="Paleta de comandos">
+  <div class="pal-in"><span class="mono">›</span><input id="palQ" placeholder="Ir a una página, proyecto o acción…" autocomplete="off"><kbd class="mono">esc</kbd></div>
+  <ul id="palList"></ul></div></div>`);
 document.body.insertAdjacentHTML('beforeend', `
 <footer class="foot">
   <div class="foot-cta">
@@ -80,6 +88,45 @@ const setMenu = open => { menu.hidden = !open; burger.setAttribute('aria-expande
 burger.addEventListener('click', () => setMenu(menu.hidden));
 $$('#menu a').forEach(a => a.addEventListener('click', () => setMenu(false)));
 
+/* ---------- rol rotativo de la marca ---------- */
+const ROLES = ['full-stack · ai · infra', 'react · next.js · node', 'agents · mcp · context', 'vmware vcap certified'];
+let ri = 0; if (!reduce) setInterval(() => { const el = $('#brole'); el.classList.add('out');
+  setTimeout(() => { ri = (ri + 1) % ROLES.length; el.textContent = ROLES[ri]; el.classList.remove('out'); }, 300); }, 3200);
+/* ---------- efecto scramble en los enlaces ---------- */
+const GL = '01<>/{}#$%&';
+$$('[data-scr]').forEach(el => el.parentElement.addEventListener('pointerenter', () => { if (reduce) return;
+  const txt = el.textContent; let f = 0; clearInterval(el._s);
+  el._s = setInterval(() => { f++; el.textContent = [...txt].map((c, i) => i < f / 1.6 ? c : (c === ' ' ? ' ' : GL[Math.random() * GL.length | 0])).join('');
+    if (f > txt.length * 1.6) { clearInterval(el._s); el.textContent = txt; } }, 22); }));
+/* ---------- paleta de comandos (Ctrl/⌘+K) ---------- */
+const CMDS = () => { const en = lang === 'en'; return [
+  ...[['index.html', en ? 'Home' : 'Inicio'], ...NAV.map(n => [n[1], en ? (window.I18N_EN || {})[n[2]] || n[3] : n[3]])].map(([h, t]) => ({ t, k: en ? 'page' : 'página', go: () => location.href = h })),
+  ...[['desarrollo.html#clandestina', 'Clandestina'], ['desarrollo.html#casa', 'Casa a Distancia'], ['desarrollo.html#informes', en ? 'Reports Center' : 'Centro de Informes'], ['desarrollo.html#intranet', 'Intranet'], ['desarrollo.html#cajas', en ? 'Desktop Boxes' : 'Cajas de Escritorio'], ['desarrollo.html#duo', 'Duo'], ['infraestructura.html#deploy', en ? 'From commit to datacenter' : 'Del commit al datacenter']]
+    .map(([h, t]) => ({ t, k: en ? 'project' : 'proyecto', go: () => location.href = h })),
+  { t: en ? 'Copy email' : 'Copiar correo', k: en ? 'action' : 'acción', go: () => { navigator.clipboard && navigator.clipboard.writeText('jdpber@gmail.com'); PJ.toast(en ? 'Email copied ✓' : 'Correo copiado ✓'); } },
+  { t: 'WhatsApp', k: en ? 'action' : 'acción', go: () => open('https://wa.me/56935054823', '_blank') },
+  { t: en ? 'Download résumé' : 'Descargar CV', k: en ? 'action' : 'acción', go: () => location.href = 'cv/CV_Juan_Prada_Desarrollo.pdf' },
+  { t: en ? 'Cambiar a español' : 'Switch to English', k: en ? 'action' : 'acción', go: () => $('#lang').click() }]; };
+const pal = $('#palette'), palQ = $('#palQ'), palList = $('#palList'); let palSel = 0, palItems = [];
+function palRender() { const q = palQ.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  palItems = CMDS().filter(c => c.t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q)); palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
+  palList.innerHTML = palItems.map((c, i) => `<li class="${i === palSel ? 'sel' : ''}" data-i="${i}"><span>${c.t}</span><em class="mono">${c.k}</em></li>`).join('') || `<li class="none">—</li>`; }
+const palOpen = () => { pal.hidden = false; palQ.value = ''; palSel = 0; palRender(); palQ.focus(); if (window.gsap && !reduce) gsap.from('.pal-box', { y: -20, scale: .97, opacity: 0, duration: .3, ease: 'power3.out' }); };
+const palClose = () => { pal.hidden = true; };
+$('#cmdk').addEventListener('click', palOpen);
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.hidden ? palOpen() : palClose(); }
+  if (pal.hidden) return;
+  if (e.key === 'Escape') palClose();
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); palSel = (palSel + (e.key === 'ArrowDown' ? 1 : -1) + palItems.length) % palItems.length; palRender(); }
+  if (e.key === 'Enter' && palItems[palSel]) { palClose(); palItems[palSel].go(); } });
+palQ.addEventListener('input', () => { palSel = 0; palRender(); });
+palList.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) { palClose(); palItems[+li.dataset.i].go(); } });
+pal.addEventListener('click', e => { if (e.target === pal) palClose(); });
+/* ---------- anclas con desplazamiento suave ---------- */
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (!a || a.getAttribute('href').length < 2) return;
+  const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
+  scrollTo({ top: t.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? 'auto' : 'smooth' }); history.replaceState(null, '', a.getAttribute('href')); });
+
 /* ---------- videos: cargar y reproducir al verse ---------- */
 const vio = new IntersectionObserver(es => es.forEach(en => { const v = en.target;
   if (en.isIntersecting) { if (!v.src && v.dataset.src) v.src = v.dataset.src; if (!reduce) v.play().catch(() => {}); } else v.pause(); }), { threshold: .2 });
@@ -116,6 +163,11 @@ if (form) form.addEventListener('submit', e => {
 const chips = $$('.ir-a a');
 if (chips.length) { const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) chips.forEach(c => c.classList.toggle('on', c.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
   chips.forEach(c => { const s = $(c.getAttribute('href')); s && io.observe(s); }); }
+
+/* ---------- figuras ampliables ---------- */
+$$('[data-zoom]').forEach(f => { let moved = false;
+  f.addEventListener('pointerdown', () => moved = false); f.addEventListener('pointermove', () => moved = true);
+  f.addEventListener('click', () => { if (moved) return; const i = new Image(); i.src = f.dataset.zoom; i.alt = f.querySelector('img').alt; PJ.openLB(i); }); });
 
 /* ---------- galerías arrastrables ---------- */
 $$('.gallery').forEach(g => { let down = false, sx = 0, sl = 0;
@@ -179,6 +231,17 @@ addEventListener('load', () => {
   });
   $$('video').forEach(v => v.addEventListener('loadedmetadata', () => ScrollTrigger.refresh(), { once: true }));
   setTimeout(() => ScrollTrigger.refresh(), 1500);
+  // capítulos de proyecto: línea divisoria, número y contenido
+  $$('.chapter').forEach(ch => {
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: 'top 78%', once: true } });
+    tl.from($('.ch-div i', ch), { scaleX: 0, duration: 1, ease: 'power3.inOut' })
+      .from($$('.ch-div span', ch), { opacity: 0, y: 10, stagger: .1, duration: .5 }, '-=.6')
+      .from($$('.ch-head > *', ch), { y: 40, opacity: 0, stagger: .08, duration: .8, ease: 'power3.out' }, '-=.4');
+    const n = $('.ch-num', ch); if (n) gsap.fromTo(n, { y: 120 }, { y: -120, ease: 'none', scrollTrigger: { trigger: ch, start: 'top bottom', end: 'bottom top', scrub: .5 } });
+    const g = $$('.gallery > figure', ch); if (g.length) gsap.from(g, { x: 80, opacity: 0, stagger: .08, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: $('.gallery', ch), start: 'top 88%', once: true } });
+    const f = $$('.feat', ch); if (f.length) gsap.from(f, { y: 40, opacity: 0, stagger: .07, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: f[0], start: 'top 90%', once: true } });
+  });
+  $$('.feat').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
   document.dispatchEvent(new Event('pj:gsap'));
 });
 })();

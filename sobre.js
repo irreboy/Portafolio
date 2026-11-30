@@ -38,20 +38,34 @@ function setProgress(p) {
 }
 
 layout(); setProgress(reduce ? 1 : 0);
-document.addEventListener('pj:gsap', () => {
-  let st;
-  const build = () => {
-    st && st.kill(); gsap.set(track, { x: 0 }); layout();
-    if (horiz) {
-      const dist = () => track.scrollWidth - innerWidth + 120;
-      st = ScrollTrigger.create({ trigger: '.route', pin: '.route-pin', start: 'top top', end: () => '+=' + dist(), scrub: .6, invalidateOnRefresh: true,
-        onUpdate: self => { gsap.set(track, { x: -dist() * self.progress }); setProgress(self.progress); } });
-      stops.forEach(s => gsap.fromTo($('.stop-big', s), { xPercent: 30 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: '.route', start: 'top top', end: () => '+=' + dist(), scrub: true } }));
-    } else {
-      st = ScrollTrigger.create({ trigger: track, start: 'top 75%', end: 'bottom 60%', scrub: .5, onUpdate: self => setProgress(self.progress) });
-    }
-  };
-  build();
-  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { build(); ScrollTrigger.refresh(); }, 250); });
-});
+
+// Recorrido con position:sticky (sin pin de GSAP): no hay pin-spacer que recalcular,
+// así que el scroll nunca salta hacia atrás.
+const route = $('.route');
+let dist = 0, cur = 0, target = 0, running = false;
+function measure() {
+  layout();
+  if (horiz) { dist = Math.max(0, track.scrollWidth - innerWidth + 120); route.style.height = (innerHeight + dist) + 'px'; }
+  else { dist = 0; route.style.height = ''; track.style.transform = ''; }
+  onScroll();
+}
+function onScroll() {
+  const r = route.getBoundingClientRect();
+  if (horiz) target = Math.min(1, Math.max(0, -r.top / (dist || 1)));
+  else { const t = track.getBoundingClientRect(); target = Math.min(1, Math.max(0, (innerHeight * .7 - t.top) / (t.height || 1))); }
+  if (!running) { running = true; requestAnimationFrame(tick); }
+}
+function tick() {
+  cur += (target - cur) * (reduce ? 1 : .14);
+  if (Math.abs(target - cur) < .0005) cur = target;
+  if (horiz) track.style.transform = `translate3d(${-dist * cur}px,0,0)`;
+  setProgress(cur);
+  stops.forEach((s, i) => { const b = $('.stop-big', s); if (b && horiz) b.style.translate = `${(i * .18 - cur * 1.1) * 120}px 0`; });
+  if (cur !== target) requestAnimationFrame(tick); else running = false;
+}
+addEventListener('scroll', onScroll, { passive: true });
+let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(measure, 200); });
+addEventListener('load', measure);
+document.fonts && document.fonts.ready.then(measure);
+measure();
 })();

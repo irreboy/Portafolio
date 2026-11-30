@@ -6,7 +6,7 @@
 <title>Infraestructura · Juan Prada</title>
 <meta name="description" content="Certificación VMware VCAP y despliegue de aplicaciones sobre VMware, Proxmox y Veeam.">
 <meta name="theme-color" content="#0c0812">
-<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -37,28 +37,45 @@
     </div>
   </div>
 
-  <div class="explode" id="explode">
-    <div class="ex-copy">
-      <h3 data-i18n="ex.h">Del componente a la máquina virtual</h3>
-      <p class="mut" data-i18n="ex.sub">Así se despliegan mis aplicaciones de empresa. Baja para desarmar la pila capa por capa.</p>
-      <ol class="ex-legend mono">
-        <li data-l="0"><b>06</b> <span data-i18n="ex.l0">Interfaz · React / Next.js</span></li>
-        <li data-l="1"><b>05</b> <span data-i18n="ex.l1">API · Node.js / Fastify</span></li>
-        <li data-l="2"><b>04</b> <span data-i18n="ex.l2">Datos · PostgreSQL</span></li>
-        <li data-l="3"><b>03</b> <span data-i18n="ex.l3">Contenedores · Docker + Nginx TLS</span></li>
-        <li data-l="4"><b>02</b> <span data-i18n="ex.l4">Virtualización · VMware / Proxmox</span></li>
-        <li data-l="5"><b>01</b> <span data-i18n="ex.l5">Respaldo · Veeam</span></li>
-      </ol>
+  <div class="deploy" id="deploy">
+    <div class="deploy-head">
+      <h3><span class="es">Del commit al datacenter</span><span class="en">From commit to datacenter</span></h3>
+      <p class="mut"><span class="es">Así llevo una aplicación de empresa a producción, paso a paso. Baja para recorrer el proceso.</span><span class="en">This is how I take a company app to production, step by step. Scroll to walk through it.</span></p>
     </div>
-    <div class="ex-stage" aria-hidden="true">
-      <div class="ex-scene">
-        <div class="layer" style="--i:0"><div class="lface"><img src="media/logos/react.svg" alt=""><img src="media/logos/nextdotjs.svg" alt=""><span>UI</span></div></div>
-        <div class="layer" style="--i:1"><div class="lface"><img src="media/logos/nodedotjs.svg" alt=""><img src="media/logos/fastify.svg" alt=""><span>API</span></div></div>
-        <div class="layer" style="--i:2"><div class="lface"><img src="media/logos/postgresql.svg" alt=""><span>DATA</span></div></div>
-        <div class="layer" style="--i:3"><div class="lface"><img src="media/logos/docker.svg" alt=""><img src="media/logos/nginx.svg" alt=""><span>RUN</span></div></div>
-        <div class="layer" style="--i:4"><div class="lface"><img src="media/logos/vmware.svg" alt=""><img src="media/logos/proxmox.svg" alt=""><span>VM</span></div></div>
-        <div class="layer" style="--i:5"><div class="lface"><img src="media/logos/veeam.svg" alt=""><span>BACKUP</span></div></div>
-      </div>
+    <div class="deploy-grid">
+      <div class="dsteps"><article class="dstep" data-s="0"><span class="dnum mono">01</span><h3><span class="es">Código y pruebas</span><span class="en">Code & tests</span></h3><p><span class="es">Cada cambio parte en un commit. Antes de desplegar corren las pruebas y las migraciones se verifican creando una base temporal desde cero.</span><span class="en">Every change starts as a commit. Before deploying, tests run and migrations are verified by building a temporary database from scratch.</span></p></article><article class="dstep" data-s="1"><span class="dnum mono">02</span><h3><span class="es">Imagen de contenedor</span><span class="en">Container image</span></h3><p><span class="es">La aplicación se empaqueta en una imagen Docker. Producción se describe en un compose propio: app, base y volúmenes, sin secretos en el repositorio.</span><span class="en">The app is packaged into a Docker image. Production is described in its own compose file: app, database and volumes, with no secrets in the repo.</span></p></article><article class="dstep" data-s="2"><span class="dnum mono">03</span><h3><span class="es">Máquina virtual en vCenter</span><span class="en">Virtual machine in vCenter</span></h3><p><span class="es">La app vive en una VM Ubuntu dentro del clúster de hosts ESXi administrado desde vCenter. Acceso solo por VPN y SSH con huella verificada.</span><span class="en">The app lives in an Ubuntu VM inside the ESXi host cluster managed from vCenter. Access only over VPN and SSH with a verified fingerprint.</span></p></article><article class="dstep" data-s="3"><span class="dnum mono">04</span><h3><span class="es">Despliegue</span><span class="en">Deployment</span></h3><p><span class="es">Se sube la versión, se levantan los contenedores y se aplican las migraciones pendientes. Si algo falla, la versión anterior sigue disponible para volver atrás.</span><span class="en">The new version is shipped, containers are started and pending migrations are applied. If something fails, the previous version is still there to roll back.</span></p></article><article class="dstep" data-s="4"><span class="dnum mono">05</span><h3><span class="es">Publicación segura</span><span class="en">Secure publishing</span></h3><p><span class="es">Nginx del sistema hace de proxy inverso con TLS. Cookies seguras, encabezados de seguridad y un health check antes de dar el despliegue por bueno.</span><span class="en">The system Nginx acts as reverse proxy with TLS. Secure cookies, security headers and a health check before calling the deployment good.</span></p></article><article class="dstep" data-s="5"><span class="dnum mono">06</span><h3><span class="es">Respaldo</span><span class="en">Backup</span></h3><p><span class="es">Veeam respalda la VM completa con su política de retención, y la base además tiene dumps propios. Un respaldo que nunca se restauró no cuenta.</span><span class="en">Veeam backs up the whole VM with its retention policy, and the database also has its own dumps. A backup that was never restored does not count.</span></p></article><article class="dstep" data-s="6"><span class="dnum mono">07</span><h3><span class="es">Réplica local segura</span><span class="en">Safe local replica</span></h3><p><span class="es">Para probar cambios con datos reales restauro el respaldo en un contenedor local aislado, sin correo saliente ni integraciones activas. Recién ahí el cambio vuelve al paso 1.</span><span class="en">To test changes with real data I restore the backup into an isolated local container, with outbound mail and integrations disabled. Only then does the change go back to step 1.</span></p></article></div>
+      <div class="dc-stage" id="dcStage">
+  <div class="dc-scene" id="dcScene">
+    <svg class="dc-links" viewBox="0 0 1000 640" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#ff6ad5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+      <path class="lk" id="lk0" d="M115 150 V250"/>
+      <path class="lk" id="lk1" d="M115 330 V430"/>
+      <path class="lk" id="lk2" d="M190 470 C260 470 260 330 352 330"/>
+      <path class="lk" id="lk3" d="M648 250 C720 250 720 120 800 120"/>
+      <path class="lk" id="lk4" d="M648 360 C720 360 720 320 800 320"/>
+      <path class="lk" id="lk5" d="M885 360 V470"/>
+    </svg>
+    <div class="dn" id="n-dev" style="left:40px;top:70px"><b>⌥</b><span class="es">Código</span><span class="en">Code</span><em class="mono">git · tests</em></div>
+    <div class="dn" id="n-git" style="left:40px;top:250px"><img src="media/logos/github.svg" alt=""><span>GitHub</span><em class="mono">repo</em></div>
+    <div class="dn" id="n-img" style="left:40px;top:430px"><img src="media/logos/docker.svg" alt=""><span>Docker</span><em class="mono">image</em></div>
+    <div class="rack" id="n-rack" style="left:350px;top:30px">
+      <div class="rack-h mono"><img src="media/logos/vmware.svg" alt="">vCenter · cluster</div>
+      <div class="host" id="h1"><span class="mono">esxi-01</span><i class="led"></i><i class="led"></i><div class="vms"><b>vm</b><b>vm</b><b>vm</b></div></div>
+      <div class="host" id="h2"><span class="mono">esxi-02</span><i class="led"></i><i class="led"></i>
+        <div class="vm-app" id="n-vm"><span class="mono">app-vm · ubuntu</span>
+          <div class="ctr" id="c-nginx"><img src="media/logos/nginx.svg" alt="">nginx</div>
+          <div class="ctr" id="c-app"><img src="media/logos/nodedotjs.svg" alt="">app</div>
+          <div class="ctr" id="c-db"><img src="media/logos/postgresql.svg" alt="">postgres</div>
+        </div></div>
+      <div class="host" id="h3"><span class="mono">esxi-03</span><i class="led"></i><i class="led"></i><div class="vms"><b>vm</b><b>vm</b></div></div>
+      <div class="rack-f mono"><span>vSAN</span><span>NSX</span><span>VPN</span></div>
+    </div>
+    <div class="dn" id="n-users" style="left:800px;top:70px"><b>🔒</b><span class="es">Usuarios</span><span class="en">Users</span><em class="mono">HTTPS · TLS</em></div>
+    <div class="dn" id="n-veeam" style="left:800px;top:270px"><img src="media/logos/veeam.svg" alt=""><span>Veeam</span><em class="mono">backup repo</em><i class="bar"><i></i></i></div>
+    <div class="dn" id="n-rep" style="left:800px;top:470px"><b>⧉</b><span class="es">Réplica local</span><span class="en">Local replica</span><em class="mono">:8086 · aislada</em></div>
+  </div>
+  <div class="dc-term mono"><div class="panel-bar"><span class="led"></span><span>deploy.log</span><span class="mut" id="dcStep">01/07</span></div><pre id="dcTerm"></pre></div>
+</div>
     </div>
   </div>
 </section>
