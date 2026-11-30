@@ -7,15 +7,15 @@ $('#certCard').addEventListener('contextmenu', e => e.preventDefault());
 /* ---------- certificado: inclinación y brillo holográfico ---------- */
 const cc = $('#certCard');
 if (hover && !reduce) {
+  // inclinación con GSAP (no con style.transform + transition CSS, que pelean con la animación de entrada y deforman la tarjeta)
   cc.addEventListener('pointermove', e => { const r = cc.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    cc.style.transform = `perspective(1000px) rotateY(${(x - .5) * 14}deg) rotateX(${(.5 - y) * 12}deg) scale(1.02)`;
+    if (window.gsap) gsap.to(cc, { rotateY: (x - .5) * 10, rotateX: (.5 - y) * 8, scale: 1.015, transformPerspective: 1200, duration: .4, ease: 'power2.out', overwrite: 'auto' });
     cc.style.setProperty('--mx', x * 100 + '%'); cc.style.setProperty('--my', y * 100 + '%'); cc.style.setProperty('--sx', x * 100 + '%'); });
-  cc.addEventListener('pointerleave', () => { cc.style.transform = ''; });
-  cc.style.transition = 'transform .25s ease-out, box-shadow .4s';
+  cc.addEventListener('pointerleave', () => { if (window.gsap) gsap.to(cc, { rotateY: 0, rotateX: 0, scale: 1, duration: .6, ease: 'power3.out', overwrite: 'auto' }); });
 }
 
 document.addEventListener('pj:gsap', () => {
-  gsap.from('.cert-card', { rotateY: -35, rotateX: 10, y: 80, opacity: 0, duration: 1.4, ease: 'power3.out', transformPerspective: 1200, scrollTrigger: { trigger: '.cert-wrap', start: 'top 85%', once: true } });
+  gsap.from('.cert-card', { y: 60, opacity: 0, scale: .96, duration: 1.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: { trigger: '.cert-wrap', start: 'top 85%', once: true } });
   gsap.from('.cert-info > *', { y: 30, opacity: 0, stagger: .08, duration: .7, ease: 'power3.out', scrollTrigger: { trigger: '.cert-wrap', start: 'top 80%', once: true } });
   // pila desarmable: se separa con el scroll y resalta la capa actual
   const scene = $('.ex-scene'), layers = $$('.layer'), legend = $$('.ex-legend li');
