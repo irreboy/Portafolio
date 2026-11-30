@@ -9,8 +9,8 @@ const page = document.body.dataset.page || 'inicio';
 window.PJ = { $, $$, reduce, hover, wait: ms => new Promise(r => setTimeout(r, ms)) };
 
 /* ---------- cabecera, menú y pie ---------- */
-const NAV = [['desarrollo', 'desarrollo.html', 'nav.dev', 'Desarrollo'], ['ia', 'ia.html', 'nav.ia', 'Ingeniería IA'],
-  ['infra', 'infraestructura.html', 'nav.infra', 'Infraestructura'], ['juegos', 'juegos.html', 'nav.juegos', 'Juegos'],
+const NAV = [['desarrollo', 'desarrollo.html', 'nav.dev', 'Desarrollo'], ['ia', 'ia.html', 'nav.ia', 'IA aplicada'],
+  ['infra', 'infraestructura.html', 'nav.infra', 'Infraestructura'],
   ['sobre', 'sobre.html', 'nav.sobre', 'Sobre mí']];
 const links = NAV.map(([id, href, k, t], i) => `<a href="${href}"${id === page ? ' class="act" aria-current="page"' : ''}><i class="mono">0${i + 1}</i><span data-i18n="${k}">${t}</span></a>`).join('');
 const mlinks = NAV.map(([id, href, k, t], i) => `<a href="${href}"><i class="mono">0${i + 1}</i><span data-i18n="${k}">${t}</span></a>`).join('');
