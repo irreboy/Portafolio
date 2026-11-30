@@ -18,7 +18,7 @@ document.body.insertAdjacentHTML('afterbegin', `
 <a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
 <div id="glow"></div>
 <header class="nav" id="nav">
-  <a class="brand" href="index.html" aria-label="Juan Prada, inicio">
+  <a class="brand" href="index.html">
     <span class="bav"><img class="bimg b1" src="media/foto-96.jpg" alt="" width="36" height="36"><img class="bimg b2" src="media/avatar-96.png" alt="" width="36" height="36"><i class="st"></i></span>
     <span class="btxt"><b>Juan Prada</b><span class="mono brole" id="brole">full-stack · ai · infra</span></span>
   </a>
