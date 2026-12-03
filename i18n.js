@@ -40,7 +40,7 @@ window.I18N_EN = {
   'a.c5t': 'LLM evaluation', 'a.c5': 'Custom harness with fixed scenes, automated checks and a manual rubric to compare open local models before deciding whether a LoRA is needed.',
   'a.c6t': 'Generative AI in product', 'a.c6': 'LLMs built into real apps (conversation with memory, assisted content) and FLUX image generation, with quota and cost control.',
   'a.q': '"AI multiplies speed. Judgment, review and responsibility for what reaches production are still mine."',
-  'cert.h': 'Certification & infrastructure', 'cert.sub': 'Advanced level from VMware by Broadcom, uncommon in a developer profile.',
+  'cert.h': 'Certification & infrastructure', 'cert.sub': 'VMware infrastructure administration and sales training in HPE hybrid cloud solutions.',
   'cert.fecha': 'Date', 'cert.fechav': 'October 16, 2026',
   'cert.txt': 'Validates the administration of VMware Cloud Foundation, the private-cloud platform built on vSphere. It lets me understand and run the infrastructure my applications live on.',
   'ex.h': 'From the component to the virtual machine', 

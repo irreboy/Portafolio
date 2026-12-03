@@ -545,3 +545,5 @@ kbd{font-size:10.5px;padding:3px 7px;border-radius:6px;border:1px solid var(--li
 /* casos: la barra "ir a" no queda fija (tapaba títulos y contenido) */
 .ir-a{position:static}
 .case h2{scroll-margin-top:100px}
+
+.cert-hpe{margin-top:64px}.cert-hpe .cert-card{cursor:default}.cert-hpe .cert-card img{height:auto;object-fit:contain}

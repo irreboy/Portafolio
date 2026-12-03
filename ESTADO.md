@@ -8,7 +8,7 @@ CV: PDFs en `cv/`, fuente HTML en `cv/fuente/` (regenerar con Chrome headless `-
 
 Foto: `media/foto.jpg` (si no existe, cae al avatar `media/irreboy.jpg`). Repos Clandestina/duo/EasyLinuxDesktop son privados: sin enlaces a GitHub hasta que se publiquen.
 
-Pendiente: foto real de Juan (`media/foto.jpg`); agregar juegos y herramientas que están en el PC de casa; URL de LinkedIn; decidir publicación (GitHub Pages requiere repo público o plan de pago).
+Pendiente: foto real de Juan (`media/foto.jpg`); agregar juegos y herramientas que están en el PC de casa; recuperar los cambios de Juegos del otro PC (no estaban en origin al sincronizar).
 Vista previa: `python3 -m http.server 4310` desde esta carpeta.
 
 Navbar: avatar irreboy con estado, rol rotativo, enlaces numerados con scramble y paleta de comandos Ctrl/⌘+K (en `comun.js`). Favicon = avatar irreboy (`favicon-64.png`).
@@ -16,3 +16,5 @@ Posicionamiento sticky (no pin de GSAP) en trayectoria y datacenter: el pin prov
 Clandestina: maquetas inventadas de la app (`media/clandestina/app-*.jpg`, fuente en ~/.hermes/cache/scratch/clan-mock/app.html; marcadas como maqueta en el sitio).
 
 Publicado en GitHub Pages: https://irreboy.github.io/Portafolio/ (repo público, rama main, raíz). Cada push a main redepliega en ~1 min.
+
+HPE Sales Certified – Hybrid cloud solutions [2027] integrado en Infraestructura y ambos CV (comercial; distinto de VCAP técnico). Certificado renderizado sin márgenes en media/certificado-hpe.jpg; no se publica el PDF original.
