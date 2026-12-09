@@ -1,4 +1,4 @@
-import './pagina.js?v=20261209l';
+import './pagina.js?v=20261209p';
 const PJ = window.PJ; const { $, $$, gsap, reduce, hover } = PJ;
 const URLS = ["sindicatojv.cl", "tostaduria-norte.cl", "kintsu.app", "tallerelalmendro.cl", "bodega-central.app", "museo-de-tazas", "anio-redondo", "irreboy.github.io/Portafolio"];
 /* ---- viaje: sticky + scroll propio (sin pin de GSAP) ---- */
@@ -27,11 +27,11 @@ $$('.hc').forEach(c => c.addEventListener('click', e => { if (innerWidth <= 900)
 $$('.live', trip).forEach(b => b.addEventListener('click', () => { live.src = b.dataset.live; live.hidden = false; liveX.hidden = false; }));
 liveX.addEventListener('click', closeLive);
 /* inclinación del marco con el cursor */
-if (hover && !reduce) { pin.addEventListener('pointermove', e => { const r = dev.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+if (hover && !reduce) { dev.addEventListener('pointermove', e => { const r = dev.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
   gsap.to(dev, { rotateY: x * -7, rotateX: y * 5, transformPerspective: 1400, duration: .6, overwrite: 'auto' }); pin.style.setProperty('--mx', (e.clientX / innerWidth * 100) + '%'); pin.style.setProperty('--my', (e.clientY / innerHeight * 100) + '%'); });
-  pin.addEventListener('pointerleave', () => gsap.to(dev, { rotateX: 0, rotateY: 0, duration: .8, ease: 'power3.out' })); }
+  dev.addEventListener('pointerleave', () => gsap.to(dev, { rotateX: 0, rotateY: 0, duration: .8, ease: 'power3.out' })); }
 /* entrada y paradas móviles */
 if (!reduce) { gsap.from('.hchips .hc', { y: 20, opacity: 0, stagger: .05, duration: .6, delay: .6, ease: 'power3.out', clearProps: 'all' });
   gsap.set('.wm', { y: 50, opacity: 0 }); ScrollTrigger.batch('.wm', { start: 'top 92%', once: true, onEnter: b => gsap.to(b, { y: 0, opacity: 1, stagger: .1, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity' }) }); }
 if (location.hash === '#viaje') setTimeout(() => PJ.scrollTo(trip, { immediate: true }), 700);
-import './deck.js?v=20261209l';
+import './deck.js?v=20261209r';

@@ -1,9 +1,15 @@
 # Portafolio v2 — rediseño «Sala de control» (en curso)
 
-**Trabajo en copia** (`~/Escritorio/portafolio-v2`), sin push; el original sigue intacto en `~/Escritorio/portafolio`. Para publicar: copiar sobre el repo y hacer commit.
+**Trabajo en copia** (`~/Escritorio/portafolio-v2`). El repo publicado es `~/Escritorio/portafolio`; sincronizar solo después de verificar cambios y excluir `_dev/`, `demos/` y dependencias de desarrollo.
+
+## Revisión actual — conceptos del hero de Diseño web
+- Diez páginas visuales ficticias en `conceptos/{brasa,forge,habita,marin,sonora,lumen,pulse,atelier,vita,nomade}/`, cada una con dirección específica y adaptación móvil de portada. Las cartas del hero son capturas reales de esas páginas en `media/web/m/*.jpg` (1440×900). No confundirlas con las ocho demos del recorrido inferior.
+- Fotografías locales en `media/web/conceptos/`; créditos, autores y licencias en `creditos.html` y `creditos.json`. Fuente/generador local: `_dev/build-conceptos.py` + `_dev/mocks.html`; regenerar las capturas si se cambia un concepto. Etiqueta visible «CONCEPTO VISUAL · MARCA FICTICIA».
+- Mazo: la inclinación solo recibe eventos dentro de `.deck` (`pointer-events:auto`); el barajado se mantiene. En móvil, chips de proyectos con desplazamiento horizontal para revelar el mazo en el primer viewport.
+- Pendiente: aprobación visual de Juan y modelos Meshy (`media/3d/laptop.glb`, `robot.glb`, `chip.glb` opcional). No afirmar que estas páginas representan clientes reales.
 
 ## Revisión 5
-- Nueva página **Diseño web** (`diseno-web.html`, `web.js`): comparador antes/después del Sindicato JV + catálogo filtrable de 8 piezas. Demos en `demos/`: `tienda` (carrito real), `landing`, `vitrina`, `panel` (operacional), `sindicato` (rediseño sobre contenido público de sitejv), `tazas/` y `anio-redondo/` (copias estáticas de las landings). Capturas en `media/web/`. Marcas ficticias salvo el sindicato.
+- Página **Diseño web** (`diseno-web.html`, `web.js`): recorrido sticky de ocho demos/proyectos con pruebas integradas y enlaces públicos. Demos de trabajo en `demos/`; publicaciones separadas en `https://irreboy.github.io/webs/`. Capturas en `media/web/`. Los diez conceptos ficticios del hero se documentan arriba.
 - Sobre mí reescrito (tono ambicioso) + sección ERP (control de datos, ingreso de integrantes, sesión de los miércoles). IA aplicada con textos más concretos. Inicio con 4 bahías.
 - Pendiente: confirmar con Juan que el ERP se puede describir así de público, y que puede mostrar el rediseño del sindicato (es propuesta sobre su sitio vendido).
 

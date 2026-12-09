@@ -937,3 +937,23 @@ body.route-h .stop.next{justify-content:flex-start}
 .foot-big{font-size:clamp(3rem,10vw,9.5rem)!important;margin-bottom:22px!important}
 
 .pg-hero.wh .sub{max-width:44ch}.pg-hero.wh h1{font-size:clamp(2.8rem,6.4vw,6.4rem)}
+
+.page-hero.intro .toolbar{margin-top:clamp(18px,3vh,34px);grid-column:1/-1;position:relative;z-index:2}
+.ia-stats{margin-top:20px}.ia-live{margin-top:16px}
+
+@media (min-width:901px){
+  .wh-scene{right:-8vw!important;width:min(62vw,1000px)!important}
+  .deck{left:12%!important;width:78%!important}
+  .wh>*:not(.wh-scene){max-width:min(500px,38vw)}
+}
+.deck,.dev{transition:none}
+
+@media (min-width:901px){.wh-scene{top:50%!important;translate:none!important;margin-top:calc(min(62vw,1000px)/-3)}}
+
+/* Editorial distinction between imaginary concepts and real demos. */
+.wh-note{position:relative;z-index:3;margin:10px 0 0;color:#c5a3cd;font-size:10px;letter-spacing:.11em;line-height:1.6;text-transform:uppercase}
+
+@media(max-width:600px){.wh .hchips{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;max-width:calc(100vw - 32px);margin-top:18px;padding-bottom:7px;scrollbar-width:thin}.wh .hchips .hc{flex:none}.wh .wh-scene{margin-top:12px}}
+
+/* The scene is decorative; only the deck itself receives pointer input. */
+.deck{pointer-events:auto}

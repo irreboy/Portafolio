@@ -1,0 +1,283 @@
+[
+  {
+    "file": "brasa-1.webp",
+    "source": "https://pexels.com/photo/cook-at-heat-bbq-in-restaurant-16625669",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/16625669/pexels-photo-16625669/free-photo-of-cook-at-heat-bbq-in-restaurant.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "brasa-2.webp",
+    "source": "https://pexels.com/photo/chef-grilling-meat-in-restaurant-with-open-flame-36131816",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/36131816/pexels-photo-36131816/free-photo-of-chef-grilling-meat-in-restaurant-with-open-flame.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "habita-1.webp",
+    "source": "https://www.pexels.com/photo/interior-of-modern-apartment-living-room-6588599/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/6588599/pexels-photo-6588599.jpeg",
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "file": "habita-2.webp",
+    "source": "https://www.pexels.com/photo/interior-of-light-living-room-7005461/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/7005461/pexels-photo-7005461.jpeg",
+    "dimensions": [
+      1500,
+      1001
+    ]
+  },
+  {
+    "file": "marin-1.webp",
+    "source": "https://www.pexels.com/photo/furniture-in-courthouse-6077089/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/6077089/pexels-photo-6077089.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "marin-2.webp",
+    "source": "https://www.pexels.com/photo/36207461/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/31759014/pexels-photo-31759014/free-photo-of-magnificent-library-interior-with-classical-columns.jpeg",
+    "dimensions": [
+      900,
+      1200
+    ]
+  },
+  {
+    "file": "sonora-1.webp",
+    "source": "https://pexels.com/photo/electrifying-night-concert-with-stage-lights-38780318",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/38780318/pexels-photo-38780318/free-photo-of-electrifying-night-concert-with-stage-lights.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "sonora-2.webp",
+    "source": "https://pexels.com/photo/39105749",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/39105749/pexels-photo-39105749/free-photo-of-vibrant-night-concert-crowd-with-glowing-lights.jpeg",
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "file": "atelier-1.webp",
+    "source": "https://www.pexels.com/photo/a-woman-in-beige-coat-4456716/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/4456716/pexels-photo-4456716.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "atelier-2.webp",
+    "source": "https://www.pexels.com/photo/a-person-hugging-a-beige-coat-7760238/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/7760238/pexels-photo-7760238.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "vita-1.webp",
+    "source": "https://www.pexels.com/photo/smiling-doctor-by-table-7578811/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/8376309/pexels-photo-8376309.jpeg",
+    "dimensions": [
+      800,
+      1200
+    ]
+  },
+  {
+    "file": "vita-2.webp",
+    "source": "https://www.pexels.com/photo/a-doctor-smiling-while-leaning-on-the-table-4989168/",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/4989168/pexels-photo-4989168.jpeg",
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "file": "nomade-1.webp",
+    "source": "https://pexels.com/photo/majestic-torres-del-paine-national-park-landscape-33242248",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/33242248/pexels-photo-33242248/free-photo-of-majestic-torres-del-paine-national-park-landscape.jpeg",
+    "dimensions": [
+      1500,
+      1000
+    ]
+  },
+  {
+    "file": "nomade-2.webp",
+    "source": "https://pexels.com/photo/the-landscape-of-torres-del-paine-in-argentina-27255247",
+    "license": "Pexels License",
+    "image": "https://images.pexels.com/photos/27255247/pexels-photo-27255247/free-photo-of-the-landscape-of-torres-del-paine-in-argentina.jpeg",
+    "dimensions": [
+      1500,
+      844
+    ]
+  },
+  {
+    "file": "forge-1.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/f/f8/2025_Skelton_Gym_Powerlifting_Competition_%289326219%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "Public domain",
+    "artist": "U.S. Air Force photo by Senior Airman Haiden Morris",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/2025_Skelton_Gym_Powerlifting_Competition_%289326219%29.jpg/960px-2025_Skelton_Gym_Powerlifting_Competition_%289326219%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "forge-2.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Bench_Press.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Aditya Oberai",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Bench_Press.jpg/960px-Bench_Press.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": [
+      960,
+      720
+    ]
+  },
+  {
+    "file": "lumen-1.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Desert_landscape_%28malin_2709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY 4.0",
+    "artist": "ESO/C. Malin",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Desert_landscape_%28malin_2709%29.jpg/960px-Desert_landscape_%28malin_2709%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": [
+      960,
+      639
+    ]
+  },
+  {
+    "file": "lumen-2.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/9/95/Star_Trails_over_Atacama_Desert_Cacti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY 4.0",
+    "artist": "ESO/B. Tafreshi (twanight.org)",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Star_Trails_over_Atacama_Desert_Cacti.jpg/960px-Star_Trails_over_Atacama_Desert_Cacti.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "lumen-scene-1.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/0/04/Erg_Chebbi_sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Thomas Fuhrmann",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "lumen-scene-2.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Tad_Hang_waterfalls_at_sunset%2C_Tad_Lo_village%2C_Bolaven_Plateau%2C_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Basile Morin",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "lumen-scene-3.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/1/1a/D%C3%BClmen%2C_Umland%2C_Sonnenaufgang_--_2012_--_8069.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "lumen-scene-4.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Cape_Town_%28ZA%29%2C_Sea_Point_Promenade%2C_Sonnenuntergang_--_2024_--_1835.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Dietmar Rabich",
+    "dimensions": [
+      960,
+      640
+    ]
+  },
+  {
+    "file": "lumen-scene-5.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/71/At_New_York_City_2025_001_-_Hudson_Yards_skyline%2C_New_York%2C_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Photograph by Mike Peel (www.mikepeel.net).",
+    "dimensions": [
+      960,
+      686
+    ]
+  },
+  {
+    "file": "lumen-scene-6.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/72/Ch%C3%A2teau_Frontenac_city_at_night.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 4.0",
+    "artist": "Wilfredo Rodríguez (Wilfredor)",
+    "dimensions": [
+      960,
+      455
+    ]
+  },
+  {
+    "file": "lumen-scene-7.webp",
+    "source": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hommikune_udu_Kakerdaja_rabas.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": "CC BY-SA 3.0",
+    "artist": "Abrget47j",
+    "dimensions": [
+      960,
+      641
+    ]
+  },
+  {
+    "file": "habita-3.webp",
+    "source": "https://www.pexels.com/photo/3741314/",
+    "license": "Pexels License",
+    "dimensions": [
+      1500,
+      1016
+    ]
+  },
+  {
+    "file": "habita-4.webp",
+    "source": "https://www.pexels.com/photo/16451357/",
+    "license": "Pexels License",
+    "dimensions": [
+      900,
+      1200
+    ]
+  },
+  {
+    "file": "pulse-1.webp",
+    "source": "https://www.pexels.com/photo/7653571/",
+    "license": "Pexels License",
+    "dimensions": [
+      1500,
+      1000
+    ]
+  }
+]
