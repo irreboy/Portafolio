@@ -1,4 +1,4 @@
-import './pagina.js?v=20261209s';
+import './pagina.js?v=20261209t';
 const PJ = window.PJ; const { $, $$, gsap, reduce } = PJ;
 const flow = $('#flow'), nodes = $$('.fn'), stgs = $$('.stg'), wrap = $('#flowNodes');
 const mobile = () => innerWidth <= 900;

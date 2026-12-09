@@ -962,3 +962,22 @@ body.route-h .stop.next{justify-content:flex-start}
 .ret{opacity:0;transition:opacity .15s linear;will-change:transform}.ret.vis{opacity:1}
 .ret i{transition:transform .18s ease,border-color .18s ease!important}
 @media (hover:hover) and (pointer:fine){.js,.js *{cursor:none!important}.js input,.js textarea,.js select{cursor:text!important}.js video[controls]{cursor:auto!important}}
+
+/* ---------- oferta: precios y entrega, justo tras el hero de Diseño web ---------- */
+.wh-offer{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.wh-offer>*{display:inline-flex;align-items:center;padding:7px 13px;border:1px solid var(--line2);background:var(--panel);font:500 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.wh-offer .wo-main{background:var(--mag);border-color:var(--mag);color:#14001a;font-weight:700;transition:transform .2s}.wh-offer .wo-main:hover{transform:translateY(-2px)}
+.oferta{position:relative;padding:clamp(56px,9vh,110px) 0;border-top:1px solid var(--line)}
+.oferta .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr);gap:clamp(28px,5vw,90px);align-items:start}
+.of-head h2{font-size:clamp(2.4rem,5.2vw,5rem);line-height:.92;margin:10px 0 18px}
+.of-head p{max-width:40ch;color:var(--mut);line-height:1.6}.of-head p b{color:var(--fg);font-weight:600}
+.of-head .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.of-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.of-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:clamp(14px,2.4vw,40px);align-items:center;padding:22px 0;border-bottom:1px solid var(--line2)}
+.of-n b{display:block;font-size:clamp(1.5rem,2.4vw,2.2rem);line-height:1}.of-d{display:block;max-width:44ch;margin-top:8px;color:var(--mut);font-size:.9rem;line-height:1.5}
+.of-t{color:var(--cy);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.of-p{text-align:right;min-width:9ch}.of-p small{display:block;color:var(--dim);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase}.of-p b{font-size:clamp(1.8rem,3vw,2.8rem);line-height:1;color:var(--fg)}
+.of-gar{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 26px;list-style:none;margin:6px 0 0;padding:0;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.of-gar li::before{content:"✓";color:var(--cy);margin-right:8px}
+.of-note{grid-column:1/-1;margin:0;color:var(--dim);font-size:.62rem;letter-spacing:.06em}
+@media (max-width:900px){.oferta .wrap{grid-template-columns:1fr}.of-row{grid-template-columns:1fr auto}.of-t{grid-row:2;grid-column:1}.of-p{grid-row:1;grid-column:2}.of-n{grid-column:1}}

@@ -1,4 +1,4 @@
-import './pagina.js?v=20261209s';
+import './pagina.js?v=20261209t';
 const PJ = window.PJ; const { $, $$, gsap, reduce, hover } = PJ;
 const URLS = ["sindicatojv.cl", "tostaduria-norte.cl", "kintsu.app", "tallerelalmendro.cl", "bodega-central.app", "museo-de-tazas", "anio-redondo", "irreboy.github.io/Portafolio"];
 /* ---- viaje: sticky + scroll propio (sin pin de GSAP) ---- */
@@ -34,4 +34,4 @@ if (hover && !reduce) { dev.addEventListener('pointermove', e => { const r = dev
 if (!reduce) { gsap.from('.hchips .hc', { y: 20, opacity: 0, stagger: .05, duration: .6, delay: .6, ease: 'power3.out', clearProps: 'all' });
   gsap.set('.wm', { y: 50, opacity: 0 }); ScrollTrigger.batch('.wm', { start: 'top 92%', once: true, onEnter: b => gsap.to(b, { y: 0, opacity: 1, stagger: .1, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity' }) }); }
 if (location.hash === '#viaje') setTimeout(() => PJ.scrollTo(trip, { immediate: true }), 700);
-import './deck.js?v=20261209s';
+import './deck.js?v=20261209t';
