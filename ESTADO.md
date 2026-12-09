@@ -2,6 +2,12 @@
 
 **Trabajo en copia** (`~/Escritorio/portafolio-v2`). El repo publicado es `~/Escritorio/portafolio`; sincronizar solo después de verificar cambios y excluir `_dev/`, `demos/` y dependencias de desarrollo.
 
+## Demos externas (irreboy.github.io/webs) — mejora fotográfica
+- Rehechas con fotografía real (Pexels, licencia Pexels; créditos en `img/CREDITOS.md` de cada demo): `tienda` (hero editorial, fichas con foto, sección de origen), `vitrina` (hero, catálogo en columnas, taller, cotización por WhatsApp), `landing` Kintsu (reserva interactiva, secciones por función, testimonios), `panel` (torre de control con cámaras, mapa de carga, drawer de pedido) y `sindicato` (duotono rojo; fotos ilustrativas, no representan socios).
+- Fuente del repo: `~/Escritorio/webs` (servidor local sin caché: `python3 ~/.hermes/profiles/webdesign/cache/scratch/nocache_webs.py` → :8781). Las copias en `portafolio-v2/demos/` NO se actualizaron y no se publican.
+- Las capturas de `media/web/{tienda,landing,vitrina,panel,sindicato}.jpg` se regeneran desde esas demos (inyectar `.vback{display:none}`).
+- Pendiente: pasada ligera a Tazas y Año Redondo (3D, sin cambios por ahora).
+
 ## Revisión actual — conceptos del hero de Diseño web
 - Diez páginas visuales ficticias en `conceptos/{brasa,forge,habita,marin,sonora,lumen,pulse,atelier,vita,nomade}/`, cada una con dirección específica y adaptación móvil de portada. Las cartas del hero son capturas reales de esas páginas en `media/web/m/*.jpg` (1440×900). No confundirlas con las ocho demos del recorrido inferior.
 - Fotografías locales en `media/web/conceptos/`; créditos, autores y licencias en `creditos.html` y `creditos.json`. Fuente/generador local: `_dev/build-conceptos.py` + `_dev/mocks.html`; regenerar las capturas si se cambia un concepto. Etiqueta visible «CONCEPTO VISUAL · MARCA FICTICIA».
