@@ -1,6 +1,6 @@
-import './core.js?v=20261209l';
-import { createDatacenter } from './rack.js?v=20261209l';
-import TERM from './infra-term.js?v=20261209l';
+import './core.js?v=20261209s';
+import { createDatacenter } from './rack.js?v=20261209s';
+import TERM from './infra-term.js?v=20261209s';
 const PJ = window.PJ; const { $, $$, gsap, ScrollTrigger, reduce, hover } = PJ;
 const mobile = matchMedia('(max-width:900px)').matches;
 

@@ -957,3 +957,8 @@ body.route-h .stop.next{justify-content:flex-start}
 
 /* The scene is decorative; only the deck itself receives pointer input. */
 .deck{pointer-events:auto}
+
+/* cursor retícula: sin transiciones de posición; fundido solo al entrar/salir; sin cursor nativo en ningún elemento */
+.ret{opacity:0;transition:opacity .15s linear;will-change:transform}.ret.vis{opacity:1}
+.ret i{transition:transform .18s ease,border-color .18s ease!important}
+@media (hover:hover) and (pointer:fine){.js,.js *{cursor:none!important}.js input,.js textarea,.js select{cursor:text!important}.js video[controls]{cursor:auto!important}}

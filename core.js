@@ -151,12 +151,21 @@ PJ.reveal = async () => {
   return new Promise(r => setTimeout(r, 160));
 };
 
-/* ---------- retícula (cursor) ---------- */
+/* ---------- retícula (cursor) ----------
+   Sin interpolación: sigue al puntero exacto (un frame por rAF). Al volver a la ventana o a la pestaña se
+   reposiciona de golpe y aparece con fundido, así no «viaja» desde la última posición ni rebota. */
 if (hover) {
-  const ret = $('#ret'), lab = $('span', ret);
-  const qx = gsap.quickTo(ret, 'x', { duration: .2, ease: 'power3' }), qy = gsap.quickTo(ret, 'y', { duration: .2, ease: 'power3' });
-  addEventListener('pointermove', e => { qx(e.clientX); qy(e.clientY); });
-  document.addEventListener('pointerover', e => { const t = e.target.closest('[data-cur]'); ret.classList.toggle('big', !!t); lab.textContent = t ? t.dataset.cur : ''; });
+  const ret = $('#ret'), lab = $('span', ret); let x = 0, y = 0, raf = 0, shown = false;
+  const draw = () => { raf = 0; ret.style.transform = `translate3d(${x}px,${y}px,0)`; };
+  const show = on => { if (shown === on) return; shown = on; ret.classList.toggle('vis', on); };
+  addEventListener('pointermove', e => { if (e.pointerType && e.pointerType !== 'mouse') return; x = e.clientX; y = e.clientY;
+    if (!shown) { ret.style.transform = `translate3d(${x}px,${y}px,0)`; show(true); } else if (!raf) raf = requestAnimationFrame(draw); }, { passive: true });
+  document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('[data-cur]'); ret.classList.toggle('big', !!t); lab.textContent = t ? t.dataset.cur : ''; });
+  try { const k = JSON.parse(sessionStorage.getItem('pj-ret') || 'null'); if (k && Date.now() - k.t < 6000) { x = k.x; y = k.y; ret.style.transform = `translate3d(${x}px,${y}px,0)`; show(true); } } catch (e) {}
+  addEventListener('pagehide', () => { try { sessionStorage.setItem('pj-ret', JSON.stringify({ x, y, t: Date.now() })); } catch (e) {} });
+  document.documentElement.addEventListener('mouseleave', () => show(false));
+  addEventListener('blur', () => show(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) show(false); });
 }
 
 /* ---------- toast / lightbox ---------- */
@@ -191,17 +200,14 @@ if (form) form.addEventListener('submit', e => { e.preventDefault(); const f = n
 /* ---------- efectos comunes ---------- */
 // spotlight en módulos
 document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.mod'); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); });
-// botones magnéticos
-if (hover && !reduce) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .14, y: (e.clientY - r.top - r.height / 2) * .24, duration: .3 }); });
-  b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,.4)' })); });
 // footer: letras que reaccionan
 $('#footBig').classList.add('lit');
 
 // scramble de las etiquetas // al entrar en pantalla
 if (!reduce) $$('.kick').forEach(k => { if (k.closest('.hero') || k.dataset.nos || k.querySelector('.es,.en,[data-i18n]') || k.hasAttribute('data-i18n')) return; const t = k.textContent; if (!t.trim()) return;
   ScrollTrigger.create({ trigger: k, start: 'top 92%', once: true, onEnter: () => gsap.to(k, { duration: .9, scrambleText: { text: t, chars: '01/<>_#', speed: .6 } }) }); });
-// botones magnéticos
-if (hover && !reduce) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .22, y: (e.clientY - r.top - r.height / 2) * .3, duration: .3, overwrite: 'auto' }); }); b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .6, ease: 'elastic.out(1,.4)' })); });
+// botones magnéticos (vuelta suave, sin rebote)
+if (hover && !reduce) $$('.btn').forEach(b => { b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .18, y: (e.clientY - r.top - r.height / 2) * .26, duration: .35, ease: 'power3.out', overwrite: 'auto' }); }); b.addEventListener('pointerleave', () => gsap.to(b, { x: 0, y: 0, duration: .45, ease: 'power3.out', overwrite: 'auto' })); });
 
 applyLang();
 document.fonts.ready.then(() => ScrollTrigger.refresh());

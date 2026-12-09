@@ -1,4 +1,4 @@
-import './core.js?v=20261209l';
+import './core.js?v=20261209s';
 const PJ = window.PJ; const { $, $$, gsap, ScrollTrigger, reduce, hover } = PJ;
 const mobile = matchMedia('(max-width:900px)').matches;
 
@@ -67,4 +67,4 @@ links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); const 
 
 // llegada con ancla (#casa, #clandestina…)
 if (location.hash) { const t = $(location.hash); if (t) setTimeout(() => { ScrollTrigger.refresh(); PJ.scrollTo(t, { offset: -40, immediate: true }); }, 700); }
-import './deck.js?v=20261209l';
+import './deck.js?v=20261209s';
