@@ -1,5 +1,5 @@
-import './core.js?v=20261209k';
-import { createRack } from './rack.js?v=20261209k';
+import './core.js?v=20261209l';
+import { createRack } from './rack.js?v=20261209l';
 const PJ = window.PJ; const { $, $$, gsap, ScrollTrigger, reduce, hover } = PJ;
 const mobile = matchMedia('(max-width:900px)').matches;
 

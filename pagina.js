@@ -1,5 +1,5 @@
 /* pagina.js — comportamiento común de las páginas interiores (IA, Sobre mí, Juegos, casos de estudio). */
-import './core.js?v=20261209k';
+import './core.js?v=20261209l';
 const PJ = window.PJ; const { $, $$, gsap, ScrollTrigger, reduce, hover } = PJ;
 const mobile = matchMedia('(max-width:900px)').matches;
 

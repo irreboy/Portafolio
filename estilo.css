@@ -81,7 +81,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .palette ul{list-style:none;padding:6px;max-height:50vh;overflow:auto}.palette li{display:flex;justify-content:space-between;padding:10px 12px;cursor:pointer}.palette li.sel,.palette li:hover{background:#c26fd41f;color:#fff}.palette li em{font-style:normal;color:var(--mut)}
 
 /* ---------- reticle (cursor) ---------- */
-.ret{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:none;mix-blend-mode:difference}
+.ret{position:fixed;left:0;top:0;z-index:150;pointer-events:none;display:none}
 .ret i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border:1.5px solid #fff;border-radius:50%;transition:width .3s cubic-bezier(.3,1.5,.5,1),height .3s cubic-bezier(.3,1.5,.5,1),left .3s,top .3s,border-radius .3s}
 .ret i::before,.ret i::after{content:"";position:absolute;background:#fff}.ret i::before{left:50%;top:-7px;bottom:-7px;width:1.5px;translate:-50% 0}.ret i::after{top:50%;left:-7px;right:-7px;height:1.5px;translate:0 -50%}
 .ret span{position:absolute;left:0;top:0;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0;transform:translate(24px,18px);transition:opacity .25s}
@@ -921,3 +921,19 @@ body.route-h .stop.next{justify-content:flex-start}
   .deck{left:6%;top:14%;width:74%}
   .wh-chip.c1{top:4%;left:0}.wh-chip.c2{bottom:4%;right:8%}.wh-chip.c3{bottom:0;left:14%}
 }
+
+/* cursor tranquilo: sin blend ni morph elástico */
+.ret i{border-color:#ede8f7cc;mix-blend-mode:normal;transition:transform .2s ease,opacity .2s ease;left:-14px!important;top:-14px!important;width:28px!important;height:28px!important;border-radius:50%!important}
+.ret i::before,.ret i::after{background:#ede8f7cc}
+.ret.big i{transform:scale(1.5);border-color:var(--mag)}.ret.big i::before,.ret.big i::after{background:var(--mag)}
+.ret span{color:var(--mag)}
+/* tarjetas de Diseño web: más aire entre texto y marco, y marco más ancho */
+@media (min-width:901px){
+  .trip-pin{max-width:1760px;grid-template-columns:.78fr 1.4fr;gap:clamp(48px,6vw,110px)}
+  .tx{padding-right:clamp(0px,1vw,20px)}.tx p{max-width:42ch}
+  .dev-vp{max-height:calc(100svh - var(--bar) - 170px)}
+}
+/* footer: nombre más contenido */
+.foot-big{font-size:clamp(3rem,10vw,9.5rem)!important;margin-bottom:22px!important}
+
+.pg-hero.wh .sub{max-width:44ch}.pg-hero.wh h1{font-size:clamp(2.8rem,6.4vw,6.4rem)}

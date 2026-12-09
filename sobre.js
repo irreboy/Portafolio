@@ -1,4 +1,4 @@
-import './pagina.js?v=20261209k';
+import './pagina.js?v=20261209l';
 const PJ = window.PJ; const { $, $$, reduce, gsap, hover } = PJ;
 
 /* ---------- certificaciones: lightbox + inclinación holográfica ---------- */
