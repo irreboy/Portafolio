@@ -1,4 +1,3 @@
-import './core.js';
 const PJ = window.PJ; const { $, $$, gsap, reduce, hover } = PJ;
 /* mazo de cartas que se baraja (hero de Diseño web y Desarrollo) */
 { const sc = $('#whScene'), deck = $('#deck'); if (sc && deck) { let cards = $$('.dk', deck), n = cards.length, busy = false, timer = null;
