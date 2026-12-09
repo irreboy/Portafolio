@@ -5,52 +5,67 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ingeniería de IA · Juan Prada</title>
 <meta name="description" content="Orquestación multi-agente, context engineering, MCP y evaluación de LLMs.">
-<meta name="theme-color" content="#0c0812">
+<meta name="theme-color" content="#06040b">
 <link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=20261209k">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},3200)</script>
+<style>.js:not(.ready) body{opacity:0}.js body{transition:opacity .45s ease}</style>
 </head>
 <body data-page="ia">
-<main id="main">
-<section class="page-hero intro">
+<main id="main"><div class="wrap">
+<section class="page-hero intro"><div class="ia-bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="grid"></i></div><canvas id="constel" aria-hidden="true"></canvas>
   <span class="kick mono">// ia aplicada</span>
   <h1 data-i18n="a.h">Cómo trabajo con IA</h1>
-  <p class="sub" data-i18n="a.sub">Uso agentes de IA a diario para programar, probar y documentar más rápido. Lo que importa no es el modelo, sino el proceso: contexto bien armado, herramientas con permisos claros y revisión humana antes de que algo llegue a producción.</p>
+  <p class="sub" data-i18n="a.sub">Escribo con agentes todos los días. Lo que me importa no es qué modelo uso, sino que nada llegue a producción sin que yo lo haya leído, ejecutado y entendido.</p>
+  <div class="ia-live mono" aria-live="off"><span class="led"></span><span id="iaLive">agent › leyendo ESTADO.md…</span></div>
+  <div class="ia-stats"><div><b data-to="5">0</b><span class="mono"><span class="es">pasos del proceso</span><span class="en">process steps</span></span></div><div><b data-to="18">0</b><span class="mono"><span class="es">herramientas y modelos</span><span class="en">tools and models</span></span></div><div><b data-to="100">0</b><span class="mono">% <span class="es">revisado por mí</span><span class="en">reviewed by me</span></span></div></div>
 </section>
 <section class="sec pt0 ia-sec">
-  <div class="orbit-wrap">
-    <div class="orbit" id="orbit" role="img" aria-label="Diagrama de orquestación de agentes">
-      <canvas id="beams" aria-hidden="true"></canvas>
-      <div class="ring ring1"></div><div class="ring ring2"></div>
-      <div class="core"><span class="mono">orchestrator</span><b data-i18n="o.coreb">Agente</b><small class="mono" data-i18n="o.core">principal</small></div>
-      <div class="onode m" data-r="1" data-a="0"><img src="media/logos/claude.svg" alt=""><span>Claude</span><em class="mono" data-i18n="o.razon">razonamiento</em></div>
-      <div class="onode m" data-r="1" data-a="72"><b class="mono">GPT</b><span>Codex</span><em class="mono" data-i18n="o.code">código</em></div>
-      <div class="onode m" data-r="1" data-a="144"><img src="media/logos/ollama.svg" alt=""><span data-i18n="o.local">LLM local</span><em class="mono" data-i18n="o.eval">evaluación</em></div>
-      <div class="onode m" data-r="1" data-a="216"><img src="media/logos/cloudflare.svg" alt=""><span>FLUX</span><em class="mono" data-i18n="o.img">imágenes</em></div>
-      <div class="onode m" data-r="1" data-a="288"><b class="mono">⚡</b><span>Llama 3.3</span><em class="mono">OpenRouter · Groq</em></div>
-      <div class="onode t" data-r="2" data-a="36"><img src="media/logos/modelcontextprotocol.svg" alt=""><span>MCP</span><em class="mono">tools</em></div>
-      <div class="onode t" data-r="2" data-a="96"><b class="mono">✎</b><span>Skills</span><em class="mono" data-i18n="o.proc">procedimientos</em></div>
-      <div class="onode t" data-r="2" data-a="156"><b class="mono">⇉</b><span data-i18n="o.sub">Subagentes</span><em class="mono" data-i18n="o.par">paralelo</em></div>
-      <div class="onode t" data-r="2" data-a="216"><b class="mono">▤</b><span>ESTADO.md</span><em class="mono" data-i18n="o.mem">memoria de proyecto</em></div>
-      <div class="onode t" data-r="2" data-a="276"><b class="mono">&gt;_</b><span data-i18n="o.tools">Terminal · Navegador</span><em class="mono">CDP · shell</em></div>
-      <div class="onode t" data-r="2" data-a="336"><img src="media/logos/github.svg" alt=""><span>GitHub</span><em class="mono">gh · PRs</em></div>
-    </div>
-    <div class="agent-term">
-      <div class="panel-bar"><span class="led"></span><span class="mono">hermes · session</span><span class="mono mut" id="agStep">00:00</span></div>
-      <pre class="mono" id="agTerm" role="log" aria-label="Simulación de una sesión de trabajo con agentes"></pre>
+  <div class="toolbar" aria-hidden="true"><div class="tb-row"><span><img src="media/logos/claude.svg" alt="" loading="lazy">Claude</span><span><img src="media/logos/ollama.svg" alt="" loading="lazy">Ollama</span><span><img src="media/logos/modelcontextprotocol.svg" alt="" loading="lazy">MCP</span><span><img src="media/logos/github.svg" alt="" loading="lazy">GitHub</span><span><img src="media/logos/n8n.svg" alt="" loading="lazy">n8n</span><span><img src="media/logos/cloudflare.svg" alt="" loading="lazy">Cloudflare · FLUX</span><span><img src="media/logos/anthropic.svg" alt="" loading="lazy">Anthropic</span><span><img src="media/logos/postgresql.svg" alt="" loading="lazy">PostgreSQL</span><span><img src="media/logos/docker.svg" alt="" loading="lazy">Docker</span><span><img src="media/logos/claude.svg" alt="" loading="lazy">Claude</span><span><img src="media/logos/ollama.svg" alt="" loading="lazy">Ollama</span><span><img src="media/logos/modelcontextprotocol.svg" alt="" loading="lazy">MCP</span><span><img src="media/logos/github.svg" alt="" loading="lazy">GitHub</span><span><img src="media/logos/n8n.svg" alt="" loading="lazy">n8n</span><span><img src="media/logos/cloudflare.svg" alt="" loading="lazy">Cloudflare · FLUX</span><span><img src="media/logos/anthropic.svg" alt="" loading="lazy">Anthropic</span><span><img src="media/logos/postgresql.svg" alt="" loading="lazy">PostgreSQL</span><span><img src="media/logos/docker.svg" alt="" loading="lazy">Docker</span></div></div>
+<div class="flow" id="flow">
+    <div class="flow-pin">
+      <div class="flow-nodes" id="flowNodes"><svg class="flow-line" aria-hidden="true"><line id="fl0" class="fl-b"/><line id="fl1" class="fl-l"/><circle id="fPk" r="5"/></svg><button class="fn" data-i="0"><i class="mono">01</i><span><span class="es">Contexto</span><span class="en">Context</span></span></button><button class="fn hu" data-i="1"><i class="mono">02</i><span><span class="es">Plan</span><span class="en">Plan</span></span><em class=mono><span class=es>humano</span><span class=en>human</span></em></button><button class="fn" data-i="2"><i class="mono">03</i><span><span class="es">Agentes</span><span class="en">Agents</span></span></button><button class="fn" data-i="3"><i class="mono">04</i><span><span class="es">Verificación</span><span class="en">Verification</span></span></button><button class="fn hu" data-i="4"><i class="mono">05</i><span><span class="es">Entrega</span><span class="en">Delivery</span></span><em class=mono><span class=es>humano</span><span class=en>human</span></em></button></div>
+      <div class="flow-stage" id="flowStage"><article class="stg" data-i="0"><div class="stg-t"><span class="mono kick">01 / 05</span>
+ <h3 class="disp"><span class="es">Qué entra a la ventana de contexto, y cuándo.</span><span class="en">What goes into the context window, and when.</span></h3>
+ <p><span class="es">Cada repositorio tiene su ESTADO.md y sus skills. Se cargan solo si aplican y las salidas se filtran antes de llegar al modelo.</span><span class="en">Every repository has its own ESTADO.md and skills. They load only when relevant and outputs are filtered before they reach the model.</span></p><div class="chips"><span class="chip mono">ESTADO.md · project memory</span><span class="chip mono">Skills · procedures</span><span class="chip mono">MCP · tools</span></div></div>
+ <div class="stg-r"><div class="viz ctx"><div class="viz-h mono"><span>context window</span><b>2,1k / 200k tokens</b></div>
+ <div class="ctxbar"><i style="--w:6%;--d:.0s" class="c1"><u>system</u></i><i style="--w:9%;--d:.15s" class="c2"><u>ESTADO.md</u></i><i style="--w:7%;--d:.3s" class="c3"><u>skill</u></i><i style="--w:5%;--d:.45s" class="c4"><u><span class="es">tarea</span><span class="en">task</span></u></i><i style="--w:73%;--d:.6s" class="cf"><u><span class="es">espacio libre</span><span class="en">free space</span></u></i></div>
+ <p class="viz-n mono"><span class="es">Solo entra lo que aplica; el resto se carga cuando hace falta.</span><span class="en">Only what applies goes in; the rest loads when needed.</span></p></div><div class="agent-term"><div class="panel-bar"><span class="led"></span><span class="mono">hermes · context</span><span class="mono mut">01/05</span></div><div class="log mono"><div class="ln u"><span class="es">juan › agrega exportación a Excel del informe mensual</span><span class="en">juan › add Excel export to the monthly report</span></div><div class="ln h"><span class="es">◆ context · carga ESTADO.md + skill del proyecto (2,1k tokens)</span><span class="en">◆ context · loads ESTADO.md + project skill (2.1k tokens)</span></div><div class="ln h"><span class="es">◆ context · salidas de shell filtradas antes del modelo</span><span class="en">◆ context · shell outputs filtered before the model</span></div></div></div></div></article><article class="stg hu" data-i="1"><div class="stg-t"><span class="mono kick">02 / 05</span>
+ <h3 class="disp"><span class="es">El agente propone. Yo decido.</span><span class="en">The agent proposes. I decide.</span></h3>
+ <p><span class="es">Las decisiones de diseño se consultan antes de tocar código. Con el plan claro, el trabajo se puede repartir.</span><span class="en">Design decisions are asked about before touching code. With a clear plan, the work can be split up.</span></p><div class="chips"><span class="chip mono">Plan mode</span><span class="chip mono">Revisión humana · human review</span></div></div>
+ <div class="stg-r"><div class="viz plan"><div class="viz-h mono"><span><span class="es">decisión de diseño</span><span class="en">design decision</span></span><b class="hu"><span class="es">espera aprobación</span><span class="en">awaiting approval</span></b></div>
+ <div class="opts"><div class="opt pick"><i>A</i><span><span class="es">Una hoja por sección</span><span class="en">One sheet per section</span></span><em class="mono"><span class="es">recomendada</span><span class="en">suggested</span></em></div><div class="opt"><i>B</i><span><span class="es">Una sola hoja</span><span class="en">A single sheet</span></span><em class="mono"><span class="es">más simple</span><span class="en">simpler</span></em></div></div>
+ <p class="viz-n mono"><span class="es">Sin mi respuesta, el agente no escribe código.</span><span class="en">Without my answer, the agent writes no code.</span></p></div><div class="agent-term"><div class="panel-bar"><span class="led"></span><span class="mono">hermes · plan</span><span class="mono mut">02/05</span></div><div class="log mono"><div class="ln h"><span class="es">◆ plan · 2 decisiones de diseño → consulta antes de tocar código</span><span class="en">◆ plan · 2 design decisions → asks before touching code</span></div><div class="ln w"><span class="es">  ? ¿una hoja por sección o una sola?   recomiendo: por sección</span><span class="en">  ? one sheet per section or a single one?   suggested: per section</span></div><div class="ln u"><span class="es">juan › por sección</span><span class="en">juan › per section</span></div></div></div></div></article><article class="stg" data-i="2"><div class="stg-t"><span class="mono kick">03 / 05</span>
+ <h3 class="disp"><span class="es">Un agente principal, varios en paralelo.</span><span class="en">One main agent, several in parallel.</span></h3>
+ <p><span class="es">Reparte trabajo independiente a subagentes y elige el modelo según la tarea. Después consolida lo que devuelven.</span><span class="en">It hands independent work to subagents and picks the model for each task. Then it consolidates what comes back.</span></p><div class="chips"><span class="chip mono">Claude · razonamiento</span><span class="chip mono">Codex · código</span><span class="chip mono">LLM local · evaluación</span><span class="chip mono">Llama 3.3 · OpenRouter · Groq</span><span class="chip mono">FLUX · imágenes</span></div></div>
+ <div class="stg-r"><div class="viz lanes"><div class="viz-h mono"><span><span class="es">ejecución paralela</span><span class="en">parallel run</span></span><b>3 <span class="es">agentes</span><span class="en">agents</span></b></div>
+ <div class="lane"><span class="mono">main · claude</span><i style="--w:100%;--d:0s"></i></div>
+ <div class="lane"><span class="mono">sub A · codex</span><i style="--w:100%;--d:.2s;--t:1.6s"></i></div>
+ <div class="lane"><span class="mono">sub B · claude</span><i style="--w:100%;--d:.4s;--t:2.1s"></i></div>
+ <p class="viz-n mono"><span class="es">El principal coordina; yo reviso lo que vuelve.</span><span class="en">The main agent coordinates; I review what comes back.</span></p></div><div class="agent-term"><div class="panel-bar"><span class="led"></span><span class="mono">hermes · spawn</span><span class="mono mut">03/05</span></div><div class="log mono"><div class="ln s"><span class="es">⇉ spawn subagente A [codex] generador XLSX + tests</span><span class="en">⇉ spawn subagent A [codex] XLSX generator + tests</span></div><div class="ln s"><span class="es">⇉ spawn subagente B [claude] endpoint + permisos por rol</span><span class="en">⇉ spawn subagent B [claude] endpoint + role permissions</span></div><div class="ln h"><span class="es">  … ejecución en paralelo · tool calls: shell, fs, git</span><span class="en">  … running in parallel · tool calls: shell, fs, git</span></div></div></div></div></article><article class="stg" data-i="3"><div class="stg-t"><span class="mono kick">04 / 05</span>
+ <h3 class="disp"><span class="es">Nada es "listo" hasta que se ejecuta.</span><span class="en">Nothing is "done" until it runs.</span></h3>
+ <p><span class="es">Terminal, navegador por CDP y GitHub: pruebas, lint y revisión de secretos antes de que algo avance.</span><span class="en">Terminal, CDP browser and GitHub: tests, lint and a secrets check before anything moves on.</span></p><div class="chips"><span class="chip mono">Terminal · shell</span><span class="chip mono">Navegador · CDP</span><span class="chip mono">GitHub · gh · PRs</span></div></div>
+ <div class="stg-r"><div class="viz checks"><div class="viz-h mono"><span>verify</span><b class="ok"><span class="es">todo en verde</span><span class="en">all green</span></b></div>
+ <ul><li><i></i>npm test <em>48 passed</em></li><li><i></i>lint <em>0 <span class="es">errores</span><span class="en">errors</span></em></li><li><i></i>types <em>ok</em></li><li><i></i><span class="es">secretos</span><span class="en">secrets</span> <em><span class="es">ninguno</span><span class="en">none</span></em></li><li><i></i><span class="es">permisos por rol</span><span class="en">role permissions</span> <em><span class="es">revisado</span><span class="en">reviewed</span></em></li></ul></div><div class="agent-term"><div class="panel-bar"><span class="led"></span><span class="mono">hermes · verify</span><span class="mono mut">04/05</span></div><div class="log mono"><div class="ln k"><span class="es">✓ A  6 tests nuevos en verde</span><span class="en">✓ A  6 new tests passing</span></div><div class="ln k"><span class="es">✓ B  endpoint protegido · revisado por mí</span><span class="en">✓ B  protected endpoint · reviewed by me</span></div><div class="ln k"><span class="es">✓ verify  npm test 48 passed · lint ok · sin secretos</span><span class="en">✓ verify  npm test 48 passed · lint ok · no secrets</span></div></div></div></div></article><article class="stg hu" data-i="4"><div class="stg-t"><span class="mono kick">05 / 05</span>
+ <h3 class="disp"><span class="es">Lo irreversible lleva mi firma.</span><span class="en">Anything irreversible carries my sign-off.</span></h3>
+ <p><span class="es">Apruebo lo que llega a producción. Lo aprendido queda guardado para la próxima sesión.</span><span class="en">I approve what reaches production. What was learned is saved for the next session.</span></p><div class="chips"><span class="chip mono">Commit</span><span class="chip mono">ESTADO.md · actualizado</span><span class="chip mono">Skill · lección</span></div></div>
+ <div class="stg-r"><div class="viz git"><div class="viz-h mono"><span>git</span><b class="hu"><span class="es">aprobado por juan</span><span class="en">approved by juan</span></b></div>
+ <svg viewBox="0 0 360 90"><path d="M10 60 H350" class="gl"/><path d="M110 60 C130 60 130 22 150 22 H230 C250 22 250 60 270 60" class="gl b"/><g class="gn"><circle cx="30" cy="60" r="6"/><circle cx="110" cy="60" r="6"/><circle cx="150" cy="22" r="6" class="b"/><circle cx="230" cy="22" r="6" class="b"/><circle cx="270" cy="60" r="8" class="m"/><circle cx="335" cy="60" r="6" class="h"/></g><g class="gt mono"><text x="270" y="82" text-anchor="middle">merge</text><text x="190" y="12" text-anchor="middle">feat/excel</text><text x="335" y="82" text-anchor="middle">HEAD</text></g></svg>
+ <p class="viz-n mono"><span class="es">Lo aprendido queda en ESTADO.md y en la skill.</span><span class="en">What was learned stays in ESTADO.md and the skill.</span></p></div><div class="agent-term"><div class="panel-bar"><span class="led"></span><span class="mono">hermes · deliver</span><span class="mono mut">05/05</span></div><div class="log mono"><div class="ln h"><span class="es">◆ memory · ESTADO.md actualizado · lección guardada en skill</span><span class="en">◆ memory · ESTADO.md updated · lesson saved to skill</span></div><div class="ln u"><span class="es">juan › aprobado</span><span class="en">juan › approved</span></div><div class="ln k"><span class="es">✓ commit  feat: exportación a Excel del informe mensual</span><span class="en">✓ commit  feat: Excel export for the monthly report</span></div></div></div></div></article></div>
+      <div class="flow-hint mono"><span class="es">↓ desplázate: cada paso del proceso</span><span class="en">↓ scroll: each step of the process</span></div>
     </div>
   </div>
 
   <h2 class="sr-only">Capacidades</h2>
   <div class="caps">
-    <div class="cap"><span class="mono">01</span><h3>Context engineering</h3><p data-i18n="a.c1">Qué entra a la ventana de contexto y cuándo: skills que se cargan solo si aplican, ESTADO.md por repositorio y salidas filtradas antes de llegar al modelo.</p></div>
-    <div class="cap"><span class="mono">02</span><h3>Prompt engineering</h3><p data-i18n="a.c2">Prompts de producción versionados: instrucciones de sistema, personas con idiolecto, inyección dinámica de estado y restricciones explícitas de salida.</p></div>
-    <div class="cap"><span class="mono">03</span><h3 data-i18n="a.c3t">Orquestación multi-agente</h3><p data-i18n="a.c3">Un agente principal reparte trabajo independiente a subagentes, elige modelo según la tarea y consolida resultados que luego verifico.</p></div>
-    <div class="cap"><span class="mono">04</span><h3>Tool calling · MCP</h3><p data-i18n="a.c4">Agentes con herramientas reales: terminal, navegador por CDP, GitHub, Google Workspace y servidores MCP, con aprobación humana para lo irreversible.</p></div>
-    <div class="cap"><span class="mono">05</span><h3 data-i18n="a.c5t">Evaluación de LLMs</h3><p data-i18n="a.c5">Harness propio con escenas fijas, chequeos automáticos y rúbrica manual para comparar modelos abiertos locales antes de decidir si hace falta un LoRA.</p></div>
-    <div class="cap"><span class="mono">06</span><h3 data-i18n="a.c6t">IA generativa en producto</h3><p data-i18n="a.c6">LLMs integrados en aplicaciones reales (conversación con memoria, contenido asistido) y generación de imágenes con FLUX, con control de cuotas y costos.</p></div>
+    <div class="cap"><span class="mono">01</span><h3>Context engineering</h3><p data-i18n="a.c1">Cada repositorio tiene un ESTADO.md con lo que importa: decisiones, rutas y qué no tocar. El agente lo lee al empezar y lo actualiza al terminar, así no parto de cero en cada sesión.</p></div>
+    <div class="cap"><span class="mono">02</span><h3>Prompt engineering</h3><p data-i18n="a.c2">Los prompts de producción viven en el repositorio, versionados y con pruebas: instrucciones de sistema, personajes con voz propia y reglas de salida. Si algo falla, se corrige el prompt, no se parcha el resultado.</p></div>
+    <div class="cap"><span class="mono">03</span><h3 data-i18n="a.c3t">Orquestación multi-agente</h3><p data-i18n="a.c3">Un agente principal reparte tareas independientes a subagentes (por ejemplo, backend y pruebas en paralelo), elige el modelo que conviene para cada una y yo reviso lo que vuelve.</p></div>
+    <div class="cap"><span class="mono">04</span><h3>Tool calling · MCP</h3><p data-i18n="a.c4">Los agentes usan terminal, navegador por CDP, GitHub y servidores MCP. Lo irreversible (borrar, desplegar, enviar) siempre pide mi aprobación.</p></div>
+    <div class="cap"><span class="mono">05</span><h3 data-i18n="a.c5t">Evaluación de LLMs</h3><p data-i18n="a.c5">Armé un harness con escenas fijas, chequeos automáticos y rúbrica manual para comparar modelos locales contra uno en la nube, antes de decidir si vale la pena entrenar un LoRA.</p></div>
+    <div class="cap"><span class="mono">06</span><h3 data-i18n="a.c6t">IA generativa en producto</h3><p data-i18n="a.c6">Conversaciones con memoria y contenido asistido dentro de aplicaciones reales, más imágenes con FLUX, con límites de cuota y costo para que un error no salga caro.</p></div>
   </div>
 
   <div class="sec-h" style="margin-top:70px"><span class="mono kick"><span class="es">// en la práctica</span><span class="en">// in practice</span></span><h2><span class="es">Lo que ya hice así</span><span class="en">What I have already built this way</span></h2></div>
@@ -59,13 +74,18 @@
     <div class="cap"><span class="mono">→</span><h3><span class="es">Evaluación de modelos para Clandestina</span><span class="en">Model evaluation for Clandestina</span></h3><p><span class="es">Escenas fijas con el prompt real y chequeos automáticos para comparar modelos abiertos locales contra uno en la nube, antes de decidir cuál usar.</span><span class="en">Fixed scenes with the real prompt and automated checks to compare local open models against a cloud one before choosing.</span></p></div>
     <div class="cap"><span class="mono">→</span><h3><span class="es">Despliegues con red de seguridad</span><span class="en">Deployments with a safety net</span></h3><p><span class="es">Pruebas y migraciones verificadas antes de cada cambio, y réplicas locales aisladas para probar con datos reales sin tocar producción.</span><span class="en">Tests and migrations verified before each change, and isolated local replicas to test with real data without touching production.</span></p></div>
   </div>
-  <p class="quote" data-i18n="a.q">"La IA multiplica la velocidad. El criterio, la revisión y la responsabilidad sobre lo que llega a producción siguen siendo míos."</p>
+  <p class="quote" data-i18n="a.q">"La IA me da velocidad. Lo que llega a producción lo reviso, lo pruebo y lo firmo yo."</p>
 </section>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="i18n.js" defer></script>
-<script src="comun.js" defer></script>
-<script src="ia.js" defer></script>
+</div></main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="i18n.js?v=20261209k"></script>
+<script type="module" src="ia.js?v=20261209k"></script>
 </body>
 </html>

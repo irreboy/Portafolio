@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sobre mí · Juan Prada</title>
 <meta name="description" content="Quién es Juan Prada: trayectoria, formación y forma de trabajar.">
-<meta name="theme-color" content="#0c0812">
+<meta name="theme-color" content="#06040b">
 <link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=20261209k">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},3200)</script>
+<style>.js:not(.ready) body{opacity:0}.js body{transition:opacity .45s ease}</style>
 </head>
 <body data-page="sobre">
-<main id="main">
+<main id="main"><div class="wrap">
 <section class="about intro">
   <div class="about-photo" data-tilt>
     <img src="media/foto.jpg" alt="Juan Prada" width="460" height="560" onerror="this.onerror=null;this.src='media/irreboy.jpg'">
@@ -22,25 +23,28 @@
   <div>
     <span class="kick mono">// sobre mí</span>
     <h1 data-i18n="s.h">Hola, soy Juan</h1>
-    <p class="lead es">Soy técnico en Programación y Análisis de Sistemas, titulado en AIEP, y vivo en Santiago. Partí con una práctica en HubLab, el laboratorio de innovación de Virtualizar, y me quedé: hoy desarrollo las herramientas internas de Vzion y administro la infraestructura donde corren.</p>
-    <p class="lead en">I am a Programming and Systems Analysis technician (AIEP), based in Santiago, Chile. I started with an internship at HubLab, Virtualizar's innovation lab, and stayed: today I build Vzion's internal tools and run the infrastructure they live on.</p>
-    <p class="mut es">Me gusta resolver el problema completo: sentarme con quien lo vive, armar la base de datos, construir la pantalla y dejarla funcionando en producción. Uso agentes de IA todos los días para avanzar más rápido, pero no me salto lo que hace que algo dure: pruebas, permisos y documentación. Fuera del trabajo hago juegos y herramientas propias bajo el nombre <b class="acc">irreboy</b>.</p>
-    <p class="mut en">I like solving the whole problem: sitting down with the people who live it, designing the database, building the screen and leaving it running in production. I use AI agents every day to move faster, but I don't skip what makes things last: tests, permissions and documentation. Outside work I make my own games and tools as <b class="acc">irreboy</b>.</p>
+    <p class="lead es">Entré a Virtualizar como practicante en HubLab, su laboratorio de innovación, y me contrataron antes de que terminara el ciclo: el trabajo que entregué ya era trabajo de producción. En un año pasé de la práctica a desarrollar las herramientas internas de Vzion y administrar la infraestructura donde corren.</p>
+    <p class="lead en">I joined Virtualizar as an intern at HubLab, its innovation lab, and was hired before the cycle even ended: the work I delivered was already production work. In one year I went from intern to building Vzion's internal tools and running the infrastructure they live on.</p>
+    <p class="mut es">Soy técnico en Programación y Análisis de Sistemas (AIEP) y vivo en Santiago. Busco el problema completo: sentarme con quien lo vive, diseñar los datos, construir la pantalla y dejarla funcionando. Desarrollo, infraestructura VMware y agentes de IA caben en la misma persona, y eso es lo que quiero llevar a un equipo que quiera crecer rápido. Fuera del trabajo hago juegos y herramientas bajo el nombre <b class="acc">irreboy</b>.</p>
+    <p class="mut en">I am a Programming and Systems Analysis technician (AIEP) based in Santiago. I go after the whole problem: sitting with the people who live it, designing the data, building the screen and keeping it running. Development, VMware infrastructure and AI agents fit in the same person, and that is what I want to bring to a team that wants to grow fast. Outside work I make games and tools as <b class="acc">irreboy</b>.</p>
     <div class="cta"><a class="btn primary" href="cv/CV_Juan_Prada_Desarrollo.pdf" download data-i18n="s.cv">Descargar CV</a><a class="btn" href="index.html#contacto" data-i18n="hero.contacto">Contactar</a></div>
   </div>
 </section>
+<section class="erp" id="erp"><div class="sec-h" data-rev><span class="kick mono">// <span class="es">más allá del trabajo</span><span class="en">beyond the job</span></span><h2 class="disp"><span class="es">Un ERP a medida, <i>pensado como universo</i></span><span class="en">A custom ERP, <i>designed as a universe</i></span></h2><p><span class="es">Diseñé un ERP donde cada cargo tiene su propio espacio y todos están conectados entre sí, para reemplazar planillas de Excel que sostenían la operación de una organización.</span><span class="en">I designed an ERP where every role has its own space and all of them are connected, to replace the Excel spreadsheets that held an organization together.</span></p></div><div class="erp-g"><div class="erp-c"><i class="mono">01</i><h3><span class="es">Control de datos</span><span class="en">Data control</span></h3><p><span class="es">Un rol dedicado a mantener los datos consistentes, con visibilidad de todo el flujo.</span><span class="en">A dedicated role keeping data consistent, with visibility over the whole flow.</span></p></div><div class="erp-c"><i class="mono">02</i><h3><span class="es">Ingreso de nuevos integrantes</span><span class="en">New member intake</span></h3><p><span class="es">Onboarding y entrevistas: el flujo completo que antes vivía en Excel, ahora en un solo lugar.</span><span class="en">Onboarding and interviews: the full flow that used to live in Excel, now in one place.</span></p></div><div class="erp-c"><i class="mono">03</i><h3><span class="es">Sesión de los miércoles</span><span class="en">Wednesday session</span></h3><p><span class="es">Moderadores del día, con minuta de trabajo y pauta generadas desde el sistema.</span><span class="en">Moderators of the day, with the work minutes and agenda generated from the system.</span></p></div></div></section>
+<section class="cred" id="credenciales"><span class="kick mono"><span class="es">credenciales</span><span class="en">credentials</span></span>
+  <a class="cred-b" href="infraestructura.html" data-cur="Ver"><img src="media/logos/vmware.svg" alt=""><span><b>VMware VCAP</b><em class="mono">Cloud Foundation Administrator · 2026</em></span><i>→</i></a>
+  <a class="cred-b" href="infraestructura.html" data-cur="Ver"><b class="hp mono">HPE</b><span><b>HPE Sales Certified</b><em class="mono">Hybrid cloud solutions · 2027</em></span><i>→</i></a>
+  <p class="mut"><span class="es">Los certificados completos están en Infraestructura.</span><span class="en">The full certificates are on the Infrastructure page.</span></p></section>
 <section class="route" id="trayectoria">
   <div class="route-pin">
     <div class="route-head">
       <span class="mono kick">// timeline</span>
       <h2 data-i18n="tr.h">Trayectoria</h2>
       
-      <div class="route-meter mono"><b id="rYear">AIEP</b><i><em id="rBar"></em></i></div>
+      <div class="route-meter mono"><b id="rYear">AIEP</b><i><em id="rBar"></em></i><span class="legend"><u style="--c:#c26fd4">DEV</u><u style="--c:#7d6bc9">IA</u><u style="--c:#5fc4b0">INFRA</u></span></div>
     </div>
     <div class="route-track" id="rTrack">
-      <svg class="route-svg" id="rSvg" aria-hidden="true"><defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#ff6ad5"/><stop offset=".5" stop-color="#e040fb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
-        <filter id="rglow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-        <path class="r-base" id="rBase"/><path class="r-draw" id="rDraw"/><circle class="r-orb" id="rOrb" r="9"/></svg>
+      <svg class="route-svg" id="rSvg" aria-hidden="true"></svg>
     <article class="stop up" data-i="0">
       <span class="stop-big mono" aria-hidden="true">AIEP</span>
       <div class="stop-card">
@@ -67,7 +71,7 @@
         <span class="when mono"><span class="es">dic 2025 – feb 2026</span><span class="en">Dec 2025 – Feb 2026</span></span>
         <h3>HubLab · Virtualizar</h3>
         <p class="rol"><span class="es">Práctica profesional</span><span class="en">Professional internship</span></p>
-        <p class="txt"><span class="es">Tres meses en el laboratorio de Virtualizar. Al terminar me contrataron de inmediato.</span><span class="en">Three months at Virtualizar's lab. I was hired right after it ended.</span></p>
+        <p class="txt"><span class="es">Entré como practicante en el laboratorio de Virtualizar y me contrataron por el trabajo entregado.</span><span class="en">I joined Virtualizar's lab as an intern and was hired for the work I delivered.</span></p>
         <div class="unlock mono"><span>+ Apps Script</span><span>+ Google Workspace</span><span>+ APIs</span></div>
       </div>
     </article>
@@ -113,11 +117,16 @@
   </div>
 </section>
 
-</main>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="i18n.js" defer></script>
-<script src="comun.js" defer></script>
-<script src="sobre.js" defer></script>
+</div></main>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="i18n.js?v=20261209k"></script>
+<script type="module" src="sobre.js?v=20261209k"></script>
 </body>
 </html>

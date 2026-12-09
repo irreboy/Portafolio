@@ -5,80 +5,133 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Juan Prada · Desarrollador Full-stack · IA aplicada · VMware VCAP</title>
 <meta name="description" content="Juan David Prada Bernate, Santiago de Chile. Desarrollador full-stack (React, Next.js, Node.js, PostgreSQL), ingeniería de IA aplicada y certificación VMware Certified Advanced Professional.">
-<meta name="theme-color" content="#0c0812">
+<meta name="theme-color" content="#06040b">
 <link rel="icon" href="favicon-64.png" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jetbrains-mono-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css?v=20261209k">
+<script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('ready')},3200)</script>
+<style>.js:not(.ready) body{opacity:0}.js body{transition:opacity .45s ease}</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body data-page="inicio">
 <main id="main">
+
 <section id="inicio" class="hero">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="hero-txt intro" data-split>
-    <h1><span class="ln">Juan David</span><span class="ln grad">Prada Bernate</span></h1>
-    <p class="role mono" data-i18n="hero.role">Desarrollador Full-stack · IA aplicada · Infraestructura</p>
-    <p class="lead" data-i18n="hero.lead">Construyo software que equipos reales usan todos los días: plataformas internas, un motor propio de informes para clientes y aplicaciones en tiempo real. Me hago cargo del ciclo completo, de los datos y el backend a la interfaz y el despliegue en VMware, y trabajo con agentes de IA para entregar rápido sin bajar la calidad.</p>
-    <p class="seek mono"><span class="dotw"></span><span data-i18n="hero.seek">Disponible para roles full-stack · Santiago o remoto</span></p>
-    <div class="cta">
-      <a class="btn primary" href="desarrollo.html" data-i18n="hero.ver">Ver proyectos</a>
-      <a class="btn" href="#contacto" data-i18n="hero.contacto">Contactar</a>
+  <canvas id="rack" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <span class="kick mono">// portafolio 2026</span>
+    <h1 class="hero-name disp" aria-label="Juan David Prada Bernate"><span class="ln" aria-hidden="true">Juan</span><span class="ln" aria-hidden="true">Prada</span></h1>
+    <p class="hero-role mono" id="role"><span id="roleT">full-stack</span><i class="cur"></i></p>
+    <p class="hero-lead" data-i18n="hero.lead">Construyo software que un equipo usa todos los días: plataformas internas, un motor de informes para clientes y apps en tiempo real. Del dato al despliegue en VMware, con agentes de IA para ir rápido sin bajar el estándar.</p>
+    <p class="seek mono"><span class="led"></span><span data-i18n="hero.seek">Disponible para roles full-stack · Santiago o remoto</span></p>
+    <div class="hero-cta">
+      <a class="btn primary" href="desarrollo.html" data-cur="Entrar"><span data-i18n="hero.ver">Ver proyectos</span><b>→</b></a>
+      <a class="btn" href="#contacto"><span data-i18n="hero.contacto">Contactar</span><b>↓</b></a>
     </div>
   </div>
-  <div class="portrait" data-tilt>
-    <div class="portrait-ring"></div>
-    <img class="portrait-img" src="media/foto.jpg" alt="Juan Prada" width="520" height="620" onerror="this.onerror=null;this.src='media/irreboy.jpg'">
-    <span class="psig"><img src="media/irreboy.jpg" alt="" width="34" height="34"><span class="mono">irreboy</span></span>
+  <div class="hero-hud mono">
+    <div><small data-i18n="hud.l1">ubicación</small><b data-i18n="hud.v1">Santiago · Chile</b></div>
+    <div><small data-i18n="hud.l2">estado</small><b class="g" data-i18n="hud.v2">Disponible ahora</b></div>
+    <div><small>stack</small><b>React · Next.js · Node · Postgres</b></div>
+    <div><small data-i18n="hud.l4">certificaciones</small><b>VMware VCAP · HPE</b></div>
+  </div>
+  <div class="rack-lab mono" id="labSw"><span class="es">switch · datos</span><span class="en">switch · data</span></div><div class="rack-lab mono" id="labGl"><i></i><span class="es">usuarios · producción</span><span class="en">users · production</span></div>
+  <div class="rack-tip mono" id="rackTip"><b id="tipT"></b><span id="tipS"></span><em data-i18n="hud.go">clic para abrir →</em></div>
+</section>
+
+<div class="stackbar" aria-hidden="true"><div class="stack-row" id="stackRow"></div></div>
+
+<section class="sec" id="areas">
+  <div class="wrap">
+    <div class="sec-h" data-rev><span class="kick mono" data-i18n="ar.k">// áreas</span><h2 class="disp" data-i18n="ar.h">Cuatro oficios, un estándar</h2></div>
+    <div class="bays" data-rev>
+      <a class="bay" href="desarrollo.html" data-cur="Abrir"><div class="bg"><svg viewBox="0 0 200 200" aria-hidden="true" class="dev-net"><g fill="#0b0714" stroke="#7d6bc9" stroke-width=".8"><rect x="32" y="52" width="136" height="116" rx="2"/><rect x="32" y="52" width="136" height="14" fill="#110a1d"/></g><g fill="#3b2862"><circle cx="42" cy="59" r="2"/><circle cx="49" cy="59" r="2"/><circle cx="56" cy="59" r="2"/></g><text x="100" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="5.5" fill="#6d6585">app.tsx</text><g font-family="JetBrains Mono,monospace" font-size="4.5" fill="#3b2862"><text x="38" y="88">1</text><text x="38" y="100">2</text><text x="38" y="112">3</text><text x="38" y="124">4</text><text x="38" y="136">5</text><text x="38" y="148">6</text><text x="38" y="160">7</text></g><rect x="50" y="84" width="46" height="4" rx="1" fill="#c26fd4" class="cl"/><rect x="66" y="96" width="70" height="4" rx="1" fill="#7d6bc9" class="cl"/><rect x="66" y="108" width="34" height="4" rx="1" fill="#5fc4b0" class="cl"/><rect x="82" y="120" width="58" height="4" rx="1" fill="#d4a762" class="cl"/><rect x="82" y="132" width="40" height="4" rx="1" fill="#7d6bc9" class="cl"/><rect x="50" y="144" width="30" height="4" rx="1" fill="#c26fd4" class="cl"/><rect x="66" y="156" width="64" height="4" rx="1" fill="#ede8f7" class="cl"/><rect class="caret" x="118" y="154" width="3" height="8" fill="#ede8f7"/><g class="chip c1"><rect x="128" y="30" width="44" height="14" rx="1.5" fill="#0b0714" stroke="#5fc4b0" stroke-width=".7"/><text x="150" y="39.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#cfe9e3">Next.js</text></g><g class="chip c2"><rect x="22" y="150" width="40" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7" transform="translate(0 28)"/><text x="42" y="187.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#cfc4ee">Postgres</text></g><g class="chip c3"><rect x="140" y="160" width="42" height="14" rx="1.5" fill="#0b0714" stroke="#c26fd4" stroke-width=".7" transform="translate(0 12)"/><text x="161" y="181.5" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6" fill="#e6c9ee">Node.js</text></g></svg></div><span class="n mono">01</span><h3 class="disp" data-i18n="nav.dev">Desarrollo</h3><p data-i18n="ar.dev">Productos propios y sistemas en producción, con su código, decisiones y capturas.</p><b class="go mono" data-i18n="ar.verp">Ver proyectos →</b></a>
+      <a class="bay" href="diseno-web.html" data-cur="Abrir"><div class="bg"><svg viewBox="0 0 200 200" aria-hidden="true" class="web-net"><g fill="#0b0714" stroke="#7d6bc9" stroke-width=".8"><rect x="22" y="40" width="112" height="86" rx="2"/><rect x="22" y="40" width="112" height="12" fill="#110a1d"/><rect x="104" y="74" width="74" height="96" rx="8"/></g><g fill="#3b2862"><circle cx="31" cy="46" r="1.8"/><circle cx="38" cy="46" r="1.8"/><circle cx="45" cy="46" r="1.8"/></g><rect class="wl" x="32" y="62" width="60" height="9" fill="#c26fd4"/><rect class="wl w2" x="32" y="78" width="44" height="4" fill="#7d6bc9"/><rect class="wl w3" x="32" y="88" width="52" height="4" fill="#7d6bc9"/><rect class="wl" x="32" y="104" width="26" height="10" fill="#5fc4b0"/><rect x="114" y="86" width="54" height="30" rx="3" fill="#171027" stroke="#7d6bc9" stroke-width=".6"/><circle cx="141" cy="101" r="6" fill="#d4a762" class="wl"/><rect x="114" y="124" width="54" height="5" fill="#7d6bc9"/><rect x="114" y="134" width="36" height="5" fill="#3b2862"/><rect x="114" y="148" width="54" height="12" rx="2" fill="#c26fd4"/><circle cx="162" cy="30" r="9" fill="none" stroke="#5fc4b0" stroke-width="1"/><path d="M158 30l3 3 6-6" fill="none" stroke="#5fc4b0" stroke-width="1.4" class="wl"/></svg></div><span class="n mono">02</span><h3 class="disp" data-i18n="nav.web">Diseño web</h3><p data-i18n="ar.web">Tiendas, landings, vitrinas y paneles: demos que puedes usar.</p><b class="go mono" data-i18n="ar.vweb">Ver demos →</b></a>
+      <a class="bay ia-bay" href="ia.html" data-cur="Abrir"><div class="bg"><svg viewBox="0 0 200 200" aria-hidden="true" class="ia-net"><defs><radialGradient id="hg"><stop offset="0" stop-color="#d79be3" stop-opacity=".9"/><stop offset="1" stop-color="#7d6bc9" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="46" fill="url(#hg)" opacity=".35"/><g fill="none" stroke="#7d6bc9" stroke-width=".5" opacity=".5"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="62" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="92" stroke-dasharray="1 5"/></g><line x1="100" y1="100" x2="50" y2="52" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="50" y2="52" class="flow f1" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><line x1="100" y1="100" x2="150" y2="44" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="150" y2="44" class="flow f2" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><line x1="100" y1="100" x2="30" y2="118" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="30" y2="118" class="flow f3" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><line x1="100" y1="100" x2="172" y2="112" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="172" y2="112" class="flow f1" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><line x1="100" y1="100" x2="60" y2="172" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="60" y2="172" class="flow f2" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><line x1="100" y1="100" x2="140" y2="176" stroke="#7d6bc9" stroke-width=".6" opacity=".55"/><line x1="100" y1="100" x2="140" y2="176" class="flow f3" stroke="#d79be3" stroke-width="1.4" stroke-linecap="round"/><g class="nd n1" transform="translate(50 52)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">Claude</text></g><g class="nd n2" transform="translate(150 44)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">Codex</text></g><g class="nd n3" transform="translate(30 118)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">MCP</text></g><g class="nd n1" transform="translate(172 112)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">Skills</text></g><g class="nd n2" transform="translate(60 172)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">Agentes</text></g><g class="nd n3" transform="translate(140 176)"><rect x="-17" y="-7" width="34" height="14" rx="1.5" fill="#0b0714" stroke="#7d6bc9" stroke-width=".7"/><text y="2.6" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="6.2" fill="#cfc4ee">Tests</text></g><g class="hub"><circle cx="100" cy="100" r="13" fill="#0b0714" stroke="#c26fd4" stroke-width="1.2"/><circle cx="100" cy="100" r="5" fill="#ede8f7"/><circle cx="100" cy="100" r="13" fill="none" stroke="#c26fd4" stroke-width=".8" class="pulse"/></g></svg></div><span class="n mono">03</span><h3 class="disp" data-i18n="nav.ia">IA aplicada</h3><p data-i18n="ar.ia">Agentes con contexto, permisos y revisión humana: así los uso a diario.</p><b class="go mono" data-i18n="ar.ver">Ver cómo trabajo →</b></a>
+      <a class="bay" href="infraestructura.html" data-cur="Abrir"><div class="bg"><svg viewBox="0 0 200 200" aria-hidden="true" class="inf-net"><g fill="none" stroke="#7d6bc9" stroke-width=".6" opacity=".6"><path d="M20 160 L100 190 L180 160 L100 130 Z"/><path d="M20 160 L20 168 L100 198 L180 168 L180 160" opacity=".5"/></g><g class="sv"><path d="M60 122 L100 136 L140 122 L100 108 Z" fill="#110a1d" stroke="#7d6bc9" stroke-width=".8"/><path d="M60 122 L60 131 L100 145 L100 136 Z" fill="#171027" stroke="#7d6bc9" stroke-width=".6"/><path d="M100 136 L100 145 L140 131 L140 122 Z" fill="#0d0817" stroke="#7d6bc9" stroke-width=".6"/><circle cx="72" cy="129" r="1.4" class="led l0" fill="#5fc4b0"/><circle cx="78" cy="131.5" r="1.4" class="led l1" fill="#c26fd4"/><rect x="88" y="136" width="10" height="2" fill="#7d6bc9" opacity=".6" transform="skewY(0)"/></g><g class="sv"><path d="M60 96 L100 110 L140 96 L100 82 Z" fill="#110a1d" stroke="#7d6bc9" stroke-width=".8"/><path d="M60 96 L60 105 L100 119 L100 110 Z" fill="#171027" stroke="#7d6bc9" stroke-width=".6"/><path d="M100 110 L100 119 L140 105 L140 96 Z" fill="#0d0817" stroke="#7d6bc9" stroke-width=".6"/><circle cx="76" cy="103" r="1.4" class="led l1" fill="#5fc4b0"/><circle cx="82" cy="105.5" r="1.4" class="led l2" fill="#c26fd4"/><rect x="88" y="110" width="10" height="2" fill="#7d6bc9" opacity=".6" transform="skewY(0)"/></g><g class="sv"><path d="M60 70 L100 84 L140 70 L100 56 Z" fill="#110a1d" stroke="#7d6bc9" stroke-width=".8"/><path d="M60 70 L60 79 L100 93 L100 84 Z" fill="#171027" stroke="#7d6bc9" stroke-width=".6"/><path d="M100 84 L100 93 L140 79 L140 70 Z" fill="#0d0817" stroke="#7d6bc9" stroke-width=".6"/><circle cx="72" cy="77" r="1.4" class="led l2" fill="#5fc4b0"/><circle cx="78" cy="79.5" r="1.4" class="led l0" fill="#c26fd4"/><rect x="88" y="84" width="10" height="2" fill="#7d6bc9" opacity=".6" transform="skewY(0)"/></g><g class="sv"><path d="M60 44 L100 58 L140 44 L100 30 Z" fill="#110a1d" stroke="#7d6bc9" stroke-width=".8"/><path d="M60 44 L60 53 L100 67 L100 58 Z" fill="#171027" stroke="#7d6bc9" stroke-width=".6"/><path d="M100 58 L100 67 L140 53 L140 44 Z" fill="#0d0817" stroke="#7d6bc9" stroke-width=".6"/><circle cx="76" cy="51" r="1.4" class="led l0" fill="#5fc4b0"/><circle cx="82" cy="53.5" r="1.4" class="led l1" fill="#c26fd4"/><rect x="88" y="58" width="10" height="2" fill="#7d6bc9" opacity=".6" transform="skewY(0)"/></g><path class="uplink" d="M100 52 C 100 30, 140 30, 150 18" fill="none" stroke="#7d6bc9" stroke-width=".8" opacity=".6"/><path class="flow f1" d="M100 52 C 100 30, 140 30, 150 18" fill="none" stroke="#d79be3" stroke-width="1.6" stroke-linecap="round"/><circle cx="158" cy="14" r="9" fill="none" stroke="#7d6bc9" stroke-width=".7"/><ellipse cx="158" cy="14" rx="9" ry="3.4" fill="none" stroke="#7d6bc9" stroke-width=".5"/><ellipse cx="158" cy="14" rx="3.4" ry="9" fill="none" stroke="#7d6bc9" stroke-width=".5"/></svg></div><span class="n mono">04</span><h3 class="disp" data-i18n="nav.infra">Infraestructura</h3><p data-i18n="ar.inf">VMware VCAP y el camino completo del commit al datacenter.</p><b class="go mono" data-i18n="ar.vinf">Ver infraestructura →</b></a>
+    </div>
   </div>
 </section>
 
-<section class="sec">
-  <div class="sec-h" data-rev="kids"><span class="mono kick" data-i18n="ar.k">// áreas</span><h2 data-i18n="ar.h">Por dónde empezar</h2></div>
-  <div class="areas" data-rev="kids">
-    <a class="area area-main" href="desarrollo.html" data-tilt data-hover-video><video muted loop playsinline preload="none" poster="media/centro-informes.jpg" data-vsrc="media/centro-informes.mp4"></video><div class="area-c"><span class="mono">01</span><h3 data-i18n="nav.dev">Desarrollo</h3><p data-i18n="ar.dev">Seis proyectos en detalle, de productos propios a sistemas en producción.</p><b class="mono" data-i18n="ar.verp">Ver proyectos →</b></div></a>
-    <a class="area" href="ia.html" data-tilt><div class="area-art ia-art"><i></i><i></i><i></i><span>Agentes</span></div><div class="area-c"><span class="mono">02</span><h3 data-i18n="nav.ia">IA aplicada</h3><p data-i18n="ar.ia">Cómo trabajo con agentes, modelos y herramientas.</p><b class="mono" data-i18n="ar.ver">Ver cómo trabajo →</b></div></a>
-    <a class="area" href="infraestructura.html" data-tilt><div class="area-art cert-art"><img src="media/certificado-vcap.jpg" alt="" draggable="false"></div><div class="area-c"><span class="mono">03</span><h3 data-i18n="nav.infra">Infraestructura</h3><p data-i18n="ar.inf">Del commit al datacenter, paso a paso.</p><b class="mono" data-i18n="ar.vinf">Ver infraestructura →</b></div></a>
+<section class="sec" id="casos">
+  <div class="wrap">
+    <div class="sec-h" data-rev><span class="kick mono" data-i18n="ds.k">// destacados</span><h2 class="disp" data-i18n="ds.h">Casos de estudio</h2><p data-i18n="ds.sub">Siete proyectos reales: qué problema resolvían, qué decidí y qué quedó funcionando.</p></div>
+    <div class="car" id="cases">
+      <div class="car-top mono"><span class="car-count"><b id="carN">01</b> / <span id="carT">07</span></span><span class="car-bar"><i id="carBar"></i></span><span class="car-btns"><button id="carPrev" aria-label="Anterior">←</button><button id="carNext" aria-label="Siguiente">→</button></span></div>
+      <div class="car-track" id="carTrack" tabindex="0" aria-label="Proyectos">
+      <article class="pc" style="--cc:#7d6bc9" data-n="01"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">clandestina</span></div><img src="media/clandestina.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/clandestina.mp4"></video><span class="pc-n" aria-hidden="true">01</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag live"><span class="es">en desarrollo</span><span class="en">in development</span></span><span class="tag ia">LLM</span></div><h3 class="disp">Clandestina</h3><p><span class="es">Ficción romántica interactiva por chat.</span><span class="en">Interactive romance fiction over chat.</span></p><a class="btn primary" href="caso-clandestina.html" data-cur="Abrir"><span class="es">Ver caso de estudio →</span><span class="en">Read case study →</span></a></div></article>
+      <article class="pc" style="--cc:#c26fd4" data-n="02"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">informes</span></div><img src="media/centro-informes.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/centro-informes.mp4"></video><span class="pc-n" aria-hidden="true">02</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag ok"><span class="es">en producción</span><span class="en">in production</span></span><span class="tag"><span class="es">empresa</span><span class="en">company</span></span></div><h3 class="disp"><span class="es">Centro de Informes</span><span class="en">Reports Center</span></h3><p><span class="es">Empezó como la herramienta de informes mensuales y hoy es la plataforma de operación del área: un motor documental propio, cuentas de Active Directory, prefacturación…</span><span class="en">It started as the monthly reports tool and is now the team's operations platform: an in-house document engine, Active Directory accounts, API-based pre-billing and…</span></p><a class="btn primary" href="caso-centro-informes.html" data-cur="Abrir"><span class="es">Ver caso de estudio →</span><span class="en">Read case study →</span></a></div></article>
+      <article class="pc" style="--cc:#5fc4b0" data-n="03"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">casa</span></div><img src="media/casa.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/casa.mp4"></video><span class="pc-n" aria-hidden="true">03</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag ok"><span class="es">en uso diario</span><span class="en">used daily</span></span><span class="tag">PWA · Android</span></div><h3 class="disp">Casa a Distancia</h3><p><span class="es">Una casa digital privada para una pareja a distancia, con 11 cuartos que se sincronizan en tiempo real: del ánimo del día y la distancia por GPS a una sala de cine…</span><span class="en">A private digital home for a long-distance couple, with 11 rooms synced in real time: from daily mood and GPS distance to a shared movie room and a two-player card game.</span></p><a class="btn primary" href="caso-casa-a-distancia.html" data-cur="Abrir"><span class="es">Ver caso de estudio →</span><span class="en">Read case study →</span></a></div></article>
+      <article class="pc" style="--cc:#7d6bc9" data-n="04"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">intranet</span></div><img src="media/intranet.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/intranet.mp4"></video><span class="pc-n" aria-hidden="true">04</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag live"><span class="es">piloto</span><span class="en">pilot</span></span><span class="tag"><span class="es">empresa</span><span class="en">company</span></span></div><h3 class="disp"><span class="es">Intranet corporativa</span><span class="en">Corporate intranet</span></h3><p><span class="es">Portal interno de autoservicio: comunidad, documentos privados, peticiones, operación, calendario y turnos, vacaciones y herramientas del equipo.</span><span class="en">Internal self-service portal: community, private documents, requests, operations, calendar and shifts, vacations and team tools.</span></p><a class="btn primary" href="desarrollo.html#intranet" data-cur="Abrir"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a></div></article>
+      <article class="pc" style="--cc:#d4a762" data-n="05"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">cajas</span></div><img src="media/cajas.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/cajas.mp4"></video><span class="pc-n" aria-hidden="true">05</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag ok"><span class="es">instalable</span><span class="en">installable</span></span><span class="tag">GNOME · Wayland</span></div><h3 class="disp"><span class="es">Cajas de Escritorio</span><span class="en">Desktop Boxes</span></h3><p><span class="es">Un organizador de escritorio para Linux al estilo de Fences: los íconos viven en cajas que se llenan solas según reglas, y conviven con widgets de reloj, clima y una…</span><span class="en">A Fences-style desktop organizer for Linux: icons live in boxes that fill themselves by rules, next to clock, weather and sticky-note widgets.</span></p><a class="btn primary" href="desarrollo.html#cajas" data-cur="Abrir"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a></div></article>
+      <article class="pc" style="--cc:#d98a9a" data-n="06"><div class="pc-m"><div class="bar-b"><i></i><i></i><i></i><span class="mono">duo</span></div><img src="media/duo.jpg" alt="" loading="lazy" draggable="false"><video muted loop playsinline preload="none" data-vs="media/duo.mp4"></video><span class="pc-n" aria-hidden="true">06</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag ok">MVP</span><span class="tag">PWA</span></div><h3 class="disp">Duo</h3><p><span class="es">Gastos compartidos para parejas: quién le debe a quién, presupuesto por categoría, gastos fijos y metas.</span><span class="en">Shared expenses for couples: who owes whom, budget per category, fixed expenses and goals.</span></p><a class="btn primary" href="desarrollo.html#duo" data-cur="Abrir"><span class="es">Ver proyecto →</span><span class="en">View project →</span></a></div></article>
+      <article class="pc tools-card" style="--cc:#5fc4b0" data-n="07"><div class="pc-m grid"><div class="tl-grid"><span class="tl"><b>🎫</b><span class="es">Mesa de ayuda</span><span class="en">Help desk</span></span><span class="tl"><b>⚙</b><span class="es">Automatizaciones n8n</span><span class="en">n8n automations</span></span><span class="tl"><b>🗂</b><span class="es">Access Hub</span><span class="en">Access Hub</span></span><span class="tl"><b>📋</b><span class="es">Pauta del equipo</span><span class="en">Team rota</span></span><span class="tl"><b>✍</b><span class="es">Generador de firmas</span><span class="en">Signature generator</span></span><span class="tl"><b>🥽</b><span class="es">SafeVR · LMS · GigaMail</span><span class="en">SafeVR · LMS · GigaMail</span></span></div><span class="pc-n" aria-hidden="true">07</span></div>
+        <div class="pc-t"><div class="tags"><span class="tag ok"><span class="es">interno</span><span class="en">internal</span></span></div><h3 class="disp"><span class="es">Herramientas internas</span><span class="en">Internal tools</span></h3><p><span class="es">Proyectos de empresa sin capturas públicas, pero que sostienen la operación diaria.</span><span class="en">Company projects without public screenshots, but which keep daily operations running.</span></p><a class="btn primary" href="desarrollo.html#herramientas" data-cur="Abrir"><span class="es">Ver proyectos →</span><span class="en">View projects →</span></a></div></article>
+      </div>
+      <div class="car-hint mono"><span class="es">arrastra · rueda · flechas</span><span class="en">drag · wheel · arrows</span></div>
+    </div>
   </div>
 </section>
+
+<section class="nums" id="numeros"><div class="wrap"><div class="nums-h"><span class="kick mono">// <span class="es">en números</span><span class="en">in numbers</span></span><p><span class="es">Lo que hay detrás de los proyectos de arriba, medido.</span><span class="en">What sits behind the projects above, measured.</span></p></div>
+<div class="tele" id="tele" data-rev>
+<div><b class="disp" data-to="20">0</b><span class="mono" data-i18n="tl.mod">módulos en el Centro de Informes</span><em class="mono"><span class="es">Centro de Informes</span><span class="en">Reports Center</span></em></div>
+<div><b class="disp" data-to="400">0<small>+</small></b><span class="mono" data-i18n="tl.test">pruebas automatizadas</span><em class="mono"><span class="es">Centro de Informes</span><span class="en">Reports Center</span></em></div>
+<div><b class="disp" data-to="11">0</b><span class="mono" data-i18n="tl.rooms">cuartos sincronizados en tiempo real</span><em class="mono">Casa a Distancia</em></div>
+<div><b class="disp" data-to="2">0</b><span class="mono" data-i18n="tl.cert">certificaciones: VMware y HPE</span><em class="mono"><span class="es">Infraestructura</span><span class="en">Infrastructure</span></em></div>
+</div></div></section>
 
 <section id="contacto" class="sec contact">
-  <div class="contact-hero">
-    <span class="avail mono"><span class="dot"></span><span data-i18n="ct.avail">Disponible ahora · Santiago / remoto</span></span>
-    <h2 class="big" data-i18n="ct.h">¿Construimos algo juntos?</h2>
-    <p class="sub" data-i18n="ct.sub">Busco un equipo donde crecer como desarrollador full-stack. Respondo el mismo día.</p>
-  </div>
-  <div class="contact-grid">
-    <div class="ccard">
-      <span class="ci mono">@</span>
-      <div><span class="lbl mono" data-i18n="ct.mail">correo</span><a class="val" href="mailto:jdpber@gmail.com">jdpber@gmail.com</a></div>
-      <button class="copy mono" data-copy="jdpber@gmail.com" data-i18n="ct.copy">copiar</button>
+  <div class="wrap">
+    <div class="contact-hero" data-rev>
+      <span class="avail mono"><span class="led"></span><span data-i18n="ct.avail">Disponible ahora · Santiago / remoto</span></span>
+      <h2 class="disp" data-i18n="ct.h">¿Hablamos?</h2>
+      <p class="sub" data-i18n="ct.sub">Busco un equipo full-stack donde sumar desde el primer mes. Respondo el mismo día.</p>
     </div>
-    <a class="ccard wa" href="https://wa.me/56935054823" target="_blank" rel="noopener"><span class="ci"><img src="media/logos/whatsapp.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">WhatsApp</span><span class="val">+56 9 3505 4823</span></div><span class="go">→</span></a>
-    <a class="ccard" href="https://www.linkedin.com/in/juanpradab" target="_blank" rel="noopener"><span class="ci"><img src="media/logos/linkedin.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">LinkedIn</span><span class="val">in/juanpradab</span></div><span class="go">↗</span></a>
-    <a class="ccard" href="https://github.com/irreboy" target="_blank" rel="noopener"><span class="ci"><img src="media/logos/github.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">GitHub</span><span class="val">github.com/irreboy</span></div><span class="go">↗</span></a>
-  </div>
-  <div class="contact-split">
-    <form class="cform" id="cform">
-      <h3 data-i18n="ct.fh">Escríbeme directo</h3>
-      <div class="frow">
-        <label><span class="mono" data-i18n="ct.fn">nombre</span><input name="n" required autocomplete="name"></label>
-        <label><span class="mono" data-i18n="ct.fe">empresa o rol</span><input name="e"></label>
-      </div>
-      <label><span class="mono" data-i18n="ct.fm">mensaje</span><textarea name="m" rows="4" required></textarea></label>
-      <button class="btn primary" type="submit" data-i18n="ct.fs">Enviar por correo</button>
-    </form>
-    <div class="cvbox">
-      <h3 data-i18n="ct.cvh">Descarga mi CV</h3>
-      <a class="dl" href="cv/CV_Juan_Prada_Desarrollo.pdf" download><b data-i18n="cv.dev">Desarrollo web full-stack</b><span class="mono">PDF ↓</span></a>
-      <a class="dl" href="cv/CV_Juan_Prada_Infraestructura.pdf" download><b data-i18n="cv.inf">Infraestructura y virtualización</b><span class="mono">PDF ↓</span></a>
+    <div class="ports">
+      <div class="port"><span class="ci mono">@</span><div><span class="lbl mono" data-i18n="ct.mail">correo</span><a class="val" href="mailto:jdpber@gmail.com">jdpber@gmail.com</a></div><button class="copy" data-copy="jdpber@gmail.com" data-i18n="ct.copy">copiar</button></div>
+      <a class="port" href="https://wa.me/56935054823" target="_blank" rel="noopener" data-cur="Abrir"><span class="ci"><img src="media/logos/whatsapp.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">WhatsApp</span><span class="val">+56 9 3505 4823</span></div><span class="go">→</span></a>
+      <a class="port" href="https://www.linkedin.com/in/juanpradab" target="_blank" rel="noopener" data-cur="Abrir"><span class="ci"><img src="media/logos/linkedin.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">LinkedIn</span><span class="val">in/juanpradab</span></div><span class="go">↗</span></a>
+      <a class="port" href="https://github.com/irreboy" target="_blank" rel="noopener" data-cur="Abrir"><span class="ci"><img src="media/logos/github.svg" alt="" width="20" height="20"></span><div><span class="lbl mono">GitHub</span><span class="val">github.com/irreboy</span></div><span class="go">↗</span></a>
+    </div>
+    <div class="contact-split">
+      <div class="term"><div class="term-bar mono"><i></i><i></i><i></i><span>contacto.sh</span></div>
+        <form class="term-body cform" id="cform">
+          <h3 class="disp" style="font-size:clamp(1.8rem,3vw,2.6rem)" data-i18n="ct.fh">Escríbeme directo</h3>
+          <div class="frow">
+            <label><span class="mono" data-i18n="ct.fn">nombre</span><input name="n" required autocomplete="name"></label>
+            <label><span class="mono" data-i18n="ct.fe">empresa o rol</span><input name="e"></label>
+          </div>
+          <label><span class="mono" data-i18n="ct.fm">mensaje</span><textarea name="m" rows="4" required></textarea></label>
+          <div><button class="btn primary" type="submit" data-cur="Enviar"><span data-i18n="ct.fs">Enviar por correo</span><b>→</b></button></div>
+        </form></div>
+      <div class="term"><div class="term-bar mono"><i></i><i></i><i></i><span>cv/</span></div>
+        <div class="term-body cvbox">
+          <h3 data-i18n="ct.cvh">Descarga mi CV</h3>
+          <a class="dl" href="cv/CV_Juan_Prada_Desarrollo.pdf" download data-cur="PDF"><b data-i18n="cv.dev">Desarrollo web full-stack</b><span class="mono">PDF ↓</span></a>
+          <a class="dl" href="cv/CV_Juan_Prada_Infraestructura.pdf" download data-cur="PDF"><b data-i18n="cv.inf">Infraestructura y virtualización</b><span class="mono">PDF ↓</span></a>
+        </div></div>
     </div>
   </div>
 </section>
 </main>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-<script src="i18n.js" defer></script>
-<script src="comun.js" defer></script>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/ScrambleTextPlugin.min.js"></script>
+<script src="vendor/Draggable.min.js"></script>
+<script src="vendor/InertiaPlugin.min.js"></script>
+<script src="vendor/MotionPathPlugin.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="i18n.js?v=20261209k"></script>
+<script type="module" src="inicio.js?v=20261209k"></script>
 </body>
 </html>

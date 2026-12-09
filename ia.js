@@ -1,93 +1,79 @@
+import './pagina.js?v=20261209k';
+const PJ = window.PJ; const { $, $$, gsap, reduce } = PJ;
+const flow = $('#flow'), nodes = $$('.fn'), stgs = $$('.stg'), wrap = $('#flowNodes');
+const mobile = () => innerWidth <= 900;
+let cur = -1, packet = 0; let P = [];
+
+function drawLine() {
+  const svg = $('.flow-line'), r = wrap.getBoundingClientRect(); if (!nodes.length || !r.width) return;
+  const pts = nodes.map(n => { const b = n.getBoundingClientRect(); return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2]; });
+  const y = pts[0][1]; const b = $('#fl0'), l = $('#fl1');
+  [b, l].forEach(e => { e.setAttribute('x1', pts[0][0]); e.setAttribute('x2', pts[pts.length - 1][0]); e.setAttribute('y1', y); e.setAttribute('y2', y); });
+  svg.dataset.x = JSON.stringify(pts.map(p => p[0])); svg.dataset.y = y; move(Math.max(0, cur));
+}
+function move(i) {
+  const svg = $('.flow-line'), xs = JSON.parse(svg.dataset.x || '[]'); if (!xs.length) return;
+  const l = $('#fl1'), pk = $('#fPk'); l.setAttribute('x2', xs[i]); pk.setAttribute('cx', xs[i]); pk.setAttribute('cy', svg.dataset.y);
+}
+function setStage(i) {
+  if (i === cur) return; cur = i;
+  nodes.forEach((n, k) => { n.classList.toggle('on', k === i); n.classList.toggle('done', k < i); });
+  stgs.forEach((s, k) => s.classList.toggle('on', k === i));
+  move(i);
+}
+function onScroll() {
+  if (mobile()) { stgs.forEach(s => s.classList.add('on')); return; }
+  const r = flow.getBoundingClientRect(), total = flow.offsetHeight - innerHeight;
+  const p = Math.min(.999, Math.max(0, -r.top / total));
+  setStage(Math.floor(p * 5));
+}
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', () => { drawLine(); onScroll(); });
+nodes.forEach((n, i) => n.addEventListener('click', () => { if (mobile()) return; const total = flow.offsetHeight - innerHeight, top = flow.getBoundingClientRect().top + scrollY; PJ.scrollTo(top + total * ((i + .5) / 5), { immediate: false }); }));
+document.fonts && document.fonts.ready.then(() => { drawLine(); onScroll(); });
+drawLine(); onScroll();
+
+if (!reduce) {
+  gsap.set('.fn', { y: 24, opacity: 0 });
+  ScrollTrigger.create({ trigger: '#flow', start: 'top 85%', once: true, onEnter: () => gsap.to('.fn', { y: 0, opacity: 1, stagger: .07, duration: .6, ease: 'power3.out', clearProps: 'opacity,transform' }) });
+  gsap.set('.cap, .quote', { y: 50, opacity: 0 });
+  ScrollTrigger.batch('.cap, .quote', { start: 'top 92%', once: true, onEnter: b => gsap.to(b, { y: 0, opacity: 1, stagger: .08, duration: .8, ease: 'power3.out', clearProps: 'transform,opacity' }) });
+}
+
+/* ---------- constelación de agentes (hero) ---------- */
 (() => {
-'use strict';
-const { $, $$, reduce, wait } = window.PJ;
-let lang = PJ.lang();
-/* ---------- órbita de orquestación ---------- */
-const orbitEl = $('#orbit');
-let orbitPulse = () => {};
-if (orbitEl) {
-  const nodes = $$('.onode', orbitEl), cv = $('#beams'), ctx = cv.getContext('2d');
-  let W = 0, rot = 0, pulses = [];
-  const R = { 1: .28, 2: .46 };
-  const place = () => { const r = orbitEl.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; cv.width = W * d; cv.height = W * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
-  place(); addEventListener('resize', place);
-  const pos = n => { const ring = +n.dataset.r, a = (+n.dataset.a + (ring === 1 ? rot : -rot * .6)) * Math.PI / 180, rr = R[ring] * W;
-    return [W / 2 + Math.cos(a) * rr, W / 2 + Math.sin(a) * rr]; };
-  const KEY = [[/claude/i, 'Claude'], [/codex/i, 'Codex'], [/context|ESTADO|memory|memoria/i, 'ESTADO.md'], [/skill/i, 'Skills'], [/spawn|subag/i, 'Subagentes|Subagents'], [/shell|tool|verify|test/i, 'Terminal'], [/commit/i, 'GitHub'], [/plan/i, 'MCP']];
-  orbitPulse = txt => { KEY.forEach(([re, name]) => { if (!re.test(txt)) return; const n = nodes.find(x => new RegExp(name).test(x.textContent)); if (!n) return;
-    pulses.push({ n, t: 0 }); n.classList.add('on'); setTimeout(() => n.classList.remove('on'), 1400); }); };
-  let vis = false; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(orbitEl);
-  let last = performance.now();
-  (function loop(now) { requestAnimationFrame(loop); const dt = Math.min(50, now - last); last = now; if (!vis) return;
-    if (!reduce) rot += dt * .004;
-    ctx.clearRect(0, 0, W, W);
-    nodes.forEach((n, i) => { const [x, y] = pos(n); n.style.transform = `translate(calc(${x - W / 2}px - 50%), calc(${y - W / 2}px - 50%))`;
-      const g = ctx.createLinearGradient(W / 2, W / 2, x, y); g.addColorStop(0, '#e040fbaa'); g.addColorStop(1, n.classList.contains('m') ? '#ff6ad522' : '#a855f722');
-      ctx.strokeStyle = g; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(W / 2, W / 2); ctx.lineTo(x, y); ctx.stroke();
-      if (!reduce) { const k = ((now / 1600 + i * .37) % 1); ctx.fillStyle = '#ff6ad5'; ctx.globalAlpha = .9 * (1 - k); ctx.beginPath(); ctx.arc(W / 2 + (x - W / 2) * k, W / 2 + (y - W / 2) * k, 2.2, 0, 6.3); ctx.fill(); ctx.globalAlpha = 1; } });
-    pulses = pulses.filter(p => (p.t += dt / 700) < 1);
-    pulses.forEach(p => { const [x, y] = pos(p.n), k = p.t; ctx.strokeStyle = '#ff6ad5'; ctx.lineWidth = 3; ctx.shadowColor = '#e040fb'; ctx.shadowBlur = 16; ctx.beginPath();
-      ctx.moveTo(W / 2 + (x - W / 2) * Math.max(0, k - .35), W / 2 + (y - W / 2) * Math.max(0, k - .35)); ctx.lineTo(W / 2 + (x - W / 2) * k, W / 2 + (y - W / 2) * k); ctx.stroke(); ctx.shadowBlur = 0; });
-  })(performance.now());
-}
+  const cv = $('#constel'); if (!cv) return; const ctx = cv.getContext('2d');
+  const NAMES = ['Claude', 'Codex', 'MCP', 'Skills', 'Subagentes', 'ESTADO.md', 'Terminal', 'GitHub', 'Ollama', 'Llama 3.3', 'FLUX', 'Tests', 'Evals', 'Prompts', 'OpenRouter', 'Groq', 'CDP', 'n8n'];
+  const mob = innerWidth < 900;
+  let W = 0, H = 0, N = [], P = [], mx = -999, my = -999;
+  const size = () => { const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+    N = (mob ? NAMES.filter((_, i) => [0,1,2,3,5,6,7,8,11,12].includes(i)) : NAMES).map((n, i) => { const c = mob ? 4 : 6, rw = i % c, rr = Math.floor(i / c); return { n, x: W * (.17 + rw / (c - 1) * .66 + ((i * 37) % 10 - 5) / 100), y: H * (.16 + rr * .34 + ((i * 53) % 12 - 6) / 100 + (rw % 2) * .08), vx: (Math.random() - .5) * .14, vy: (Math.random() - .5) * .14, r: i < 2 ? 6 : 4 }; }); };
+  size(); addEventListener('resize', size);
+  cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }); cv.addEventListener('pointerleave', () => { mx = my = -999; });
+  const links = () => { const L = []; N.forEach((a, i) => { N.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 2).forEach(([j]) => { if (i < j || !L.some(l => l[0] === j && l[1] === i)) L.push([i, j]); }); }); return L; };
+  let L = [], vis = true; new IntersectionObserver(e => vis = e[0].isIntersecting).observe(cv);
+  let last = 0;
+  (function loop(t) { requestAnimationFrame(loop); if (!vis || !W) return; if (!L.length || t - last > 1500) { L = links(); last = t; }
+    ctx.clearRect(0, 0, W, H);
+    N.forEach(n => { if (!reduce) { n.x += n.vx; n.y += n.vy; } if (n.x < W * .08 || n.x > W * .92) n.vx *= -1; if (n.y < H * .1 || n.y > H * .9) n.vy *= -1;
+      const dx = n.x - mx, dy = n.y - my, d = Math.hypot(dx, dy); if (d < 110) { n.x += dx / d * 1.1; n.y += dy / d * 1.1; } });
+    ctx.lineWidth = 1; L.forEach(([i, j]) => { const a = N[i], b = N[j], d = Math.hypot(a.x - b.x, a.y - b.y); ctx.strokeStyle = `rgba(125,107,201,${Math.max(0, .5 - d / 520)})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); });
+    if (!reduce && Math.random() < .035 && P.length < 8 && L.length) P.push({ l: L[Math.floor(Math.random() * L.length)], k: 0 });
+    P = P.filter(p => (p.k += .012) < 1); P.forEach(p => { const a = N[p.l[0]], b = N[p.l[1]]; ctx.fillStyle = `rgba(215,155,227,${1 - p.k})`; ctx.beginPath(); ctx.arc(a.x + (b.x - a.x) * p.k, a.y + (b.y - a.y) * p.k, 2.4, 0, 6.3); ctx.fill(); });
+    ctx.font = '500 10.5px JetBrains Mono, monospace'; ctx.textAlign = 'center';
+    N.forEach((n, i) => { const near = Math.hypot(n.x - mx, n.y - my) < 90; ctx.fillStyle = near ? '#c26fd4' : (i < 2 ? '#ede8f7' : '#7d6bc9'); ctx.beginPath(); ctx.arc(n.x, n.y, n.r + (near ? 2 : 0), 0, 6.3); ctx.fill();
+      ctx.fillStyle = near ? '#ede8f7' : 'rgba(154,144,176,.9)'; ctx.fillText(n.n, n.x, n.y - n.r - 8); });
+  })(0);
+})();
 
-/* ---------- sesión de agentes simulada ---------- */
-const AG = {
-  es: [
-    ['u', 'juan › agrega exportación a Excel del informe mensual'],
-    ['h', '◆ context  · carga ESTADO.md + skill del proyecto (2,1k tokens)'],
-    ['h', '◆ plan     · 2 decisiones de diseño → consulta antes de tocar código'],
-    ['w', '  ? ¿una hoja por sección o una sola?   recomiendo: por sección'],
-    ['u', 'juan › por sección'],
-    ['s', '⇉ spawn  subagente A [codex]  generador XLSX + tests'],
-    ['s', '⇉ spawn  subagente B [claude] endpoint + permisos por rol'],
-    ['h', '  … ejecución en paralelo · tool calls: shell, fs, git'],
-    ['k', '✓ A  6 tests nuevos en verde'],
-    ['k', '✓ B  endpoint protegido · revisado por mí'],
-    ['k', '✓ verify  npm test 48 passed · lint ok · sin secretos'],
-    ['h', '◆ memory · ESTADO.md actualizado · lección guardada en skill'],
-    ['k', '✓ commit  feat: exportación a Excel del informe mensual'],
-  ],
-  en: [
-    ['u', 'juan › add Excel export to the monthly report'],
-    ['h', '◆ context  · loads ESTADO.md + project skill (2.1k tokens)'],
-    ['h', '◆ plan     · 2 design decisions → asks before touching code'],
-    ['w', '  ? one sheet per section or a single one?   suggested: per section'],
-    ['u', 'juan › per section'],
-    ['s', '⇉ spawn  subagent A [codex]  XLSX generator + tests'],
-    ['s', '⇉ spawn  subagent B [claude] endpoint + role permissions'],
-    ['h', '  … running in parallel · tool calls: shell, fs, git'],
-    ['k', '✓ A  6 new tests passing'],
-    ['k', '✓ B  protected endpoint · reviewed by me'],
-    ['k', '✓ verify  npm test 48 passed · lint ok · no secrets'],
-    ['h', '◆ memory · ESTADO.md updated · lesson saved to skill'],
-    ['k', '✓ commit  feat: Excel export for the monthly report'],
-  ]
-};
-let agId = 0, agVisible = false;
-async function agentRun(fast) {
-  const el = $('#agTerm'), id = ++agId, t0 = Date.now(); el.innerHTML = '';
-  const clock = setInterval(() => { if (id !== agId) return clearInterval(clock); const s = Math.floor((Date.now() - t0) / 1000); $('#agStep').textContent = `00:${String(s).padStart(2, '0')}`; }, 500);
-  for (const [cls, txt] of AG[lang]) {
-    if (id !== agId) return;
-    const line = document.createElement('span'); line.className = cls; el.appendChild(line); el.appendChild(document.createTextNode('\n'));
-    if (fast || reduce) { line.textContent = txt; continue; }
-    if (cls === 'u') { for (const ch of txt) { if (id !== agId) return; line.textContent += ch; await wait(28); } await wait(400); }
-    else { line.textContent = txt; orbitPulse(txt); await wait(cls === 'h' && txt.includes('…') ? 1300 : 560); }
-  }
-  clearInterval(clock);
-  if (!fast && !reduce) { await wait(5000); if (id === agId && agVisible) agentRun(); }
-}
-new IntersectionObserver(es => { agVisible = es[0].isIntersecting; if (agVisible && !$('#agTerm').textContent) agentRun(); }, { threshold: .3 }).observe($('#agTerm'));
-
-
-PJ.onLang(l => { if (l !== lang) { lang = l; agentRun(true); } });
-document.addEventListener('pj:gsap', () => {
-  gsap.from('.core', { scale: 0, duration: 1.2, ease: 'elastic.out(1,.5)', scrollTrigger: { trigger: '#orbit', start: 'top 80%', once: true } });
-  gsap.from('.onode', { opacity: 0, scale: .3, duration: .8, stagger: .07, ease: 'back.out(1.8)', scrollTrigger: { trigger: '#orbit', start: 'top 75%', once: true } });
-  gsap.from('.agent-term', { x: 60, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.orbit-wrap', start: 'top 80%', once: true } });
-  gsap.from('.cap', { y: 50, opacity: 0, stagger: .08, duration: .8, ease: 'power3.out', scrollTrigger: { trigger: '.caps', start: 'top 88%', once: true } });
-});
-$$('.cap').forEach(c => c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect();
-  c.style.setProperty('--x', e.clientX - r.left + 'px'); c.style.setProperty('--y', e.clientY - r.top + 'px'); }));
+/* ---------- hero: línea de actividad del agente + contadores ---------- */
+(() => {
+  const el = $('#iaLive'); if (!el) return;
+  const L = PJ.lang() === 'en'
+    ? ['agent › reading ESTADO.md…', 'agent › plan ready · asking before touching code', 'agent › spawning 2 subagents in parallel', 'agent › running tests · 48 passed', 'you › approved · commit pushed']
+    : ['agent › leyendo ESTADO.md…', 'agent › plan listo · consulta antes de tocar código', 'agent › lanzando 2 subagentes en paralelo', 'agent › ejecutando pruebas · 48 pasaron', 'juan › aprobado · commit enviado'];
+  let i = 0, run = 0;
+  const type = async () => { const id = ++run, t = L[i % L.length]; el.textContent = ''; for (const ch of t) { if (id !== run) return; el.textContent += ch; await PJ.wait(reduce ? 0 : 22); } };
+  type(); if (!reduce) setInterval(() => { i++; type(); }, 3600);
+  $$('.ia-stats b').forEach(b => { const to = +b.dataset.to; if (reduce) { b.textContent = to; return; } const o = { v: 0 }; gsap.to(o, { v: to, duration: 2, delay: .8, ease: 'power3.out', onUpdate: () => b.textContent = Math.round(o.v) }); });
 })();

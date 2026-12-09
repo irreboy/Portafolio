@@ -1,6 +1,40 @@
+# Portafolio v2 — rediseño «Sala de control» (en curso)
+
+**Trabajo en copia** (`~/Escritorio/portafolio-v2`), sin push; el original sigue intacto en `~/Escritorio/portafolio`. Para publicar: copiar sobre el repo y hacer commit.
+
+## Revisión 5
+- Nueva página **Diseño web** (`diseno-web.html`, `web.js`): comparador antes/después del Sindicato JV + catálogo filtrable de 8 piezas. Demos en `demos/`: `tienda` (carrito real), `landing`, `vitrina`, `panel` (operacional), `sindicato` (rediseño sobre contenido público de sitejv), `tazas/` y `anio-redondo/` (copias estáticas de las landings). Capturas en `media/web/`. Marcas ficticias salvo el sindicato.
+- Sobre mí reescrito (tono ambicioso) + sección ERP (control de datos, ingreso de integrantes, sesión de los miércoles). IA aplicada con textos más concretos. Inicio con 4 bahías.
+- Pendiente: confirmar con Juan que el ERP se puede describir así de público, y que puede mostrar el rediseño del sindicato (es propuesta sobre su sitio vendido).
+
+## Revisión 4
+- Paleta apagada: magenta #c26fd4, violeta #7d6bc9, cian #5fc4b0, ámbar #d4a762 (antes neón saturado). Misma paleta en CSS, JS y 3D.
+- Certificados: solo en Infraestructura; Sobre mí tiene una fila de credenciales que enlaza allí.
+- IA aplicada: constelación de agentes en el hero, marquee de herramientas y una visualización por cada paso del proceso (ventana de contexto, decisión A/B, carriles paralelos, checklist, grafo git). Bahías de inicio (IA e Infra) con ilustración propia.
+- Pendiente: mejora de textos (propuesta enviada a Juan, esperando visto bueno).
+
+## Revisión 3
+- Rack del hero: ahora los cables bajan a un switch y un tronco sube a una esfera «usuarios · producción»; los pulsos recorren todo el camino y la esfera reacciona al llegar.
+- Casos de estudio: 3 tarjetas visibles a la vez (antes apiladas con sticky).
+- Transiciones: cortina más corta (.38s salida, .55s entrada), prefetch al pasar el cursor, el 3D se construye después de revelar la página.
+- Sobre mí: sección de certificaciones (imágenes completas, sin recorte) y trayectoria como mapa de metro con líneas DEV · IA · INFRA.
+- IA: proceso de 5 pasos con scroll (sticky), sin la sesión simulada lenta.
+
+## Estado del rediseño
+- **Completo (tandas 1 y 2):** las 9 páginas (`index`, `desarrollo`, `ia`, `infraestructura`, `sobre`, `juegos`, `caso-*`) usan el mismo sistema. `legacy/` ya no existe.
+- Concepto: sala de control oscura (magenta/violeta/cian/ámbar como LEDs), marco HUD con esquinas, regla de scroll, reloj de Santiago, retícula como cursor, cortina entre páginas. Archivo (eje de ancho) + JetBrains Mono, locales en `fonts/`.
+- 3D (three.js + bloom, procedural): `rack.js` — rack de 8 unidades = proyectos (inicio) y datacenter con cámara por pasos (infraestructura). Sin modelos externos.
+- Librerías en `vendor/` (GSAP 3.15: ScrollTrigger, SplitText, Scramble, Draggable, Inertia, MotionPath; Lenis; three + postprocesado). Sin CDN.
+- JS: `core.js` (chrome, idioma, paleta ⌘K, Lenis, lightbox, contacto) + `pagina.js` (comportamiento común de páginas interiores) + módulos `inicio.js`, `desarrollo.js`, `infra.js`, `ia.js`, `sobre.js`. `i18n.js` se mantiene.
+- `desarrollo.html` e `infraestructura.html` se generan con `_dev/build-*.mjs` desde `../portafolio/`; el resto conserva el HTML original con cabecera/scripts migrados.
+- Para publicar: copiar la carpeta sobre el repo (sin `_dev/` si no se quiere) y hacer commit; GitHub Pages redepliega solo.
+- Pendiente: probar rendimiento en móvil real (bloom se desactiva ≤900px), foto real de Juan en el hero (hoy lo ocupa el rack), revisar textos EN de claves nuevas, y Juegos sigue siendo placeholder como en el original.
+
+---
+## Estado del sitio original (referencia)
 # Portafolio — estado
 
-Sitio estático sin build (HTML/CSS/JS + GSAP por CDN), paleta magenta/violeta. Español en el HTML (`data-i18n`), inglés en `i18n.js`.
+Sitio estático sin build. Español en el HTML (`data-i18n`), inglés en `i18n.js`.
 Estructura multipágina (como el portafolio de bandioh): `index.html` (hero con retrato, áreas, casos destacados, contacto) · `desarrollo.html` (un capítulo por proyecto: intro, ficha, video, galería ampliable, 4 funciones; + herramientas internas) · `ia.html` · `infraestructura.html` (certificado + "Del commit al datacenter": 7 pasos con escena sticky de rack vCenter, enlaces animados y deploy.log) · `juegos.html` (placeholder) · `sobre.html` (bio + trayectoria como ruta horizontal fijada al scroll en `sobre.js`, vertical en móvil) · `caso-*.html` (Clandestina, Centro de Informes, Casa a Distancia). JS: `comun.js` inyecta cabecera/pie e idioma; `ia.js`, `infra.js`, `sobre.js` por página. Textos largos bilingües con clases `.es`/`.en`; el resto con `data-i18n` + `i18n.js`.
 Datos de Juan: Santiago de Chile, +56 9 3505 4823 (el 7601 ya no se usa), jdpber@gmail.com, GitHub irreboy.
 Medios anonimizados (marca ficticia NEXO, Cliente A–F); Casa a Distancia con fotos difuminadas (video + 5 pantallas en `media/casa/`, generadas con `casa_rooms.py` de la skill). Scripts de grabación en la skill `cv-y-portafolio-empleo`.
