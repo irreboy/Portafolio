@@ -2,8 +2,10 @@
 
 **Trabajo en copia** (`~/Escritorio/portafolio-v2`). El repo publicado es `~/Escritorio/portafolio`; sincronizar solo después de verificar cambios y excluir `_dev/`, `demos/` y dependencias de desarrollo.
 
-## Demos externas (irreboy.github.io/webs) — mejora fotográfica
+## Demos externas (irreboy.github.io/webs) — fotografía, vídeo y 3D
 - Rehechas con fotografía real (Pexels, licencia Pexels; créditos en `img/CREDITOS.md` de cada demo): `tienda` (hero editorial, fichas con foto, sección de origen), `vitrina` (hero, catálogo en columnas, taller, cotización por WhatsApp), `landing` Kintsu (reserva interactiva, secciones por función, testimonios), `panel` (torre de control con cámaras, mapa de carga, drawer de pedido) y `sindicato` (duotono rojo; fotos ilustrativas, no representan socios).
+- Tienda usa vídeo real en el hero y las etapas del tueste; Panel usa cuatro bucles como cámaras. MP4 locales, silenciosos y comprimidos; fuente Mixkit documentada en `vid/CREDITOS.md`.
+- 3D Meshy integrado y optimizado para web: Tienda tiene bolsa rotatoria (`1,7 MB`), Vitrina selector interactivo silla/lámpara/taburete (`0,7–2,2 MB`) y Kintsu teléfono rotatorio (`0,9 MB`) con tarjeta UI superpuesta. Runtime compartido `vendor/model-stage.js` + Three local; arrastre horizontal, auto-rotación, iluminación de entorno, pausa fuera de viewport y respeto de reduced-motion. Los originales de 19–52 MB están en `~/Descargas`; publicados solo los GLB simplificados (4 % de geometría, texturas WebP 1024).
 - Fuente del repo: `~/Escritorio/webs` (servidor local sin caché: `python3 ~/.hermes/profiles/webdesign/cache/scratch/nocache_webs.py` → :8781). Las copias en `portafolio-v2/demos/` NO se actualizaron y no se publican.
 - Las capturas de `media/web/{tienda,landing,vitrina,panel,sindicato}.jpg` se regeneran desde esas demos (inyectar `.vback{display:none}`).
 - Pendiente: pasada ligera a Tazas y Año Redondo (3D, sin cambios por ahora).
